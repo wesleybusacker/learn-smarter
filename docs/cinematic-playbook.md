@@ -92,3 +92,14 @@ back), not from acting. Don't add dramatic punctuation ("...", "!") to push the 
 - Numbers and steps are graphics.
 - Then run `python -m pipeline.produce <slug>` and read `REVIEW.md`: it lists the voice clarity and
   any image the automatic check still flags after two remakes. Fix only those.
+
+## 6. Titles and hooks (from 2026 title and retention data)
+
+- Titles 30-50 characters, main search keyword in the first 40% ("How to Remember Anything...").
+  Curiosity, warning ("Stop...") and age ("2,500-Year-Old") frames beat plain how-to titles.
+  No ALL CAPS in titles; a short bracket is fine. Sources: AIR Media-Tech study of 18,080 channels,
+  vidIQ study of 4M+ videos (both 2026, correlational).
+- The opening must match the title and thumbnail, start mid-scene, and state the payoff within
+  15 seconds ("The trick he used that night can help you remember almost anything."). Most drop-off
+  happens in the first 30 seconds (vidIQ retention guide).
+- Thumbnail text: 2-4 words that add to the title, never repeat it.
