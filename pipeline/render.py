@@ -63,6 +63,8 @@ def plan_shots(spec: dict, words: list[dict], footage: Path, shot_seconds: float
         start, end = float(seg["start"]), float(seg["start"]) + float(seg["duration"])
         files = segment_sources(seg, i, footage)
         n = max(len(files), math.ceil((end - start) / shot_seconds), 1)
+        if files and all(isinstance(f, Path) and f.suffix.lower() in IMAGE_EXT for f in files):
+            n = len(files)  # stills (AI or your own): each holds longer, never repeats with a cut
         n = min(n, max(1, int((end - start) / 1.2)))  # never shorter than ~1.2 s a shot
         if any(isinstance(f, dict) for f in files):  # graphics need time to animate: one shot per item
             n = max(1, min(len(files), n))
@@ -90,6 +92,32 @@ def motion(width: int, height: int, seconds: float, zoom: float) -> str:
             f"crop={width}:{height}")
 
 
+def still_motion(src: Path, width: int, height: int, frames: int, zoom: float, index: int) -> str:
+    """Slow, smooth camera move over a still: push in, pull out or drift sideways, taking turns.
+    The still is enlarged 3x first so the move glides instead of stepping a pixel at a time."""
+    w, h = media_size(src)
+    big_w, big_h = width * 3, height * 3
+    if (w > h) == (width > height) or abs(w - h) < 0.05 * max(w, h):  # same shape or square: fill
+        base = f"scale={big_w}:{big_h}:force_original_aspect_ratio=increase:flags=lanczos,crop={big_w}:{big_h}"
+    else:  # other orientation: fit over a blurred copy of itself
+        base = (f"split[a][b];[a]scale={big_w}:{big_h}:force_original_aspect_ratio=increase,crop={big_w}:{big_h},"
+                f"gblur=sigma=60,eq=brightness=-0.1[bg];[b]scale={big_w}:{big_h}:force_original_aspect_ratio=decrease"
+                f":flags=lanczos[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2")
+    z = max(zoom, 0.0) * 1.5 or 0.0001
+    ease = f"(0.5-0.5*cos(PI*on/{max(frames - 1, 1)}))"   # starts and ends gently
+    kind = index % 4
+    if kind == 0:    # push in
+        zexpr, xexpr, yexpr = f"1+{z}*{ease}", "(iw-iw/zoom)/2", "(ih-ih/zoom)/2"
+    elif kind == 1:  # pull out
+        zexpr, xexpr, yexpr = f"1+{z}-{z}*{ease}", "(iw-iw/zoom)/2", "(ih-ih/zoom)/2"
+    elif kind == 2:  # drift right
+        zexpr, xexpr, yexpr = f"1+{z}", f"(iw-iw/zoom)*{ease}", "(ih-ih/zoom)/2"
+    else:            # drift left
+        zexpr, xexpr, yexpr = f"1+{z}", f"(iw-iw/zoom)*(1-{ease})", "(ih-ih/zoom)/2"
+    return (f"{base},zoompan=z='{zexpr}':x='{xexpr}':y='{yexpr}':d=1:s={big_w}x{big_h}:fps={FPS},"
+            f"scale={width}:{height}:flags=bicubic,setsar=1,format=yuv420p")
+
+
 def render_shot(shot: dict, frames: int, width: int, height: int, zoom: float, out: Path) -> None:
     src = shot["src"]
     seconds = frames / FPS
@@ -102,12 +130,9 @@ def render_shot(shot: dict, frames: int, width: int, height: int, zoom: float, o
              "-frames:v", str(frames), *X264, str(out)])
         return
     if src.suffix.lower() in IMAGE_EXT:
-        # Images: fit inside the frame over a blurred copy, with a slow zoom.
-        vf = (f"split[a][b];[a]{cover},gblur=sigma=40,eq=brightness=-0.1[bg];"
-              f"[b]scale={width}:{height}:force_original_aspect_ratio=decrease[fg];"
-              f"[bg][fg]overlay=(W-w)/2:(H-h)/2,fps={FPS}{motion(width, height, seconds, zoom)},setsar=1")
         run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-framerate", str(FPS), "-i", str(src),
-             "-filter_complex", vf, "-frames:v", str(frames), *X264, str(out)])
+             "-filter_complex", still_motion(src, width, height, frames, zoom, shot.get("index", 0)),
+             "-frames:v", str(frames), *X264, str(out)])
         return
 
     w, h = media_size(src)
@@ -172,11 +197,13 @@ def build_captions(spec: dict, words: list[dict], cfg: dict, width: int, height:
         f"Style: Top,{cap['font']},{int(size * 0.7)},{base},&H000000FF,&H00000000,&H99000000,0,0,0,0,100,100,0,0,3,16,0,8,80,80,{int(height * 0.1)},1",
         "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
-    for chunk in chunk_words(words, int(cap["words_per_chunk"])):
+    chunks = list(chunk_words(words, int(cap["words_per_chunk"])))
+    for ci, chunk in enumerate(chunks):
+        next_start = chunks[ci + 1][0]["s"] if ci + 1 < len(chunks) else float("inf")
         texts = [ass_escape(w["w"].upper() if upper else w["w"]) for w in chunk]
         for k, w in enumerate(chunk):
             start = w["s"]
-            end = chunk[k + 1]["s"] if k + 1 < len(chunk) else w["e"] + 0.15
+            end = chunk[k + 1]["s"] if k + 1 < len(chunk) else min(w["e"] + 0.15, next_start)
             parts = [f"{{\\c{hi}&}}{t}{{\\c{base}&}}" if j == k else t for j, t in enumerate(texts)]
             lines.append(f"Dialogue: 0,{ass_time(start)},{ass_time(end)},Cap,,0,0,0,,{' '.join(parts)}")
     for seg in spec["segments"]:
@@ -247,6 +274,7 @@ def render(slug: str) -> Path:
     for k, shot in enumerate(shots):
         frames = max(1, round(shot["end"] * FPS) - round(shot["start"] * FPS))
         out = work / f"part_{k:03d}.mp4"
+        shot["index"] = k
         render_shot(shot, frames, width, height, float(foot_cfg.get("motion_zoom", 0.06)), out)
         parts.append(out)
     print(f"  {len(parts)} shots rendered")

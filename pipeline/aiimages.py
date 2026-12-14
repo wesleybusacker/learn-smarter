@@ -4,7 +4,9 @@ Used by the footage step when `footage.source` is "ai" (config) or a script sets
 Each `visual` string becomes an image prompt; the channel's `ai_images.style` is added to every
 prompt so the whole video shares one look. The render step moves each still (slow push-in).
 
-Free tier: 10,000 neurons a day (resets 00:00 UTC). Needs CLOUDFLARE_ACCOUNT_ID and
+Free tier: 10,000 neurons a day (resets 00:00 UTC). Roughly: flux-2-klein-4b at 1344x768 costs
+~160 neurons (about 60 images a day, native 16:9, the default); flux-1-schnell ~60 neurons (about 170
+a day, but square only, so the render crops it); flux-2-klein-9b ~1,500 (only about 6 a day). Needs CLOUDFLARE_ACCOUNT_ID and
 CLOUDFLARE_API_TOKEN (a token made from the "Workers AI" template).
 """
 from __future__ import annotations
@@ -59,15 +61,16 @@ def generate(prompt: str, width: int, height: int, out: Path, cfg: dict) -> None
     url = API.format(account=account, model=model)
     if "flux-2" in model:  # FLUX.2 models take multipart form fields
         data, ctype = _multipart({"prompt": full, "width": width, "height": height})
-    else:
-        data, ctype = json.dumps({"prompt": full, "steps": int(cfg.get("steps", 4)),
-                                  "width": width, "height": height}).encode(), "application/json"
+    else:  # FLUX.1 schnell takes JSON and only makes 1024x1024 squares (render crops them to fit)
+        data, ctype = json.dumps({"prompt": full, "steps": int(cfg.get("steps", 4))}).encode(), "application/json"
     res = _post(url, token, data, ctype)
     if "_bytes" in res:
-        out.write_bytes(res["_bytes"])
-        return
-    result = res.get("result", res)
-    img = result.get("image") if isinstance(result, dict) else None
-    if not img:
-        raise RuntimeError(f"no image in answer: {str(res)[:300]}")
-    out.write_bytes(base64.b64decode(img))
+        raw = res["_bytes"]
+    else:
+        result = res.get("result", res)
+        img = result.get("image") if isinstance(result, dict) else None
+        if not img:
+            raise RuntimeError(f"no image in answer: {str(res)[:300]}")
+        raw = base64.b64decode(img)
+    out = out.with_suffix(".jpg" if raw[:2] == b"\xff\xd8" else ".png")
+    out.write_bytes(raw)

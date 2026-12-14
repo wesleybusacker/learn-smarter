@@ -93,7 +93,7 @@ captions:
 
 ai_images:
   # Cinematic AI stills (free with Cloudflare Workers AI). Used when footage.source is "ai".
-  model: "@cf/black-forest-labs/flux-1-schnell"   # or @cf/black-forest-labs/flux-2-klein-4b (sharper, fewer per day)
+  model: "@cf/black-forest-labs/flux-2-klein-4b"   # native 16:9, ~60 images a day free. flux-1-schnell: ~170 a day but square (cropped). flux-2-klein-9b: best, ~6 a day
   steps: 4
   style: "cinematic film still, dramatic natural lighting, rich warm color grade, shallow depth of field, 35mm, photorealistic, no text, no watermark"
 
