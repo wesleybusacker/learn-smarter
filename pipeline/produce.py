@@ -64,7 +64,7 @@ def produce(slug: str, test_tone: bool = False) -> int:
     print("   checking the AI images")
     imagecheck.check(slug)
     import os
-    if config().get("animation", {}).get("enabled") and os.environ.get("KAGGLE_KEY"):
+    if config().get("animation", {}).get("enabled") and (os.environ.get("KAGGLE_KEY") or os.environ.get("KAGGLE_API_TOKEN")):
         from . import animate
         print("   animating the stills on Kaggle's free GPUs")
         try:

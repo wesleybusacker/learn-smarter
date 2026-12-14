@@ -101,7 +101,7 @@ ai_images:
 
 animation:
   # Real motion for AI stills: an open image-to-video model (LTX-Video) on Kaggle's free GPUs.
-  # Needs KAGGLE_USERNAME and KAGGLE_KEY. Off -> stills get the 3D camera move instead.
+  # Needs KAGGLE_USERNAME and KAGGLE_API_TOKEN. Off -> stills get the 3D camera move instead.
   enabled: true
   model: "Lightricks/LTX-Video"
   seconds: 5

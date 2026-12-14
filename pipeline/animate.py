@@ -10,7 +10,7 @@ How it works (nothing runs on your own computer):
 3. The clips come back as footage/seg_*.mp4; the stills move to footage/stills/ (kept for reruns).
    Render then uses the clips; a still without a clip keeps its 3D camera move.
 
-Needs KAGGLE_USERNAME and KAGGLE_KEY (a free Kaggle account with a verified phone, for GPU access).
+Needs KAGGLE_USERNAME and KAGGLE_API_TOKEN (or legacy KAGGLE_KEY) (a free Kaggle account with a verified phone, for GPU access).
 Kaggle gives roughly 30 free GPU hours a week; a 10-minute video's 60 or so clips take a few hours.
 """
 from __future__ import annotations
@@ -70,8 +70,8 @@ def kaggle(*args: str, capture: bool = True) -> str:
 def animate(slug: str, only: list[str] | None = None, wait: bool = True) -> None:
     load_env()
     user = os.environ.get("KAGGLE_USERNAME")
-    if not user or not os.environ.get("KAGGLE_KEY"):
-        raise SystemExit("KAGGLE_USERNAME and KAGGLE_KEY are not set (free Kaggle account, Settings > API)")
+    if not user or not (os.environ.get("KAGGLE_KEY") or os.environ.get("KAGGLE_API_TOKEN")):
+        raise SystemExit("KAGGLE_USERNAME and KAGGLE_API_TOKEN are not set (free Kaggle account, Settings > API Tokens)")
     cfg = config().get("animation", {})
     folder = video_dir(slug) / "footage"
     log = load_prompts(folder)
