@@ -33,7 +33,14 @@ def transcribe(path, model_name: str) -> list[tuple[str, float, float]] | None:
         return None
     print(f"  transcribing with faster-whisper ({model_name}); the first run downloads the model")
     model = WhisperModel(model_name, device="cpu", compute_type="int8")
-    segments, _ = model.transcribe(str(path), word_timestamps=True, language="en", vad_filter=False)
+    # Decode with FFmpeg ourselves (16 kHz mono floats): avoids audio-library version clashes.
+    import subprocess
+
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    audio = np.frombuffer(raw, dtype=np.float32)
+    segments, _ = model.transcribe(audio, word_timestamps=True, language="en", vad_filter=False)
     out = []
     for s in segments:
         for w in s.words or []:
