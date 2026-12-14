@@ -68,6 +68,9 @@ as it looks in the image); the ONE main movement that brings it to life, chosen 
 person's small action, an expression change, fire, cloth, dust, water, crowds); one slow camera move
 (push in, dolly, pan, tilt or a gentle drift); the light and mood. Keep movement subtle and physically
 plausible: nothing that needs new people, objects, text or a cut to appear, no fast action, no talking.
+People keep facing and moving the way they do in the image: never turn around, turn to the camera, change
+direction, stand up or sit down. Prefer small motions (breathing, a glance, a hand gesture, hair or cloth in the
+wind) over walking; if someone walks, it is a few slow steps in the same direction they already face.
 Answer JSON: {{"prompt": "..."}}"""
 
 

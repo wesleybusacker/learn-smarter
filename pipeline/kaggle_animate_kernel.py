@@ -50,7 +50,7 @@ if small_gpu:  # T4: 16 GB. Fewer pixels and frames keep each clip under the mem
 fps = 24
 frames = int(round(cfg["seconds"] * fps / 8)) * 8 + 1  # LTX wants 8k+1 frames
 negative = ("worst quality, inconsistent motion, blurry, jittery, distorted, deformed face, extra fingers, "
-            "morphing, text, watermark")
+            "morphing, text, watermark, turning around, sudden change of direction, face changing")
 for k, job in enumerate(spec["jobs"]):
     t = time.time()
     try:
