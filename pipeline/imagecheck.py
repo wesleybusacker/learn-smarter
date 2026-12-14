@@ -59,6 +59,24 @@ def ask(parts: list[dict], key: str) -> dict:
     raise RuntimeError(f"image check unavailable ({last})")
 
 
+def pick_stock(note: str, setting: str, thumbs: list[bytes], key: str) -> int | None:
+    """Show Gemini the first frames of candidate stock clips; return the index of the best match, or None."""
+    parts = [{"text": (
+        f"I am choosing a stock video clip for a documentary shot described as: '{note}'."
+        + (f" The story is set in: {setting}." if setting else "")
+        + f" Below are first frames of {len(thumbs)} candidate clips, numbered from 0. Pick the one that"
+        " clearly shows what the description asks for and nothing that breaks the setting (no text, logos,"
+        " end screens or wrong era). If none fits, answer -1. Reply as JSON: {\"pick\": <number>, \"why\": \"...\"}")}]
+    for i, raw in enumerate(thumbs):
+        parts.append({"text": f"Clip {i}:"})
+        parts.append({"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(raw).decode()}})
+    answer = ask(parts, key)
+    if isinstance(answer, list):
+        answer = answer[0] if answer else {}
+    pick = int(answer.get("pick", -1))
+    return pick if 0 <= pick < len(thumbs) else None
+
+
 def review(batch: list[tuple[str, Path, dict]], spec: dict, folder: Path, key: str) -> dict:
     cast = spec.get("cast") or {}
     parts: list[dict] = [{"text": (

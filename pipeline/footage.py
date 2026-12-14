@@ -171,11 +171,12 @@ def best_rendition(hit: dict) -> dict:
     return max(options, key=lambda v: v["width"] * v["height"]) if options else {}
 
 
-def search(query: str, key: str, vertical: bool, min_h: int, avoid: set[int]) -> tuple[dict, dict] | None:
-    params = {"key": key, "q": query[:100], "per_page": 50, "safesearch": "true", "order": "popular"}
+def search(query: str, key: str, vertical: bool, min_h: int, avoid: set[int],
+           note: str = "", setting: str = "") -> tuple[dict, dict] | None:
+    params = {"key": key, "q": query[:100], "per_page": 50, "safesearch": "true"}  # relevance order
     hits = json.loads(get(API + "?" + urllib.parse.urlencode(params), timeout=30)).get("hits", [])
-    best, best_score = None, None
-    for h in hits:
+    ranked = []
+    for order, h in enumerate(hits):
         if "ai-generated" in h.get("tags", "").lower().replace(" ", "-"):
             continue  # keep stock real, so videos don't need the AI disclosure
         v = best_rendition(h)
@@ -186,10 +187,35 @@ def search(query: str, key: str, vertical: bool, min_h: int, avoid: set[int]) ->
             fits = 2 if (ht > w and ht >= min_h) else 1 if w >= 3840 else 0
         else:
             fits = 2 if (w >= ht and w >= 1920) else 1 if w >= ht else 0
-        score = (h["id"] not in avoid, fits, min(h.get("duration", 0), 15) >= 4, h.get("downloads", 0))
-        if best_score is None or score > best_score:
-            best, best_score = (h, v), score
-    return best
+        score = (h["id"] not in avoid, fits, min(h.get("duration", 0), 15) >= 4)
+        ranked.append((score, -order, h, v))
+    ranked.sort(key=lambda r: (r[0], r[1]), reverse=True)
+    top = [(h, v) for _, _, h, v in ranked[:8]]
+    if not top:
+        return None
+    gkey = os.environ.get("GEMINI_API_KEY")
+    if not gkey or not note:
+        return top[0]
+    # Keyword search is loose ("hallway" can return a foggy valley): let Gemini look at the clips first
+    thumbs, kept = [], []
+    for h, v in top:
+        url = v.get("thumbnail") or next((r.get("thumbnail") for r in h["videos"].values() if r.get("thumbnail")), None)
+        if not url:
+            continue
+        try:
+            thumbs.append(get(url, timeout=30))
+            kept.append((h, v))
+        except Exception:
+            continue
+    if not thumbs:
+        return top[0]
+    from .imagecheck import pick_stock
+    try:
+        pick = pick_stock(note, setting, thumbs, gkey)
+    except Exception as exc:
+        print(f"    (clip check unavailable: {exc}; using the top result)")
+        return top[0]
+    return kept[pick] if pick is not None else None
 
 
 def fetch(slug: str) -> None:
@@ -220,8 +246,14 @@ def fetch(slug: str) -> None:
             if isinstance(query, dict):  # a drawn graphic: nothing to download
                 continue
             name = shot_name(i, j)
+            logged = prompts_log.get(name, {}).get("note")
+            if logged is not None and logged != query:  # the script changed this shot: make it again
+                for ext in MEDIA_EXT:
+                    (folder / f"{name}{ext}").unlink(missing_ok=True)
+                prompts_log.pop(name, None)
             if any((folder / f"{name}{ext}").exists() for ext in MEDIA_EXT):
                 continue
+            note = query
             if isinstance(query, str) and query.lower().startswith("commons:"):
                 # A real photo, artwork or film from Wikimedia Commons (public domain or free licence)
                 try:
@@ -232,6 +264,8 @@ def fetch(slug: str) -> None:
                 if credit:
                     if credit not in credits:
                         credits.append(credit)
+                    prompts_log[name] = {"note": note}
+                    save_prompts(folder, prompts_log)
                     print(f"  {name}: Wikimedia Commons -> {credit[:70]}")
                 else:
                     print(f"  {name}: nothing suitable on Wikimedia Commons for '{query}'")
@@ -264,12 +298,28 @@ def fetch(slug: str) -> None:
                     warned = True
                 continue
             try:
-                found = search(query, key, vertical, min_h, used_before | used_now)
+                from .prompts import world_at
+                found = search(query, key, vertical, min_h, used_before | used_now,
+                               note=query, setting=world_at(spec, i) or "")
             except Exception as exc:  # network or API problem: keep going
                 print(f"  {name}: search failed ({exc})")
                 continue
+            if not found and source == "ai" and not ai_stopped:
+                # No real clip fits: make the shot as an AI image instead, so the video has no gap
+                from .aiimages import generate
+                from .prompts import build, video_seed
+                prompt, names = build(query, spec, cfg, with_refs=use_refs, seg_index=i)
+                try:
+                    generate(prompt, *ai_size, folder / f"{name}.jpg", ai_cfg,
+                             refs=[cast_refs[n] for n in names if n in cast_refs], seed=video_seed(slug) + i * 31 + j)
+                    prompts_log[name] = {"note": note, "prompt": prompt, "cast": names, "attempt": 1}
+                    save_prompts(folder, prompts_log)
+                    print(f"  {name}: no real clip matched '{query}', made an AI image instead")
+                except Exception as exc:
+                    print(f"  {name}: no clip matched and the AI image failed ({exc})")
+                continue
             if not found:
-                print(f"  {name}: nothing found for '{query}' (try simpler concrete nouns)")
+                print(f"  {name}: no clip matched '{query}' (try other concrete nouns, or drop 'stock:' for an AI image)")
                 continue
             hit, rendition = found
             used_now.add(hit["id"])
@@ -277,6 +327,8 @@ def fetch(slug: str) -> None:
             credit = f"Pixabay #{hit['id']} by {hit.get('user', 'unknown')}"
             if credit not in credits:
                 credits.append(credit)
+            prompts_log[name] = {"note": note}
+            save_prompts(folder, prompts_log)
             print(f"  {name}: '{query}' -> {rendition['width']}x{rendition['height']}")
 
     save_used(used_before | used_now)
