@@ -5,6 +5,7 @@
   "parent": null,
   "title": "The Fastest Way to Learn Anything Is to Teach It",
   "hook_options": [
+    "You understood it while reading. Then someone asked you to explain it, and you couldn't.",
     "Two thousand years ago, a Roman gave strange advice. To learn something, teach it.",
     "Students who only thought they'd have to teach remembered more. Nobody even taught.",
     "If you can't explain it, you don't know it yet. Here's how to fix that.",
@@ -96,6 +97,13 @@
   ],
   "segments": [
     {
+      "text": "You understood it while reading. Then someone asked you to explain it, and you couldn't.",
+      "visual": [
+        "medium: [learner] pausing mid-sentence at a kitchen table, a friend opposite her, an awkward look",
+        "close-up: [learner] looking down at her notes, lips pressed together"
+      ]
+    },
+    {
       "text": "Two thousand years ago, a Roman gave strange advice. To learn something, teach it.",
       "visual": [
         "medium: [seneca] writing a letter by oil lamp in a villa study at night, scrolls around him",
@@ -105,7 +113,7 @@
       "chapter": "The letter"
     },
     {
-      "text": "Modern experiments say he was right. And you don't even need a student. Here's how it works.",
+      "text": "Modern experiments say he was right. In one, students remembered more without teaching anyone at all. And you don't even need a student.",
       "visual": [
         "close-up: [seneca] looking up from his letter with a faint smile, lamp light",
         {
@@ -115,7 +123,7 @@
       ]
     },
     {
-      "text": "The man was Seneca. Philosopher, playwright, and for more than ten years, one of the most powerful advisers to the emperor Nero.",
+      "text": "The man was Seneca. Philosopher, playwright, tutor to the young emperor Nero, then one of his most powerful advisers.",
       "visual": [
         "wide: a grand Roman palace hall with marble columns, courtiers in togas, golden afternoon light",
         "close-up: [seneca] watching quietly from the edge of the hall, thoughtful, warm light"
@@ -208,20 +216,20 @@
       "text": "It sounds backwards. Teachers are supposed to already know. So how would teaching make you learn?",
       "visual": [
         "close-up: [learner] frowning at a laptop late at night, kitchen light",
-        "stock: question mark"
+        "detail: a teacher's empty wooden chair facing an empty classroom, soft morning light"
       ],
       "world": "Present day: a small apartment kitchen table at night, warm pendant light, a laptop with a blank screen, a notebook, a phone on a small tripod; the learner in a mustard cardigan; no readable text",
       "chapter": "The puzzle"
     },
     {
-      "text": "You've probably felt the opposite. You read something, it made sense. Then someone asked you to explain it, and you couldn't.",
+      "text": "Think back to that moment at the start. It made sense while you read it. But the words wouldn't come.",
       "visual": [
-        "medium: [learner] pausing mid-sentence at a kitchen table, a friend opposite her, an awkward look",
-        "close-up: [learner] looking down at her notes, lips pressed together"
+        "close-up: [learner] sitting at a kitchen table, mouth half open mid-sentence, then looking down, evening lamp light",
+        "detail: an open notebook beside a cold cup of tea, a pen lying across the page, warm lamp light"
       ]
     },
     {
-      "text": "That moment, when the words won't come, is exactly where Seneca's idea starts to work. And science has now tested it.",
+      "text": "That gap is exactly where Seneca's idea starts to work. And science has now tested it.",
       "visual": [
         "close-up: [learner] taking a breath and starting again, determined, warm light"
       ]
@@ -493,7 +501,7 @@
       ]
     },
     {
-      "text": "Tonight, pick one topic, close your notes, and teach it to your phone for three minutes. Then watch it back and find your gaps.",
+      "text": "Pick one topic you studied this week, close your notes, and teach it to your phone for three minutes. Then watch it back and find your gaps.",
       "visual": [
         "medium: [learner] watching her recording back with a small smile, kitchen light"
       ],
@@ -508,5 +516,5 @@
     }
   ],
   "title_choice_reason": "Picked from research (owner asked Claude to decide): 30-50 characters, main search keyword early, curiosity or warning frame, no ALL CAPS.",
-  "hook_chosen": "Two thousand years ago, a Roman gave strange advice. To learn something, teach it."
+  "hook_chosen": "You understood it while reading. Then someone asked you to explain it, and you couldn't."
 }

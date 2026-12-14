@@ -3,7 +3,9 @@ description: Research, script and produce a video (default the top idea, long fo
 ---
 Make a video. Arguments: $ARGUMENTS (e.g. "long", "short", or a specific idea). Default: the top unchecked idea in content/ideas.md.
 
-Read config/channel.yaml, config/products.yaml and lessons.md first.
+Read config/channel.yaml, config/products.yaml, lessons.md and docs/process-lessons.md first.
+Before producing, check every number against its source (one experiment per comparison), and make
+sure this video's opening shape and closing line differ from the last two videos'.
 
 1. **Research.** Use WebSearch/WebFetch to find 2-5 credible sources (studies, reviews, university pages). Note the exact findings you'll use and how strong the evidence is. If the idea can't be verified, tell the owner and pick the next one.
 2. **Hook and title.** Write 5 hook options and 5 title options, each with a one-line reason. Ask the owner to pick or rewrite (one question). Also ask if they have a personal example or opinion to include. Add a `thumbnail` block (one big, high-contrast scene with a single subject, plus 3 text options of 2-4 words that tease the story without repeating the title); the pipeline makes all 3 versions.

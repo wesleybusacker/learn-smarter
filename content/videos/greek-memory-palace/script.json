@@ -5,7 +5,7 @@
   "parent": null,
   "title": "How to Remember Anything (A 2,500-Year-Old Trick)",
   "hook_options": [
-    "A roof collapsed on twenty guests. One poet could name every body.",
+    "A roof collapsed on a crowded banquet. One poet could name every body.",
     "In forty days, ordinary people more than doubled what they could remember. The trick is ancient.",
     "Memory champions aren't born with better brains. Most use one 2,500-year-old trick.",
     "Your brain already has a perfect filing system. Most people never use it.",
@@ -94,7 +94,7 @@
   ],
   "segments": [
     {
-      "text": "A roof collapsed on twenty guests. One poet could name every body.",
+      "text": "A roof collapsed on a crowded banquet. One poet could name every body.",
       "visual": [
         "wide: a torch-lit marble banquet hall at night, guests reclining on couches at low tables, [simonides] standing near the open doorway",
         "low-angle: the roof of the marble banquet hall caving in, beams and stone blocks falling, dust bursting into the night"
@@ -395,7 +395,7 @@
       "on_screen": "Honest caveat"
     },
     {
-      "text": "Why would places help? Your brain is very good at remembering where things are. It had to be, to survive.",
+      "text": "Why would places help? Your brain is very good at remembering where things are. It's one of the things it does best.",
       "visual": [
         "extreme-wide: an ancient hunter-gatherer camp at dusk on a wide plain, small fires, distant hills",
         "medium: a person in animal-skin clothing scanning the landscape from a rock, golden hour"
@@ -672,6 +672,6 @@
     }
   ],
   "title_choice_reason": "Picked from research (owner asked Claude to decide): 30-50 characters, main search keyword early, curiosity or warning frame, no ALL CAPS.",
-  "hook_chosen": "A roof collapsed on twenty guests. One poet could name every body.",
+  "hook_chosen": "A roof collapsed on a crowded banquet. One poet could name every body.",
   "footage_credits": []
 }

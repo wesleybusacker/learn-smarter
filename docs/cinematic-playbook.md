@@ -122,6 +122,9 @@ The click is earned by the title and thumbnail; the watch time is earned minute 
 - **Concrete over abstract.** Names, places, numbers and one person to follow beat general claims.
 - **Change something every 2-3 seconds on screen** (new shot, graphic or camera move) and vary
   the shot types; a long still on a long sentence is where people leave.
+- **Vary the shape between videos.** Don't open the same way twice in a row: rotate a story cold
+  open, the viewer's own moment ("You understood it while reading..."), a startling number, or a
+  question. Vary the closing line too. Same template with topics swapped reads as mass-produced.
 - **No dead air at the end.** Close fast: the payoff, the one action, the next video. No recap of
   everything just said.
 - **Shorts:** the first line must make sense with the sound off as on-screen text, and the loop

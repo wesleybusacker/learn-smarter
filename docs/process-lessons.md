@@ -1,0 +1,47 @@
+# Process lessons
+
+What we've learned about *making* the videos. lessons.md is for what the audience tells us (numbers);
+this file is for production: what broke, what fixed it, and the rule that stops it happening again.
+Read it before /make. Add a line every time something goes wrong or a fix works. Newest first per section.
+
+## Research and fact-checking
+- 2026-12-14: Video 2 mixed numbers from two experiments in one study (Roediger & Karpicke 2006:
+  5-minute numbers from Exp 1, 1-week numbers from Exp 2). Rule: when a paper has several experiments,
+  take every number for a comparison from ONE experiment, and check it against the paper's own results,
+  not a summary.
+- 2026-12-14: Hooks and story lines carried unsourced specifics ("twenty guests", "more than most
+  people read in a lifetime"). Rule: every number and comparison in the script, the hook included,
+  must trace to a listed source. Dramatic phrasing is fine; invented specifics are not.
+- 2026-12-14: Soft evolutionary "it had to, to survive" claims creep in as filler. Cut them unless a source says so.
+
+## Script and structure
+- 2026-12-14: All three launch scripts shared one shape (story, studies, steps, example, planner,
+  honest notes, back to story, "Tonight..."). That is the "same template, topic swapped" pattern YouTube
+  calls inauthentic. Rule: consecutive videos vary the opening shape (story cold open / the viewer's own
+  moment / a startling number / a question) and the closing line. See playbook section 8.
+- 2026-12-14: Remove lines that repeat a point the previous segment just made; repetition is where
+  viewers leave.
+- Chosen hooks stay under 16 words (check warns).
+
+## Images
+- 2026-12-14: Preflight caught 27 serious prompt problems across 3 scripts (wrong era, readable text,
+  vague subject) before any image was made. Always run preflight before images; it is free, images are not.
+- Cloudflare free allowance is about 60 images a day (error 4006 when spent): plan one video's images per day.
+
+## Voice
+- Owner picked voice 27: Charon on gemini-3.1-flash-tts-preview with the documentary style line. No speed
+  change (target_wpm 0) and no fallback voices, so every video sounds identical.
+- Voice segments one after another, not in parallel, or the free tier rate-limits.
+
+## Motion (Kaggle, LTX-Video)
+- 2026-12-14: LTX ran out of memory on a 16 GB T4 at 768x448, 5 s. Fix in the kernel: VAE tiling,
+  slicing and framewise decoding, 704x416, 4 s clips, cache cleared between jobs.
+- About 9.5 minutes of GPU per 4-second clip; 30 free GPU hours a week. Animate about 10 key shots
+  per video (openings, reveals, big actions); the rest get the depth camera move.
+- Batch (API-pushed) runs can sit queued for hours; a live session in the browser editor got a GPU in
+  about a minute. Stop the session when done to save hours, and cancel stale queued runs.
+- 2026-12-14: A walking man turned around toward the camera and looked wrong (owner feedback).
+  Rule: motion prompts keep people facing and moving the way the still shows; prefer small motions
+  (breath, glance, gesture, cloth, fire, birds) over walking. Turning around is in the negative prompt.
+- Motion prompts over 128 tokens were cut off; the kernel now allows 256.
+- Downloading Kaggle output needs www.kaggleusercontent.com allowed in the environment.

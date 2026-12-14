@@ -9,6 +9,8 @@ At the start of every task read, in this order:
 1. `config/channel.yaml` (the channel bible)
 2. `config/products.yaml` (the offers videos point to)
 3. `lessons.md` (what the owner has learned works and doesn't; it overrides your defaults)
+4. `docs/process-lessons.md` (production lessons: what broke and the rule that prevents it). Add a
+   line to it whenever something goes wrong or a fix works.
 
 ## How the channel makes money
 

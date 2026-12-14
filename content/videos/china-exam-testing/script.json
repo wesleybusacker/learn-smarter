@@ -116,7 +116,7 @@
       ]
     },
     {
-      "text": "And to pass it, you had to memorise more than most people read in a lifetime.",
+      "text": "And to pass it, you had to memorise hundreds of thousands of characters, word for word.",
       "visual": [
         "detail: tall stacks of bound books with blank covers on a wooden shelf, lamplight",
         "close-up: [candidate] whispering lines to himself with his eyes closed, lamp light"
@@ -347,25 +347,25 @@
       ]
     },
     {
-      "text": "The other group read it once or twice, then closed the page and wrote down everything they could remember. No hints. No answers.",
+      "text": "The other group read it just once. Then they closed the page and wrote down everything they could remember, three times over. No hints. No answers.",
       "visual": [
         "medium: [student] with the page turned face down, writing from memory on blank paper, concentrated",
         "close-up: a pen writing quickly on blank paper, daylight"
       ]
     },
     {
-      "text": "Five minutes later, the rereaders were ahead. Eighty-one percent against seventy-five.",
+      "text": "Five minutes later, the rereaders were ahead. Eighty-three percent against seventy-one.",
       "visual": [
         {
           "graphic": "bars",
           "items": [
             [
               "Reread",
-              81
+              83
             ],
             [
               "Tested",
-              75
+              71
             ]
           ],
           "title": "Recall after 5 minutes (%)"
@@ -421,11 +421,11 @@
           "items": [
             [
               "Reread, 5 min",
-              81
+              83
             ],
             [
               "Tested, 5 min",
-              75
+              71
             ],
             [
               "Reread, 1 week",
@@ -441,7 +441,7 @@
       ]
     },
     {
-      "text": "Cram the night before by rereading, and you might do fine the next morning. Five minutes later, rereading was ahead.",
+      "text": "Cram the night before by rereading, and you might do fine the next morning.",
       "visual": [
         "medium: [student] cramming at 2 AM, surrounded by notes and empty mugs, lamp light",
         "close-up: [student] walking into an exam hall the next morning, tired but confident"
