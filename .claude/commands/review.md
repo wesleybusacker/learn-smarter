@@ -1,7 +1,7 @@
 ---
 description: Walk the owner through rendered videos and record approve, reject or edit
 ---
-List every video with status `rendered` (content/videos/*/script.json). For each, show: title, series, format, length, the offer it points to (and whether that offer has a URL yet), the full narration, sources, `ai_realistic`, check warnings, and the paths to final.mp4 and preview.jpg so the owner can watch it.
+List every video with status `rendered` (content/videos/*/script.json). For each, show: title, series, format, length, the offer it points to (and whether that offer has a URL yet), the full narration, sources, `ai_realistic`, check warnings, and the paths to final.mp4, preview.jpg and thumbnails/thumb_1-3.jpg so the owner can watch it and pick a thumbnail (save the pick as `thumbnail.chosen` in script.json).
 
 Before asking, give your own honest 3-line critique: the weakest moment, whether the first 3 seconds would stop a scroll, and one thing to fix.
 

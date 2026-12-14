@@ -119,6 +119,14 @@ def upload(slug: str, at: str | None = None, private_only: bool = False) -> None
             print(f"  uploaded {int(progress.progress() * 100)}%")
 
     spec["youtube_id"] = response["id"]
+    pick = spec.get("thumbnail", {}).get("chosen")  # the owner's pick at /review, e.g. 2
+    thumb = video_dir(slug) / "thumbnails" / f"thumb_{pick}.jpg" if pick else None
+    if thumb and thumb.exists():
+        try:
+            yt.thumbnails().set(videoId=response["id"], media_body=MediaFileUpload(str(thumb))).execute()
+            print(f"  thumbnail {pick} set")
+        except Exception as exc:  # custom thumbnails need a phone-verified channel
+            print(f"  thumbnail not set ({exc}); upload {thumb} in YouTube Studio")
     spec["status"] = "scheduled" if publish_at else "uploaded-private"
     spec["publish_at"] = publish_at.isoformat() if publish_at else None
     save_spec(slug, spec)

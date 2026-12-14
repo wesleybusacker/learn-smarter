@@ -71,6 +71,13 @@ def produce(slug: str, test_tone: bool = False) -> int:
             animate.animate(slug)
         except (SystemExit, RuntimeError) as exc:
             print(f"  animation skipped ({exc}); stills keep their 3D camera move")
+    if load_spec(slug).get("thumbnail"):
+        from . import thumbnail
+        print("   thumbnails (3 text options for the owner)")
+        try:
+            thumbnail.make(slug)
+        except Exception as exc:  # never block the video on its thumbnail
+            print(f"  thumbnail skipped ({exc})")
     print("5/5 render")
     render.render(slug)
     result = check.check(slug)

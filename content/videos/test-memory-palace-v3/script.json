@@ -118,5 +118,13 @@
   "narration_seconds": 59.6,
   "final_seconds": 59.6,
   "music_track": "epic-ancient.mp3",
-  "word_timing": "measured"
+  "word_timing": "measured",
+  "thumbnail": {
+    "scene": "close-up: [simonides] with his eyes closed, standing in drifting dust in the ruins of a collapsed marble hall, warm low sunlight on his face",
+    "text_options": [
+      "HE SAW THE DEAD",
+      "THE GREEK MEMORY TRICK",
+      "2,500 YEARS OLD"
+    ]
+  }
 }
