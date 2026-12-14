@@ -94,6 +94,12 @@ Each video lives in `content/videos/<slug>/`:
 }
 ```
 
+**Cinematic mode** (`"footage_source": "ai"`): also set `"world"` (period, place, what must never
+appear), `"cast"` (one line per recurring person, used as `[name]` in visuals, so faces stay the same)
+and `"music"` cues; write visuals as `"close-up: [name] ..."` shot notes, and `"stock: ..."` for real
+clips. Full rules: `docs/cinematic-playbook.md`. AI images are checked automatically and remade if
+they miss; `REVIEW.md` lists anything left.
+
 `visual` can be one search string or a list (one per shot). A shot can also be a drawn graphic
 (free, always on topic, use one for every key fact; full list in `pipeline/graphics.py`): `{"graphic": "title", "text": "Test yourself."}`,
 `{"graphic": "number", "value": "2/3", "label": "of the effort, one day later"}`,
@@ -139,7 +145,9 @@ them, and no claim without a source.
 
 - `python -m pipeline.trends_youtube [--long]` - outlier videos from small channels in the niche
 - `python -m pipeline.check <slug>` - policy and quality checks
-- `python -m pipeline.produce <slug>` - check -> voice -> align -> footage -> render -> check
+- `python -m pipeline.produce <slug>` - check -> voice -> align -> footage -> image check -> render -> check -> REVIEW.md
+- `python -m pipeline.imagecheck <slug>` - review AI images with free Gemini vision, remake the misses
+- `python -m pipeline.music "<mood>" <name>` - make a free instrumental track (Lyria RealTime)
 - `python -m pipeline.tts|align|footage|render <slug>` - single steps
 - `python -m pipeline.upload <slug>` - upload an approved video, schedule it
 - `python -m pipeline.stats` - performance, sign-ups and sales per video

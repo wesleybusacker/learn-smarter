@@ -298,6 +298,40 @@ def dissolve(parts: list[Path], shots: list[dict], fade: float, out: Path) -> No
         piece.unlink(missing_ok=True)
 
 
+def music_bed(spec: dict, tracks: list[Path], default: Path | None, total: float, work: Path) -> Path | None:
+    """Music that changes with the story: a segment with "music": "suspense" starts that track there,
+    and it plays until the next segment that names another. Tracks cross-fade over 2.5 seconds."""
+    by_name = {t.stem: t for t in tracks}
+    sections = []  # (start, track)
+    current = by_name.get(spec.get("music")) or default
+    for seg in spec["segments"]:
+        t = by_name.get(seg.get("music") or "")
+        if seg.get("music") and not t:
+            print(f"  music '{seg['music']}' not found in assets/music; keeping the current track")
+        if t and t != current or not sections:
+            current = t or current
+            if current:
+                sections.append((float(seg["start"]), current))
+    if len(sections) < 2:
+        return None
+    xf = 2.5
+    inputs, labels, chain = [], [], []
+    for k, (start, track) in enumerate(sections):
+        end = sections[k + 1][0] if k + 1 < len(sections) else total
+        dur = max(end - start, 1.0) + (xf if k + 1 < len(sections) else 1.0)
+        inputs += ["-stream_loop", "-1", "-t", f"{dur:.2f}", "-i", str(track)]
+        labels.append(f"[{k}:a]")
+    label = labels[0]
+    for k in range(1, len(labels)):
+        chain.append(f"{label}{labels[k]}acrossfade=d={xf}:c1=tri:c2=tri[m{k}]")
+        label = f"[m{k}]"
+    out = work / "music_bed.wav"
+    run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", ";".join(chain), "-map", label,
+         "-ar", "48000", "-ac", "2", str(out)])
+    print("  music: " + " -> ".join(f"{t.stem} at {s:.0f}s" for s, t in sections))
+    return out
+
+
 def render(slug: str) -> Path:
     cfg = config()
     spec = load_spec(slug)
@@ -352,6 +386,8 @@ def render(slug: str) -> Path:
     tracks = pick(ROOT / cfg["music"]["folder"])
     wanted = [t for t in tracks if t.stem == spec.get("music")]
     music = (wanted or [random.choice(tracks)])[0] if tracks else None
+    if tracks and any(seg.get("music") for seg in spec["segments"]):
+        music = music_bed(spec, tracks, music, total, work) or music
     sounds = pick(ROOT / cfg.get("sfx", {}).get("folder", "assets/sfx"))
     sfx = random.choice(sounds) if sounds else None
     cut_times = [float(s["start"]) for s in spec["segments"][1:]]

@@ -1,0 +1,111 @@
+"""Turn a script's short visual notes into image prompts that come out right the first time.
+
+The script stays short and readable; this module adds everything an image model needs:
+
+- shot type   "close-up: [simonides] closes his eyes" -> camera framing and lens
+- the cast    [simonides] -> the character's fixed description from the script's "cast", and his
+              reference portrait is sent with the request so the face and clothes stay the same
+- the world   the script's "world" (era, place, materials, what must NOT appear) on every image
+- the style   the channel's fixed look from config ai_images.style
+
+Script fields (see CLAUDE.md):
+  "world": "Ancient Greece, about 500 BC: marble and limestone, oil lamps, wool robes, sandals"
+  "cast": {"simonides": "a 60-year-old Greek poet, long grey beard, weathered face, cream wool robe"}
+  "visual": ["wide: a banquet hall at night, [simonides] walks toward the open door", ...]
+  a segment's own "world" changes the setting from there on (e.g. "Present day: a university lab")
+"""
+from __future__ import annotations
+
+import hashlib
+import re
+
+SHOTS = {
+    "extreme-wide": "Extreme wide establishing shot, 18mm lens, the setting dominates and people are small",
+    "wide": "Wide shot, 24mm lens, whole scene visible",
+    "medium": "Medium shot, 35mm lens, people from the waist up",
+    "close-up": "Close-up shot, 85mm lens, face fills the frame, shallow depth of field",
+    "detail": "Extreme close-up detail shot, macro lens, one object fills the frame",
+    "aerial": "High aerial view looking down on the scene",
+    "low-angle": "Low-angle shot looking up, dramatic and monumental",
+    "over-shoulder": "Over-the-shoulder shot, 50mm lens",
+    "silhouette": "Silhouette against strong backlight, dramatic rim light",
+}
+TOKEN = re.compile(r"\[([a-z0-9_-]+)\]", re.I)
+
+
+def split_shot(query: str) -> tuple[str, str]:
+    """'close-up: a face' -> ('close-up', 'a face'). No known prefix -> ('', query)."""
+    head, sep, rest = query.partition(":")
+    key = head.strip().lower().replace(" ", "-")
+    if sep and key in SHOTS:
+        return key, rest.strip()
+    return "", query.strip()
+
+
+def cast_in(query: str, spec: dict) -> list[str]:
+    cast = {k.lower(): v for k, v in (spec.get("cast") or {}).items()}
+    seen = []
+    for name in TOKEN.findall(query):
+        if name.lower() in cast and name.lower() not in seen:
+            seen.append(name.lower())
+    return seen
+
+
+def nice(name: str) -> str:
+    return name.replace("_", " ").replace("-", " ").title()
+
+
+def world_at(spec: dict, seg_index: int) -> str:
+    """The setting in force at a segment: the script's "world", changed by any earlier segment's "world"
+    (e.g. the story jumps from ancient Greece to a modern lab) until another segment changes it again."""
+    world = spec.get("world", "")
+    for seg in spec["segments"][:seg_index + 1]:
+        if seg.get("world"):
+            world = seg["world"]
+    return world
+
+
+def build(query: str, spec: dict, cfg: dict, with_refs: bool, seg_index: int = 0) -> tuple[str, list[str]]:
+    """The full prompt for one shot, and the cast names whose reference portraits go with it."""
+    shot, text = split_shot(query)
+    cast = {k.lower(): v for k, v in (spec.get("cast") or {}).items()}
+    names = cast_in(text, spec)[:4]
+    ref_no = {n: i + 1 for i, n in enumerate(names)} if with_refs else {}
+
+    def sub(m: re.Match) -> str:
+        n = m.group(1).lower()
+        if n not in cast:
+            return m.group(1)
+        if n in ref_no:
+            return f"{nice(n)} (the person in reference image {ref_no[n]}: {cast[n]})"
+        return f"{nice(n)} ({cast[n]})"
+
+    body = TOKEN.sub(sub, text)
+    parts = []
+    if shot:
+        parts.append(SHOTS[shot] + ".")
+    parts.append(body.rstrip(".") + ".")
+    if ref_no:
+        parts.append("Keep each referenced person's face, hair, age and clothing exactly as in their reference image, "
+                     "but give them the new pose, action and expression described here; ignore the reference's "
+                     "background and pose.")
+    world = world_at(spec, seg_index)
+    if world:
+        parts.append(f"Setting and period: {world}.")
+    style = cfg.get("ai_images", {}).get("style", "")
+    if style:
+        parts.append(style)
+    return " ".join(parts), names
+
+
+def portrait_prompt(name: str, spec: dict, cfg: dict) -> str:
+    desc = (spec.get("cast") or {}).get(name) or {k.lower(): v for k, v in spec.get("cast", {}).items()}[name]
+    world = f" Period: {spec['world']}." if spec.get("world") else ""
+    return (f"Character reference photo of {desc}. Full figure from head to knees, standing, facing the camera "
+            f"with a neutral expression, plain dark grey studio background, soft even light, sharp detail on the "
+            f"face and clothing, photorealistic.{world} No text.")
+
+
+def video_seed(slug: str) -> int:
+    """One seed per video keeps its images in the same family of looks."""
+    return int(hashlib.sha256(slug.encode()).hexdigest()[:8], 16) % 2_000_000_000

@@ -1,0 +1,75 @@
+# Cinematic playbook: how to write a script that comes out right first time
+
+Read this before writing any script with `"footage_source": "ai"`. The pipeline does the heavy lifting
+(cast portraits, prompt building, image checks, music, parallax), but it can only be as good as the
+script. Free limits are tight (about 60 AI images and about 10 top-quality voice takes a day), so every
+prompt has to land on the first try.
+
+## 1. Story shape (documentary storytelling, not a lecture)
+
+1. **Cold open in a scene (0:00-0:30).** Drop the viewer into a specific moment: a place, a person, a
+   problem. No greeting, no "in this video". End the opening on a question the video will answer.
+2. **Stakes.** Why it mattered then, and why it matters to the viewer now.
+3. **The turn.** The surprising discovery, experiment or decision. Slow down here.
+4. **The method.** What the viewer can do with it, in clear steps (graphics for numbers and steps).
+5. **Payoff and next step.** Answer the opening question, give one action, point to the next video.
+
+Short sentences. One idea per segment. Every claim sourced (see CLAUDE.md).
+
+## 2. World and cast (consistency)
+
+- `"world"`: one line that fixes the period and place for every image, including what to show and
+  what must never appear. Be concrete about the things models get wrong: furniture, lighting, clothes.
+  Good: `"Ancient Greece, about 500 BC: marble halls, bronze oil lamps, guests recline on couches
+  (klinai) at low tables, everyone in plain wool tunics and robes with sandals; no chairs, glasses,
+  candles in candlesticks or modern objects"`.
+- When the story changes era or place, set `"world"` on that segment; it holds until changed again.
+- `"cast"`: every person who appears in more than one shot, including unnamed ones ("the student").
+  One line each: age, build, face, hair, the clothes they always wear, one distinctive detail.
+  Use `[name]` in visual notes. The pipeline makes one reference portrait per cast member and sends it
+  with every shot they are in, so their face and clothes stay the same.
+- Never write "the same man as before": add him to the cast instead.
+
+## 3. Writing visual notes (image prompts)
+
+Format: `"<shot>: <what the camera sees>"`. Shots: `extreme-wide`, `wide`, `medium`, `close-up`,
+`detail`, `aerial`, `low-angle`, `over-shoulder`, `silhouette`.
+
+- Describe a photograph, not an idea: subject + action + place + light. "close-up: [simonides] with
+  his eyes closed, dust drifting past, warm low sun on his face" beats "Simonides remembers".
+- One main subject per image. Crowds are fine in wide shots; avoid close-ups of hands and of many faces.
+- Name the light every time (dawn, torchlight, cold blue night, golden hour). It carries the mood.
+- No words in the picture: no signs, screens with text, books open to readable pages, labels.
+  Put words in an `on_screen` label or a graphic instead.
+- Abstract ideas become concrete symbols: memory = a glowing path through a familiar house;
+  forgetting = footprints fading in sand.
+- Facts and numbers are drawn graphics (`{"graphic": "number", ...}`), not AI images. They are free,
+  exact and readable.
+- Generic atmosphere can be a real video clip: `"stock: candle flame dark"`, `"stock: ocean waves
+  sunrise"`. Keep stock to things that have no era (fire, water, sky, dust, hands writing).
+
+## 4. Rhythm and budget
+
+- About one new image every 4-6 seconds of narration; the camera moves on each (3D parallax), and
+  shots dissolve into each other.
+- Vary the framing like an editor: establish (wide) -> people (medium) -> emotion (close-up) -> detail.
+  Never two of the same shot type in a row.
+- Budget for a 10-minute video: about 100 shots = roughly 60 AI images + 15 graphics + 25 stock clips.
+  If the script needs more AI images than the day's free limit, the footage step stops cleanly and
+  continues the next day where it left off.
+
+## 5. Music
+
+Set `"music"` on the script (the opening mood) and on any segment where the mood turns. Tracks in
+`assets/music`: `suspense` (mystery, danger, the cold open), `epic-ancient` (history, grandeur, the
+turn), `inspiring` (the method, the payoff). They cross-fade over 2.5 seconds. Change mood at most
+every 30-60 seconds. Make a new track with `python -m pipeline.music "<mood>" <name>`.
+
+## 6. Before producing
+
+- Every cast member has a description and appears as `[name]`.
+- `world` is set, with the "never show" list.
+- No two neighbouring shots share a shot type.
+- Numbers and steps are graphics.
+- Then run `python -m pipeline.produce <slug>` and read `REVIEW.md`: it lists the voice clarity and
+  any image the automatic check still flags after two remakes. Fix only those.

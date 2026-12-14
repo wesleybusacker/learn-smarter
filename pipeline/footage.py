@@ -19,6 +19,7 @@ import string
 import sys
 import urllib.parse
 import urllib.request
+from pathlib import Path
 
 from .common import DATA_DIR, config, load_env, load_spec, save_spec, video_dir, visuals
 
@@ -48,6 +49,36 @@ def shot_files(folder, i: int) -> list:
         if rest == "" or (len(rest) == 2 and rest[0] == "_" and rest[1] in string.ascii_lowercase):
             good.append(p)
     return sorted(good, key=lambda p: (p.stem != f"seg_{i:02d}", p.stem))
+
+
+def load_prompts(folder: Path) -> dict:
+    f = folder / "prompts.json"
+    return json.loads(f.read_text()) if f.exists() else {}
+
+
+def save_prompts(folder: Path, data: dict) -> None:
+    (folder / "prompts.json").write_text(json.dumps(data, indent=1, ensure_ascii=False))
+
+
+def make_cast(spec: dict, cfg: dict, folder: Path, ai_cfg: dict) -> tuple[dict, bool]:
+    """One reference portrait per character (footage/cast_<name>.jpg), made once and reused for every shot."""
+    from .aiimages import QuotaReached, generate
+    from .prompts import portrait_prompt, video_seed
+    refs = {}
+    for k, name in enumerate(n.lower() for n in spec["cast"]):
+        out = folder / f"cast_{name}.jpg"
+        if not out.exists():
+            try:
+                generate(portrait_prompt(name, spec, cfg), 768, 1024, out, ai_cfg, seed=video_seed(name) + k)
+                print(f"  cast: reference portrait for {name}")
+            except QuotaReached as exc:
+                print(f"  today's free image quota is used up; run this step again tomorrow ({exc})")
+                return refs, True
+            except Exception as exc:
+                print(f"  cast: portrait for {name} failed ({exc})")
+                continue
+        refs[name] = out
+    return refs, False
 
 
 def load_used() -> set[int]:
@@ -106,6 +137,11 @@ def fetch(slug: str) -> None:
     ai_cfg = cfg.get("ai_images", {})
     ai_size = (768, 1344) if vertical else (1344, 768)
     ai_stopped = False
+    use_refs = "flux-2" in ai_cfg.get("model", "")
+    cast_refs: dict[str, Path] = {}
+    prompts_log = load_prompts(folder)
+    if source == "ai" and spec.get("cast") and use_refs:
+        cast_refs, ai_stopped = make_cast(spec, cfg, folder, ai_cfg)
 
     for i, seg in enumerate(spec["segments"]):
         for j, query in enumerate(visuals(seg)[:26]):
@@ -121,9 +157,15 @@ def fetch(slug: str) -> None:
                 if ai_stopped:
                     continue
                 from .aiimages import QuotaReached, generate
+                from .prompts import build, video_seed
+                prompt, names = build(query, spec, cfg, with_refs=use_refs, seg_index=i)
+                refs = [cast_refs[n] for n in names if n in cast_refs]
                 try:
-                    generate(query, *ai_size, folder / f"{name}.png", ai_cfg)
-                    print(f"  {name}: AI image '{query[:60]}'")
+                    generate(prompt, *ai_size, folder / f"{name}.jpg", ai_cfg, refs=refs,
+                             seed=video_seed(slug) + i * 31 + j)
+                    prompts_log[name] = {"note": query, "prompt": prompt, "cast": names, "attempt": 1}
+                    save_prompts(folder, prompts_log)
+                    print(f"  {name}: AI image '{query[:60]}'" + (f" (+{len(refs)} cast ref)" if refs else ""))
                 except QuotaReached as exc:
                     print(f"  today's free image quota is used up; run this step again tomorrow ({exc})")
                     ai_stopped = True

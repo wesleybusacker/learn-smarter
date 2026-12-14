@@ -42,25 +42,35 @@ def _post(url: str, token: str, data: bytes, content_type: str) -> dict:
     return json.loads(raw)
 
 
-def _multipart(fields: dict) -> tuple[bytes, str]:
+def _multipart(fields: dict, files: dict | None = None) -> tuple[bytes, str]:
     boundary = uuid.uuid4().hex
     out = b""
     for k, v in fields.items():
         out += (f"--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n").encode()
+    for k, path in (files or {}).items():
+        out += (f"--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"; filename=\"{Path(path).name}\"\r\n"
+                f"Content-Type: image/jpeg\r\n\r\n").encode() + Path(path).read_bytes() + b"\r\n"
     out += f"--{boundary}--\r\n".encode()
     return out, f"multipart/form-data; boundary={boundary}"
 
 
-def generate(prompt: str, width: int, height: int, out: Path, cfg: dict) -> None:
+def generate(prompt: str, width: int, height: int, out: Path, cfg: dict, refs: list[Path] | None = None,
+             seed: int | None = None) -> Path:
+    """Make one image. `prompt` is used as given (pipeline/prompts.py builds it).
+    `refs`: up to 4 reference images (FLUX.2 only) so a character looks the same in every shot."""
     account = os.environ.get("CLOUDFLARE_ACCOUNT_ID")
     token = os.environ.get("CLOUDFLARE_API_TOKEN")
     if not account or not token:
         raise RuntimeError("CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN are not set")
     model = cfg.get("model", "@cf/black-forest-labs/flux-1-schnell")
-    full = f"{prompt}. {cfg.get('style', '')}".strip()
+    full = prompt
     url = API.format(account=account, model=model)
     if "flux-2" in model:  # FLUX.2 models take multipart form fields
-        data, ctype = _multipart({"prompt": full, "width": width, "height": height})
+        fields = {"prompt": full, "width": width, "height": height}
+        if seed is not None:
+            fields["seed"] = seed
+        files = {f"input_image_{i}": r for i, r in enumerate((refs or [])[:4])}
+        data, ctype = _multipart(fields, files)
     else:  # FLUX.1 schnell takes JSON and only makes 1024x1024 squares (render crops them to fit)
         data, ctype = json.dumps({"prompt": full, "steps": int(cfg.get("steps", 4))}).encode(), "application/json"
     res = _post(url, token, data, ctype)
@@ -74,3 +84,4 @@ def generate(prompt: str, width: int, height: int, out: Path, cfg: dict) -> None
         raw = base64.b64decode(img)
     out = out.with_suffix(".jpg" if raw[:2] == b"\xff\xd8" else ".png")
     out.write_bytes(raw)
+    return out

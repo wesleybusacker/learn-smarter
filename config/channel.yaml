@@ -63,7 +63,9 @@ voice:
                                   # Jessica cgSgspJ2msm6clMCkdW9, Alice Xb7hH8MSUJpSbSDYk0k2. Needs ELEVENLABS_API_KEY.
   elevenlabs_model: "eleven_multilingual_v2"
   gemini_model: "gemini-3.8-flash-tts"   # newer, more expressive (free tier: ~100 takes a day)
-  gemini_voice: "Fenrir"          # samples in project files v2/voice-samples. Others: Orus, Algenib (gravelly), Alnilam, Gacrux, Charon
+  target_wpm: 155                 # storyteller pace; slower takes are sped up slightly (max 15%)
+  gemini_fallback_models: ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]  # used when the daily free limit is hit
+  gemini_voice: "Algenib"         # gravelly storyteller (owner's pick, sample 03). Others: Fenrir, Orus, Alnilam, Gacrux, Charon
   gemini_style: "gripping cinematic documentary storyteller, deep and confident, brisk with suspense"
   elevenlabs_settings:            # lower stability = more expressive; style adds emphasis; speed 0.7-1.2
     stability: 0.4
@@ -98,7 +100,7 @@ ai_images:
   style: "cinematic film still, dramatic natural lighting, rich warm color grade, shallow depth of field, 35mm, photorealistic, no text, no watermark"
 
 footage:
-  source: stock                   # stock (Pixabay clips) | ai (cinematic AI stills, see ai_images)
+  source: ai                      # ai (cinematic AI stills, the channel default) | stock (Pixabay clips)
   shot_seconds: 2.5               # target length of one shot; long sentences get several shots
   min_height_short: 1080          # skip clips too small to look sharp on a phone
   motion_zoom: 0.06               # slow push-in on every clip (0 = none)

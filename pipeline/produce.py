@@ -1,4 +1,5 @@
-"""Run the whole build for one script: check -> voice -> align -> footage -> render -> check.
+"""Run the whole build for one script: check -> voice (retake if unclear) -> align -> footage -> image check (remake misses)
+-> render -> check -> REVIEW.md.
 
 Usage: python -m pipeline.produce <slug> [--test-tone]
 --test-tone swaps the voice for a quiet beep, to test the pipeline without a voice engine.
@@ -7,7 +8,36 @@ from __future__ import annotations
 
 import sys
 
+import shutil
+
 from . import align, check, footage, render, tts
+from .common import config, load_spec, video_dir
+
+
+def voice_ok(slug: str) -> bool:
+    """A take where the transcriber misses more than 8% of the script's words is mumbled or skipped."""
+    ratio = load_spec(slug).get("voice_match")
+    return ratio is None or ratio >= 0.92
+
+
+def review_note(slug: str) -> None:
+    """footage/../REVIEW.md: what passed, and anything the owner should look at before approving."""
+    import json
+    folder = video_dir(slug)
+    spec = load_spec(slug)
+    checks_file = folder / "footage" / "imagecheck.json"
+    checks = json.loads(checks_file.read_text()) if checks_file.exists() else {}
+    flagged = {n: r for n, r in checks.items() if not r.get("pass")}
+    lines = [f"# Review note: {spec.get('title', slug)}", ""]
+    ratio = spec.get("voice_match")
+    lines.append(f"- Voice: {round(ratio * 100) if ratio else '?'}% of words heard clearly" +
+                 ("" if voice_ok(slug) else "  <- listen to this one"))
+    lines.append(f"- Images: {len(checks) - len(flagged)}/{len(checks)} passed the automatic check")
+    for n, r in sorted(flagged.items()):
+        lines.append(f"  - {n}: {r.get('problem', '')}")
+    lines.append(f"- Length: {sum(float(s.get('duration', 0)) for s in spec['segments']):.0f}s")
+    (folder / "REVIEW.md").write_text("\n".join(lines) + "\n")
+    print("\n".join(lines))
 
 
 def produce(slug: str, test_tone: bool = False) -> int:
@@ -23,11 +53,21 @@ def produce(slug: str, test_tone: bool = False) -> int:
         print("  skipped for the test tone (estimated timings)")
     else:
         align.align(slug)
+        if not voice_ok(slug) and config()["voice"].get("engine") == "gemini":
+            print("  the take sounds unclear in places: recording one new take")
+            shutil.rmtree(video_dir(slug) / "audio" / "gemini_cache", ignore_errors=True)
+            tts.voice(slug)
+            align.align(slug)
     print("4/5 footage")
     footage.fetch(slug)
+    from . import imagecheck
+    print("   checking the AI images")
+    imagecheck.check(slug)
     print("5/5 render")
     render.render(slug)
-    return check.check(slug)
+    result = check.check(slug)
+    review_note(slug)
+    return result
 
 
 if __name__ == "__main__":

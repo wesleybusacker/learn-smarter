@@ -17,6 +17,7 @@ import base64
 import hashlib
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import urllib.error
@@ -297,6 +298,26 @@ def _find_audio(obj):
     return None
 
 
+def _gemini_request(model: str, voice_name: str, style: str, text: str) -> tuple[str, dict]:
+    if not model.startswith("gemini-3.8"):
+        # Older models: the style rides in the prompt text.
+        return (f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", {
+            "contents": [{"parts": [{"text": f"Narrate this as a {style}:\n\n{text}"}]}],
+            "generationConfig": {
+                "responseModalities": ["AUDIO"],
+                "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}},
+            },
+        })
+    # Gemini 3.8 TTS reads the text field word for word, so the style goes in speech_metadata.
+    return ("https://generativelanguage.googleapis.com/v1beta/interactions", {
+        "model": model,
+        "input": [{"type": "user_input", "content": [{"type": "text", "text": text, "annotations": [
+            {"type": "speech_metadata", "style": style}]}]}],
+        "response_format": {"type": "audio"},
+        "generation_config": {"speech_config": [{"voice": voice_name}]},
+    })
+
+
 def gemini_synthesize(slug: str, cfg: dict) -> None:
     """Free Gemini text-to-speech: the whole script in one take, read with a style direction.
 
@@ -311,54 +332,59 @@ def gemini_synthesize(slug: str, cfg: dict) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     text = "\n\n".join(seg["text"].strip() for seg in spec["segments"])
     style = cfg.get("gemini_style", "gripping cinematic documentary storyteller, deep and confident, brisk with suspense")
-    model = cfg.get("gemini_model", "gemini-3.8-flash-tts")
-    voice_name = cfg.get("gemini_voice", "Fenrir")
-    if model.startswith("gemini-2"):
-        # Older models: the style rides in the prompt text.
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-        body = {
-            "contents": [{"parts": [{"text": f"{style}\n\n{text}"}]}],
-            "generationConfig": {
-                "responseModalities": ["AUDIO"],
-                "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}},
-            },
-        }
-    else:
-        # Gemini 3.x TTS reads the text field word for word, so the style goes in speech_metadata.
-        url = "https://generativelanguage.googleapis.com/v1beta/interactions"
-        body = {
-            "model": model,
-            "input": [{"type": "user_input", "content": [{"type": "text", "text": text, "annotations": [
-                {"type": "speech_metadata", "style": style}]}]}],
-            "response_format": {"type": "audio"},
-            "generation_config": {"speech_config": [{"voice": voice_name}]},
-        }
+    models = [cfg.get("gemini_model", "gemini-3.8-flash-tts")] + list(cfg.get("gemini_fallback_models", []))
+    voice_name = cfg.get("gemini_voice", "Algenib")
     cache = out_dir / "gemini_cache"
     cache.mkdir(exist_ok=True)
-    digest = hashlib.sha256(json.dumps([model, body], sort_keys=True).encode()).hexdigest()[:16]
-    cached = cache / f"{digest}.pcm"
-    if cached.exists():
-        pcm = cached.read_bytes()
-        print("  reused the cached Gemini take (no request made)")
-    else:
+    pcm, errors = None, []
+    for model in models:
+        url, body = _gemini_request(model, voice_name, style, text)
+        digest = hashlib.sha256(json.dumps([model, body], sort_keys=True).encode()).hexdigest()[:16]
+        cached = cache / f"{digest}.pcm"
+        if cached.exists():
+            pcm = cached.read_bytes()
+            print(f"  reused the cached Gemini take ({model}, no request made)")
+            break
         req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
                                      headers={"Content-Type": "application/json", "x-goog-api-key": key})
         try:
             with urllib.request.urlopen(req, timeout=600) as r:
                 data = json.loads(r.read())
         except urllib.error.HTTPError as exc:
-            raise SystemExit(f"Gemini TTS failed ({exc.code}): {exc.read().decode()[:400]}")
+            errors.append(f"{model}: {exc.code} {exc.read().decode()[:200]}")
+            if exc.code in (429, 404, 503):  # daily limit, retired model or overloaded: try the next one
+                print(f"  {model} unavailable ({exc.code}); trying the next voice model")
+                continue
+            raise SystemExit(f"Gemini TTS failed: {errors[-1]}")
         audio = _find_audio(data)
         if audio is None:
-            raise SystemExit(f"Gemini TTS answered without audio: {str(data)[:300]}")
+            errors.append(f"{model}: answered without audio")
+            continue
         pcm = base64.b64decode(audio)
         if pcm[:4] == b"RIFF":  # a WAV file: keep only the samples
             import io
             with wave.open(io.BytesIO(pcm)) as w:
                 pcm = w.readframes(w.getnframes())
         cached.write_bytes(pcm)
+        print(f"  voiced with {model} ({voice_name})")
+        break
+    if pcm is None:
+        raise SystemExit("Gemini TTS failed on every model (free daily limits reset at midnight Pacific time):\n  "
+                         + "\n  ".join(errors))
     samples = np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768.0
     write_wav(out_dir / "narration.wav", samples, 24000)
+    # Pace: a take slower than the target speed is sped up a little (pitch stays the same).
+    wpm = len(text.split()) / (len(samples) / 24000) * 60
+    target = float(cfg.get("target_wpm", 0) or 0)
+    if target and wpm < target * 0.97:
+        tempo = min(target / wpm, 1.15)
+        tmp = out_dir / "narration_slow.wav"
+        (out_dir / "narration.wav").replace(tmp)
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(tmp), "-af", f"atempo={tempo:.3f}", str(out_dir / "narration.wav")],
+                       check=True)
+        tmp.unlink()
+        samples = samples[: int(len(samples) / tempo)]  # for the length printed below
+        print(f"  sped up {wpm:.0f} -> {wpm * tempo:.0f} words a minute")
     for seg in spec["segments"]:  # real timings come from the align step
         seg.pop("start", None)
         seg.pop("duration", None)
