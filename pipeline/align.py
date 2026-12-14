@@ -109,6 +109,9 @@ def align(slug: str) -> None:
     pause = float(cfg["voice"].get("pause_between_segments", 0.25))
     recorded = cfg["voice"].get("engine") == "recorded"
     words = script_words(spec)
+    if spec.get("word_timing") == "voice" and (folder / "audio" / "words.json").exists():
+        print("  word timings already measured by the voice engine (ElevenLabs): nothing to do")
+        return
 
     heard = None
     if cfg.get("alignment", {}).get("enabled", True):

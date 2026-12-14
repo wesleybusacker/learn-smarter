@@ -12,10 +12,13 @@ Writes audio/narration.wav and, for kokoro/elevenlabs, each segment's start and 
 """
 from __future__ import annotations
 
+import base64
+import hashlib
 import json
 import os
 import sys
 import tempfile
+import urllib.error
 import urllib.request
 import wave
 from pathlib import Path
@@ -83,33 +86,134 @@ def kokoro_engine(cfg: dict):
     return speak
 
 
-def elevenlabs_engine(cfg: dict):
+def elevenlabs_request(cfg: dict, key: str, text: str, prev: str, nxt: str, cache: Path) -> tuple[np.ndarray, dict]:
+    """One ElevenLabs call with timestamps: returns the audio and the per-character timings.
+
+    Answers are kept in audio/elevenlabs_cache/, so re-running the voice step with the same text,
+    voice and settings costs no characters. Change one segment and only its chunk is re-voiced.
+    """
+    url = (f"https://api.elevenlabs.io/v1/text-to-speech/{cfg['elevenlabs_voice_id']}/with-timestamps"
+           "?output_format=mp3_44100_128")
+    body = {"text": text, "model_id": cfg.get("elevenlabs_model", "eleven_multilingual_v2"),
+            "voice_settings": dict(cfg.get("elevenlabs_settings") or {})}
+    if prev:  # previous_text / next_text keep the intonation flowing across requests
+        body["previous_text"] = prev[-1000:]
+    if nxt:
+        body["next_text"] = nxt[:1000]
+    cache.mkdir(parents=True, exist_ok=True)
+    hit = cache / (hashlib.sha1(json.dumps([cfg["elevenlabs_voice_id"], body], sort_keys=True).encode()).hexdigest()[:16] + ".json")
+    if hit.exists():
+        data = json.loads(hit.read_text())
+        print("  (from cache: no characters used)")
+        return read_wav(hit.with_suffix(".wav")), data
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
+                                 headers={"xi-api-key": key, "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=180) as r:
+            data = json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        raise SystemExit(f"ElevenLabs said {e.code}: {e.read().decode(errors='replace')[:400]}")
+    with tempfile.TemporaryDirectory() as tmp:
+        a, b = Path(tmp) / "seg.mp3", Path(tmp) / "seg.wav"
+        a.write_bytes(base64.b64decode(data["audio_base64"]))
+        to_wav(a, b)
+        audio = read_wav(b)
+    write_wav(hit.with_suffix(".wav"), audio)
+    alignment = data.get("normalized_alignment") or data["alignment"]
+    hit.write_text(json.dumps(alignment))
+    return audio, alignment
+
+
+def tighten_pauses(audio: np.ndarray, words: list[dict], max_pause: float) -> tuple[np.ndarray, list[dict]]:
+    """Shorten silences between words to max_pause seconds (0 = keep them), cutting from the middle of
+    each gap so breaths stay natural. Word timings move with the cuts. Free: no extra voice characters."""
+    if max_pause <= 0:
+        return audio, words
+    keep, shift, cursor, out = [], 0.0, 0, []
+    for k, w in enumerate(words):
+        if k:
+            gap = w["s"] - words[k - 1]["e"]
+            if gap > max_pause:
+                cut = gap - max_pause
+                a = int((words[k - 1]["e"] + max_pause / 2) * RATE)
+                keep.append(audio[cursor:a])
+                cursor = a + int(cut * RATE)
+                shift += cut
+        out.append({**w, "s": round(w["s"] - shift, 3), "e": round(w["e"] - shift, 3)})
+    keep.append(audio[cursor:])
+    print(f"  tightened pauses longer than {max_pause}s: {shift:.1f}s shorter")
+    return np.concatenate(keep), out
+
+
+def elevenlabs_synthesize(slug: str, cfg: dict) -> None:
+    """Read the script in as few requests as possible so the voice flows like one take.
+
+    Segments are joined into chunks (under elevenlabs_chunk_chars each) and spoken in one go; the
+    character timings ElevenLabs returns give exact word and segment timings, so no align step is needed.
+    """
     load_env()
     key = os.environ.get("ELEVENLABS_API_KEY")
-    voice_id = cfg.get("elevenlabs_voice_id")
-    if not key or not voice_id:
+    if not key or not cfg.get("elevenlabs_voice_id"):
         raise SystemExit("ElevenLabs needs ELEVENLABS_API_KEY in .env and voice.elevenlabs_voice_id in config/channel.yaml.")
-    url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_128"
+    spec = load_spec(slug)
+    segs = spec["segments"]
+    limit = int(cfg.get("elevenlabs_chunk_chars", 2000))
+    chunks: list[list[int]] = [[]]
+    for i, seg in enumerate(segs):
+        size = sum(len(segs[j]["text"]) + 1 for j in chunks[-1])
+        if chunks[-1] and size + len(seg["text"]) > limit:
+            chunks.append([])
+        chunks[-1].append(i)
 
-    def speak(text: str, prev: str, nxt: str) -> np.ndarray:
-        # previous_text / next_text keep the intonation flowing between segments.
-        body = {"text": text, "model_id": cfg.get("elevenlabs_model", "eleven_multilingual_v2")}
-        if prev:
-            body["previous_text"] = prev
-        if nxt:
-            body["next_text"] = nxt
-        req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
-                                     headers={"xi-api-key": key, "Content-Type": "application/json",
-                                              "Accept": "audio/mpeg"})
-        with urllib.request.urlopen(req, timeout=120) as r:
-            mp3 = r.read()
-        with tempfile.TemporaryDirectory() as tmp:
-            a, b = Path(tmp) / "seg.mp3", Path(tmp) / "seg.wav"
-            a.write_bytes(mp3)
-            to_wav(a, b)
-            return read_wav(b)
+    pieces, words, offset, chars = [], [], 0.0, 0
+    for n, idx in enumerate(chunks):
+        texts = [segs[i]["text"].strip() for i in idx]
+        text = " ".join(texts)
+        prev = " ".join(segs[i]["text"] for i in chunks[n - 1]) if n else ""
+        nxt = " ".join(segs[i]["text"] for i in chunks[n + 1]) if n + 1 < len(chunks) else ""
+        cached = len(list((video_dir(slug) / "audio" / "elevenlabs_cache").glob("*.json")))
+        audio, al = elevenlabs_request(cfg, key, text, prev, nxt, video_dir(slug) / "audio" / "elevenlabs_cache")
+        if len(list((video_dir(slug) / "audio" / "elevenlabs_cache").glob("*.json"))) > cached:
+            chars += len(text)
+        starts, ends = al["character_start_times_seconds"], al["character_end_times_seconds"]
+        spoken = "".join(al["characters"])
+        pos = 0
+        for i, t in zip(idx, texts):
+            for w in t.split():
+                k = spoken.find(w, pos) if spoken == text else -1
+                if k < 0:  # alignment text differs (normalised): spread by position instead
+                    k = min(len(starts) - 1, round(pos * len(starts) / max(1, len(text))))
+                    last = min(len(ends) - 1, k + len(w) - 1)
+                else:
+                    last = k + len(w) - 1
+                words.append({"seg": i, "w": w, "s": round(offset + starts[k], 3), "e": round(offset + ends[last], 3)})
+                pos = (k + len(w)) if spoken == text else pos + len(w) + 1
+        pieces.append(audio)
+        offset += len(audio) / RATE
+        print(f"  chunk {n + 1}/{len(chunks)}: {len(text)} characters, {len(audio) / RATE:.1f}s")
 
-    return speak
+    audio, words = tighten_pauses(np.concatenate(pieces), words, float(cfg.get("max_pause", 0)))
+    tail = np.zeros(int(RATE * float(cfg.get("pause_between_segments", 0.25)) * 2), dtype=np.float32)
+    audio = np.concatenate([audio, tail])
+    total = len(audio) / RATE
+    firsts = {}
+    for w in words:
+        firsts.setdefault(w["seg"], w["s"])
+    bounds = [0.0] + [max(0.0, firsts[i] - 0.08) for i in range(1, len(segs))] + [total]  # cut just before the word
+    for i, seg in enumerate(segs):
+        seg["start"] = round(bounds[i], 3)
+        seg["duration"] = round(bounds[i + 1] - bounds[i], 3)
+
+    out_dir = video_dir(slug) / "audio"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    write_wav(out_dir / "narration.wav", audio)
+    (out_dir / "words.json").write_text(json.dumps(words, indent=1), encoding="utf-8")
+    spec["status"] = "voiced"
+    spec["narration_seconds"] = round(total, 2)
+    spec["word_timing"] = "voice"  # measured by ElevenLabs: the align step keeps these
+    save_spec(slug, spec)
+    wps = len(words) / max(0.1, words[-1]["e"] - words[0]["s"])
+    print(f"Narration: {total:.1f}s, {wps:.2f} words/s, {chars} characters used -> {out_dir / 'narration.wav'}")
 
 
 def test_tone_engine(cfg_all: dict):
@@ -186,7 +290,7 @@ def voice(slug: str, test_tone: bool = False) -> None:
     elif engine == "recorded":
         use_recording(slug)
     elif engine == "elevenlabs":
-        synthesize(slug, elevenlabs_engine(cfg_all["voice"]))
+        elevenlabs_synthesize(slug, cfg_all["voice"])
     else:
         synthesize(slug, kokoro_engine(cfg_all["voice"]))
 

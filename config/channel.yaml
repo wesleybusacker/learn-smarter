@@ -54,13 +54,22 @@ long:
   words_per_second: 2.5
 
 voice:
-  engine: elevenlabs                # kokoro (free) | elevenlabs (paid, better) | recorded (your own voice)
+  engine: elevenlabs              # kokoro (free) | elevenlabs (paid, better) | recorded (your own voice)
   kokoro_model: "full"            # full (~310 MB, best) | small (~90 MB, faster, lower quality)
   voice: "af_heart"               # kokoro voices to try: af_heart, af_bella, am_michael, bm_george, bf_emma
   speed: 1.0
   pause_between_segments: 0.25
-  elevenlabs_voice_id: "iP95p4xoKVk53GoZ742B"         # from the ElevenLabs voice library; needs ELEVENLABS_API_KEY in .env
+  elevenlabs_voice_id: "iP95p4xoKVk53GoZ742B"   # Chris (charming, down-to-earth). Others to try: Will bIHbv24MWmeRgasZH58o,
+                                  # Jessica cgSgspJ2msm6clMCkdW9, Alice Xb7hH8MSUJpSbSDYk0k2. Needs ELEVENLABS_API_KEY.
   elevenlabs_model: "eleven_multilingual_v2"
+  elevenlabs_settings:            # lower stability = more expressive; style adds emphasis; speed 0.7-1.2
+    stability: 0.4
+    similarity_boost: 0.75
+    style: 0.2
+    use_speaker_boost: true
+    speed: 1.0
+  max_pause: 0.45                 # trims longer silences between sentences (tighter tempo, costs nothing)
+  elevenlabs_chunk_chars: 2000    # the script is read in as few requests as possible so it flows like one take
 
 alignment:
   # Measures when each word is spoken so captions match the voice exactly.
