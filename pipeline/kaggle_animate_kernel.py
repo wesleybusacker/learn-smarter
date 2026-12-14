@@ -57,7 +57,8 @@ for k, job in enumerate(spec["jobs"]):
         image = load_image(os.path.join(root, job["image"])).resize((cfg["width"], cfg["height"]))
         video = pipe(image=image, prompt=job["prompt"], negative_prompt=negative, width=cfg["width"],
                      height=cfg["height"], num_frames=frames, num_inference_steps=cfg["steps"],
-                     guidance_scale=3.0, generator=torch.Generator("cpu").manual_seed(k)).frames[0]
+                     guidance_scale=3.0, max_sequence_length=256,
+                     generator=torch.Generator("cpu").manual_seed(k)).frames[0]
         export_to_video(video, f"/kaggle/working/{job['name']}.mp4", fps=fps)
         log(f"{job['name']}: ok in {time.time() - t:.0f}s")
     except Exception:
