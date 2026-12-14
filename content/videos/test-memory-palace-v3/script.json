@@ -73,7 +73,7 @@
     {
       "text": "That night became a memory technique. Picture a place you know, and put each thing you need to remember somewhere along the way.",
       "visual": [
-        "wide: a quiet modern home hallway in soft morning light, a few ordinary objects glowing gently on shelves along the way",
+        "stock: hallway home morning light",
         "stock: candle flame dark",
         "medium: a young woman at a desk at night with her eyes closed, a faint glowing outline of a house floating above her notes"
       ],
@@ -85,6 +85,7 @@
       "text": "In a 2017 study, people who practised it for half an hour a day went from remembering 26 words out of 72, to 62.",
       "visual": [
         "medium: a young man in a university lab at night studying a list of words on a computer screen, cool blue light",
+        "stock: computer screen text dark room",
         "close-up: the same young man smiling in quiet surprise at his desk, warm lamp light"
       ],
       "start": 44.4,
@@ -94,6 +95,7 @@
       "text": "And four months later, most of that was still there. The full method, step by step, is next.",
       "visual": [
         "stock: ocean waves sunrise",
+        "stock: greek temple ruins sunset",
         "extreme-wide: sunrise over ancient Greek temple ruins on a hill above the sea, golden light, birds in the sky"
       ],
       "world": "Ancient Greece, about 500 BC: marble and limestone halls, bronze oil lamps, clay wine cups, everyone in plain wool tunics and robes with sandals; no glasses, no modern clothing or objects",

@@ -63,8 +63,9 @@ def motion_prompt(note: str, image_prompt: str) -> str:
 def kaggle(*args: str, capture: bool = True) -> str:
     cli = Path(sys.executable).parent / "kaggle"
     out = subprocess.run([str(cli) if cli.exists() else "kaggle", *args], capture_output=capture, text=True)
-    if out.returncode:
-        raise RuntimeError(f"kaggle {' '.join(args[:2])} failed: {(out.stderr or out.stdout)[-600:]}")
+    text = (out.stdout or "") + (out.stderr or "")
+    if out.returncode or "error:" in text.lower():  # the CLI sometimes reports errors with exit code 0
+        raise RuntimeError(f"kaggle {' '.join(args[:2])} failed: {text[-600:].strip()}")
     return out.stdout
 
 
@@ -99,6 +100,7 @@ def animate(slug: str, only: list[str] | None = None, wait: bool = True) -> None
                     "height": int(cfg.get("height", 448)), "steps": int(cfg.get("steps", 30)),
                     "model": cfg.get("model", "Lightricks/LTX-Video")}
         (data / "jobs.json").write_text(json.dumps({"jobs": jobs, "settings": settings}, indent=1))
+        shutil.copy(KERNEL_SCRIPT, data / "animate_kernel.py")  # lets a website notebook run it too
         (data / "dataset-metadata.json").write_text(json.dumps(
             {"title": tag, "id": f"{user}/{tag}", "licenses": [{"name": "CC0-1.0"}]}))
         try:
@@ -116,7 +118,15 @@ def animate(slug: str, only: list[str] | None = None, wait: bool = True) -> None
             "enable_internet": True, "dataset_sources": [f"{user}/{tag}"], "competition_sources": [],
             "kernel_sources": []}))
         time.sleep(20)  # let the new dataset version settle before the notebook mounts it
-        kaggle("kernels", "push", "-p", str(kern))
+        try:
+            kaggle("kernels", "push", "-p", str(kern))
+        except RuntimeError as e:
+            if "too new" not in str(e).lower():
+                raise
+            print("  Kaggle won't start notebooks from the API for new accounts yet. On kaggle.com: new\n"
+                  f"  notebook, GPU T4, add input {user}/{tag}, run:\n"
+                  "  exec(open(__import__('glob').glob('/kaggle/input/**/animate_kernel.py', recursive=True)[0]).read())")
+            return
         print("  started the free GPU notebook on Kaggle")
     if wait:
         fetch(slug, user, tag)
