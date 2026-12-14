@@ -1,0 +1,169 @@
+"""Turn the AI stills into real moving shots, free, on Kaggle's GPUs (an open image-to-video model).
+
+    python -m pipeline.animate <slug> [--only seg_00,seg_02_b] [--wait]
+
+How it works (nothing runs on your own computer):
+1. The stills (footage/seg_*.jpg) and a motion prompt for each go up to a private Kaggle dataset.
+2. A private Kaggle notebook with a free GPU runs the open LTX-Video model on each still and makes a
+   short clip (about 5 seconds, 24 fps) that starts on the still itself, so it matches what the
+   image check approved.
+3. The clips come back as footage/seg_*.mp4; the stills move to footage/stills/ (kept for reruns).
+   Render then uses the clips; a still without a clip keeps its 3D camera move.
+
+Needs KAGGLE_USERNAME and KAGGLE_KEY (a free Kaggle account with a verified phone, for GPU access).
+Kaggle gives roughly 30 free GPU hours a week; a 10-minute video's 60 or so clips take a few hours.
+"""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+from .common import ROOT, config, load_env, load_spec, video_dir
+from .footage import load_prompts
+
+KERNEL_SCRIPT = ROOT / "pipeline" / "kaggle_animate_kernel.py"
+
+# Words in a shot note that suggest what should move, and how.
+MOTION_HINTS = [
+    (("fire", "flame", "torch", "lamp", "candle", "hearth"), "flames flicker and the light dances softly"),
+    (("dust", "smoke", "mist", "fog", "haze"), "dust and haze drift slowly through the light"),
+    (("sea", "ocean", "wave", "water", "river"), "water moves gently"),
+    (("crowd", "guests", "families", "people"), "people move naturally and subtly, small gestures"),
+    (("collaps", "falling", "caving", "crash"), "debris falls and dust bursts outward"),
+    (("wind", "cloak", "robe", "banner", "flag"), "fabric stirs in a light breeze"),
+    (("bird", "sky", "cloud", "sunrise", "sunset"), "clouds drift and birds glide"),
+]
+CAMERA = {
+    "close-up": "slow push in toward the face",
+    "wide": "slow cinematic dolly forward",
+    "extreme-wide": "slow drifting aerial camera",
+    "aerial": "slow drifting aerial camera",
+    "medium": "gentle handheld drift",
+    "detail": "very slow push in",
+    "low-angle": "slow tilt up",
+}
+
+
+def motion_prompt(note: str, image_prompt: str) -> str:
+    low = note.lower()
+    shot = low.split(":", 1)[0].strip() if ":" in low else ""
+    moves = [m for keys, m in MOTION_HINTS if any(k in low for k in keys)][:2]
+    camera = CAMERA.get(shot, "slow, steady cinematic camera move")
+    scene = image_prompt.split(" Setting and period:")[0]
+    return (f"{scene} {camera}; " + ("; ".join(moves) + "; " if moves else "")
+            + "realistic natural motion, cinematic film footage, stable faces and hands, no text")
+
+
+def kaggle(*args: str, capture: bool = True) -> str:
+    out = subprocess.run([sys.executable, "-m", "kaggle", *args], capture_output=capture, text=True)
+    if out.returncode:
+        raise RuntimeError(f"kaggle {' '.join(args[:2])} failed: {(out.stderr or out.stdout)[-600:]}")
+    return out.stdout
+
+
+def animate(slug: str, only: list[str] | None = None, wait: bool = True) -> None:
+    load_env()
+    user = os.environ.get("KAGGLE_USERNAME")
+    if not user or not os.environ.get("KAGGLE_KEY"):
+        raise SystemExit("KAGGLE_USERNAME and KAGGLE_KEY are not set (free Kaggle account, Settings > API)")
+    cfg = config().get("animation", {})
+    folder = video_dir(slug) / "footage"
+    log = load_prompts(folder)
+    jobs = []
+    for name, info in sorted(log.items()):
+        still = folder / f"{name}.jpg"
+        if only and name not in only:
+            continue
+        if not still.exists() or (folder / f"{name}.mp4").exists():
+            continue
+        jobs.append({"name": name, "image": f"{name}.jpg",
+                     "prompt": motion_prompt(info.get("note", ""), info.get("prompt", ""))})
+    if not jobs:
+        print("  nothing to animate (no stills without a clip)")
+        return
+
+    tag = f"ls-{slug}"[:45].lower()
+    with tempfile.TemporaryDirectory() as tmp:
+        data = Path(tmp) / "data"
+        data.mkdir()
+        for j in jobs:
+            shutil.copy(folder / j["image"], data / j["image"])
+        settings = {"seconds": float(cfg.get("seconds", 5)), "width": int(cfg.get("width", 768)),
+                    "height": int(cfg.get("height", 448)), "steps": int(cfg.get("steps", 30)),
+                    "model": cfg.get("model", "Lightricks/LTX-Video")}
+        (data / "jobs.json").write_text(json.dumps({"jobs": jobs, "settings": settings}, indent=1))
+        (data / "dataset-metadata.json").write_text(json.dumps(
+            {"title": tag, "id": f"{user}/{tag}", "licenses": [{"name": "CC0-1.0"}]}))
+        try:
+            kaggle("datasets", "version", "-p", str(data), "-m", "new shots", "--dir-mode", "zip")
+        except RuntimeError:
+            kaggle("datasets", "create", "-p", str(data), "--dir-mode", "zip")  # private by default
+        print(f"  uploaded {len(jobs)} stills to a private Kaggle dataset")
+
+        kern = Path(tmp) / "kernel"
+        kern.mkdir()
+        shutil.copy(KERNEL_SCRIPT, kern / "animate.py")
+        (kern / "kernel-metadata.json").write_text(json.dumps({
+            "id": f"{user}/{tag}-animate", "title": f"{tag}-animate", "code_file": "animate.py",
+            "language": "python", "kernel_type": "script", "is_private": True, "enable_gpu": True,
+            "enable_internet": True, "dataset_sources": [f"{user}/{tag}"], "competition_sources": [],
+            "kernel_sources": []}))
+        time.sleep(20)  # let the new dataset version settle before the notebook mounts it
+        kaggle("kernels", "push", "-p", str(kern))
+        print("  started the free GPU notebook on Kaggle")
+    if wait:
+        fetch(slug, user, tag)
+
+
+def fetch(slug: str, user: str | None = None, tag: str | None = None, timeout_min: int = 300) -> None:
+    load_env()
+    user = user or os.environ["KAGGLE_USERNAME"]
+    tag = tag or f"ls-{slug}"[:45].lower()
+    ref = f"{user}/{tag}-animate"
+    start = time.time()
+    while True:
+        status = kaggle("kernels", "status", ref)
+        low = status.lower()
+        if "complete" in low:
+            break
+        if "error" in low or "cancel" in low:
+            raise SystemExit(f"Kaggle notebook stopped: {status.strip()}  (log: kaggle kernels output {ref})")
+        if time.time() - start > timeout_min * 60:
+            raise SystemExit(f"still running after {timeout_min} min; run `python -m pipeline.animate {slug} --fetch` later")
+        print(f"  {status.strip()} ({(time.time() - start) / 60:.0f} min)")
+        time.sleep(60)
+    folder = video_dir(slug) / "footage"
+    stills = folder / "stills"
+    stills.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        kaggle("kernels", "output", ref, "-p", tmp)
+        got = 0
+        for clip in Path(tmp).glob("seg_*.mp4"):
+            still = folder / f"{clip.stem}.jpg"
+            if still.exists():
+                shutil.move(str(still), stills / still.name)
+            shutil.move(str(clip), folder / clip.name)
+            got += 1
+        log = Path(tmp) / "animate.log"
+        if log.exists():
+            print(log.read_text()[-1500:])
+    print(f"Animated {got} shots -> {folder}")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        raise SystemExit(__doc__)
+    s = sys.argv[1]
+    if "--fetch" in sys.argv:
+        fetch(s)
+    else:
+        only = None
+        if "--only" in sys.argv:
+            only = sys.argv[sys.argv.index("--only") + 1].split(",")
+        animate(s, only, wait="--no-wait" not in sys.argv)

@@ -58,7 +58,10 @@ Format: `"<shot>: <what the camera sees>"`. Shots: `extreme-wide`, `wide`, `medi
   shots dissolve into each other.
 - Vary the framing like an editor: establish (wide) -> people (medium) -> emotion (close-up) -> detail.
   Never two of the same shot type in a row.
-- Budget for a 10-minute video: about 100 shots = roughly 60 AI images + 15 graphics + 25 stock clips.
+- Mix for a 10-minute video: about 100 shots = roughly 55 AI images (animated into real motion on
+  Kaggle's free GPUs, see `pipeline/animate.py`) + 30 real clips or photos (Pixabay `stock:`, Wikimedia
+  `commons:`) + 15 graphics. Real footage is not only for "timeless" shots: use it wherever a real
+  place, object, landscape, crowd, hands at work or nature shot fits the line.
   If the script needs more AI images than the day's free limit, the footage step stops cleanly and
   continues the next day where it left off.
 

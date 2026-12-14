@@ -63,6 +63,14 @@ def produce(slug: str, test_tone: bool = False) -> int:
     from . import imagecheck
     print("   checking the AI images")
     imagecheck.check(slug)
+    import os
+    if config().get("animation", {}).get("enabled") and os.environ.get("KAGGLE_KEY"):
+        from . import animate
+        print("   animating the stills on Kaggle's free GPUs")
+        try:
+            animate.animate(slug)
+        except (SystemExit, RuntimeError) as exc:
+            print(f"  animation skipped ({exc}); stills keep their 3D camera move")
     print("5/5 render")
     render.render(slug)
     result = check.check(slug)

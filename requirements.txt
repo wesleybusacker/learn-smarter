@@ -8,3 +8,4 @@ google-auth-httplib2>=0.2
 Pillow>=10
 google-genai
 opencv-python-headless   # depth parallax on stills
+kaggle                   # free GPU animation (pipeline/animate.py)

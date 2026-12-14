@@ -158,6 +158,9 @@ def render_shot(shot: dict, frames: int, width: int, height: int, zoom: float, o
     except Exception:
         clip_len = 0
     offset = (shot["repeat"] * seconds * 1.3) % clip_len if clip_len > seconds + 1 else 0
+    if 0 < clip_len < seconds:  # a short clip (e.g. an animated still) plays slower instead of jumping back
+        stretch = min(seconds / clip_len, 1.8)
+        vf = f"setpts={stretch:.3f}*PTS," + vf
     run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-ss", f"{offset:.2f}", "-i", str(src),
          "-filter_complex", vf, "-an", "-frames:v", str(frames), *X264, str(out)])
 
