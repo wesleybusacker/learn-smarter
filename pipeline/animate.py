@@ -61,7 +61,8 @@ def motion_prompt(note: str, image_prompt: str) -> str:
 
 
 def kaggle(*args: str, capture: bool = True) -> str:
-    out = subprocess.run([sys.executable, "-m", "kaggle", *args], capture_output=capture, text=True)
+    cli = Path(sys.executable).parent / "kaggle"
+    out = subprocess.run([str(cli) if cli.exists() else "kaggle", *args], capture_output=capture, text=True)
     if out.returncode:
         raise RuntimeError(f"kaggle {' '.join(args[:2])} failed: {(out.stderr or out.stdout)[-600:]}")
     return out.stdout

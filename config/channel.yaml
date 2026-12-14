@@ -65,7 +65,7 @@ voice:
   gemini_model: "gemini-3.8-flash-tts"   # newer, more expressive (free tier: ~100 takes a day)
   target_wpm: 145                 # relaxed but brisk; only a clearly slow take is nudged up (max 6%, so it never sounds sped up)
   gemini_fallback_models: ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]  # used when the daily free limit is hit
-  gemini_voice: "Algenib"         # gravelly storyteller (owner's pick, sample 03). Others: Fenrir, Orus, Alnilam, Gacrux, Charon
+  gemini_voice: "Sadaltager"      # owner's pick (Dec 14, sample 6): knowledgeable, mature. Others: Gacrux, Charon, Orus, Alnilam
   gemini_style: "a mature man in his fifties with a deep, calm, confident baritone and a neutral American accent, telling a true story in a warm, relaxed documentary style at a steady pace"
   elevenlabs_settings:            # lower stability = more expressive; style adds emphasis; speed 0.7-1.2
     stability: 0.4
