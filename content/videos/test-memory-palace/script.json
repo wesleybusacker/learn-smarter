@@ -1,0 +1,43 @@
+{
+  "slug": "test-memory-palace",
+  "format": "long",
+  "series": "Brain Myths",
+  "parent": null,
+  "title": "TEST: The Banquet That Invented the Memory Palace",
+  "hook_options": [],
+  "title_options": [],
+  "description": "One-minute test of the cinematic style.",
+  "chapters": [],
+  "tags": ["memory palace", "method of loci"],
+  "offer": "forgetting-curve-planner",
+  "status": "scripted",
+  "ai_realistic": true,
+  "footage_source": "ai",
+  "sources": [
+    {"title": "Cicero, De Oratore II.86 (the story of Simonides)", "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cicero/de_Oratore/2B*.html"},
+    {"title": "Dresler et al. (2017), Neuron: mnemonic training reshapes brain networks (via ScienceDaily)", "url": "https://www.sciencedaily.com/releases/2017/03/170308131236.htm"}
+  ],
+  "segments": [
+    {"text": "Two and a half thousand years ago, a poet walked out of a banquet hall. Seconds later, the roof came down.",
+     "visual": ["ancient Greek banquet hall at night, oil lamps, guests reclining at long tables, a poet in a white robe walking toward the open door",
+                "ancient Greek stone hall collapsing, roof beams falling, dust exploding outward into the night"]},
+    {"text": "Everyone inside was killed. The bodies were so crushed that their own families couldn't tell who was who.",
+     "visual": ["ruins of a collapsed ancient Greek hall at dawn, dust in the air, grieving families in robes standing in the rubble",
+                "close-up of a grieving ancient Greek woman covering her face, soft dawn light, dust"]},
+    {"text": "But the poet, Simonides, closed his eyes. And he walked through the room in his mind.",
+     "visual": ["older ancient Greek poet with a grey beard standing still with eyes closed, dust drifting around him, warm dawn light",
+                "ghostly translucent memory of a banquet table with guests, glowing golden, seen through a dream-like haze"]},
+    {"text": "Who sat by the door. Who sat by the fire. One by one, he named every guest, just by remembering where they had been.",
+     "visual": ["ancient Greek banquet seen from above, guests at their places around a long table, warm candlelight",
+                "a glowing seat by a stone fireplace in an ancient hall, golden light, empty cup on the table",
+                "ancient Greek poet pointing across ruins while families look on, morning light"]},
+    {"text": "That night became a memory technique. Picture a place you know, and put each thing you need to remember somewhere along the way.",
+     "visual": ["a warm familiar house hallway in soft morning light, objects glowing gently on shelves along the path",
+                "a student at a desk at night with eyes closed, a faint glowing map of a house floating above the desk"]},
+    {"text": "In a 2017 study, people who practised it for half an hour a day went from remembering 26 words out of 72, to 62.",
+     "visual": ["modern university lab at night, a young adult memorising a list of words on a screen, cool blue light",
+                "a young adult smiling with quiet surprise at a desk, warm lamp light, notebook full of words"]},
+    {"text": "And four months later, most of that was still there. The full method, step by step, is next.",
+     "visual": ["sunrise over ancient Greek ruins on a hill above the sea, golden light, birds in the sky"]}
+  ]
+}

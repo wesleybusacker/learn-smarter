@@ -5,6 +5,7 @@ Usage: python -m pipeline.tts <slug> [--test-tone]
 Engines (config voice.engine):
   kokoro      free, runs on your computer (Apache-2.0 model)
   elevenlabs  paid, more natural; needs ELEVENLABS_API_KEY in .env and voice.elevenlabs_voice_id
+  gemini      free tier, natural, takes a style direction; needs GEMINI_API_KEY
   recorded    your own voice: record the whole script into content/videos/<slug>/audio/narration.wav
               (or .m4a / .mp3). Timings are measured later by the align step.
 
@@ -282,6 +283,59 @@ def use_recording(slug: str) -> None:
     print("Recording ready. Run the align step to measure segment timings.")
 
 
+def gemini_synthesize(slug: str, cfg: dict) -> None:
+    """Free Gemini text-to-speech: the whole script in one take, read with a style direction.
+
+    Saves audio/narration.wav, then works like a recorded voice: the align step measures timings.
+    """
+    load_env()
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        raise SystemExit("voice.engine is 'gemini' but GEMINI_API_KEY is not set (free key: aistudio.google.com)")
+    spec = load_spec(slug)
+    out_dir = video_dir(slug) / "audio"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    text = "\n\n".join(seg["text"].strip() for seg in spec["segments"])
+    style = cfg.get("gemini_style", "Read this like a calm, captivating documentary narrator.")
+    body = {
+        "contents": [{"parts": [{"text": f"{style}\n\n{text}"}]}],
+        "generationConfig": {
+            "responseModalities": ["AUDIO"],
+            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": cfg.get("gemini_voice", "Charon")}}},
+        },
+    }
+    cache = out_dir / "gemini_cache"
+    cache.mkdir(exist_ok=True)
+    model = cfg.get("gemini_model", "gemini-2.5-flash-preview-tts")
+    digest = hashlib.sha256(json.dumps([model, body], sort_keys=True).encode()).hexdigest()[:16]
+    cached = cache / f"{digest}.pcm"
+    if cached.exists():
+        pcm = cached.read_bytes()
+        print("  reused the cached Gemini take (no request made)")
+    else:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
+                                     headers={"Content-Type": "application/json", "x-goog-api-key": key})
+        try:
+            with urllib.request.urlopen(req, timeout=600) as r:
+                data = json.loads(r.read())
+        except urllib.error.HTTPError as exc:
+            raise SystemExit(f"Gemini TTS failed ({exc.code}): {exc.read().decode()[:400]}")
+        part = data["candidates"][0]["content"]["parts"][0]["inlineData"]
+        pcm = base64.b64decode(part["data"])
+        cached.write_bytes(pcm)
+    samples = np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768.0
+    write_wav(out_dir / "narration.wav", samples, 24000)
+    for seg in spec["segments"]:  # real timings come from the align step
+        seg.pop("start", None)
+        seg.pop("duration", None)
+    spec["status"] = "voiced"
+    spec.pop("word_timing", None)
+    (out_dir / "words.json").unlink(missing_ok=True)
+    save_spec(slug, spec)
+    print(f"Gemini narration: {len(samples) / 24000:.1f}s -> {out_dir / 'narration.wav'}")
+
+
 def voice(slug: str, test_tone: bool = False) -> None:
     cfg_all = config()
     engine = cfg_all["voice"].get("engine", "kokoro")
@@ -291,6 +345,8 @@ def voice(slug: str, test_tone: bool = False) -> None:
         use_recording(slug)
     elif engine == "elevenlabs":
         elevenlabs_synthesize(slug, cfg_all["voice"])
+    elif engine == "gemini":
+        gemini_synthesize(slug, cfg_all["voice"])
     else:
         synthesize(slug, kokoro_engine(cfg_all["voice"]))
 

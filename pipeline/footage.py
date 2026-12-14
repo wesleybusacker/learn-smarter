@@ -102,6 +102,10 @@ def fetch(slug: str) -> None:
     used_now: set[int] = set()
     credits = list(spec.get("footage_credits", []))
     warned = False
+    source = spec.get("footage_source") or cfg.get("footage", {}).get("source", "stock")
+    ai_cfg = cfg.get("ai_images", {})
+    ai_size = (768, 1344) if vertical else (1344, 768)
+    ai_stopped = False
 
     for i, seg in enumerate(spec["segments"]):
         for j, query in enumerate(visuals(seg)[:26]):
@@ -109,6 +113,19 @@ def fetch(slug: str) -> None:
                 continue
             name = shot_name(i, j)
             if any((folder / f"{name}{ext}").exists() for ext in MEDIA_EXT):
+                continue
+            if source == "ai":
+                if ai_stopped:
+                    continue
+                from .aiimages import QuotaReached, generate
+                try:
+                    generate(query, *ai_size, folder / f"{name}.png", ai_cfg)
+                    print(f"  {name}: AI image '{query[:60]}'")
+                except QuotaReached as exc:
+                    print(f"  today's free image quota is used up; run this step again tomorrow ({exc})")
+                    ai_stopped = True
+                except Exception as exc:
+                    print(f"  {name}: image failed ({exc})")
                 continue
             if not key:
                 if not warned:

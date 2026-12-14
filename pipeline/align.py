@@ -107,7 +107,7 @@ def align(slug: str) -> None:
         raise SystemExit("No narration yet. Run the voice step first.")
     total = media_duration(narration)
     pause = float(cfg["voice"].get("pause_between_segments", 0.25))
-    recorded = cfg["voice"].get("engine") == "recorded"
+    recorded = cfg["voice"].get("engine") in ("recorded", "gemini")  # one take: measure boundaries
     words = script_words(spec)
     if spec.get("word_timing") == "voice" and (folder / "audio" / "words.json").exists():
         print("  word timings already measured by the voice engine (ElevenLabs): nothing to do")

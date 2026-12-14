@@ -1,0 +1,73 @@
+"""AI-generated stills for the cinematic look, made free with Cloudflare Workers AI.
+
+Used by the footage step when `footage.source` is "ai" (config) or a script sets "footage_source": "ai".
+Each `visual` string becomes an image prompt; the channel's `ai_images.style` is added to every
+prompt so the whole video shares one look. The render step moves each still (slow push-in).
+
+Free tier: 10,000 neurons a day (resets 00:00 UTC). Needs CLOUDFLARE_ACCOUNT_ID and
+CLOUDFLARE_API_TOKEN (a token made from the "Workers AI" template).
+"""
+from __future__ import annotations
+
+import base64
+import json
+import os
+import urllib.error
+import urllib.request
+import uuid
+from pathlib import Path
+
+API = "https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{model}"
+
+
+class QuotaReached(Exception):
+    pass
+
+
+def _post(url: str, token: str, data: bytes, content_type: str) -> dict:
+    req = urllib.request.Request(url, data=data, method="POST",
+                                 headers={"Authorization": f"Bearer {token}", "Content-Type": content_type})
+    try:
+        with urllib.request.urlopen(req, timeout=180) as r:
+            raw = r.read()
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode(errors="replace")[:400]
+        if exc.code == 429 or "neuron" in body.lower() or "limit" in body.lower():
+            raise QuotaReached(body)
+        raise RuntimeError(f"Cloudflare {exc.code}: {body}")
+    if raw[:2] == b"\xff\xd8" or raw[:4] == b"\x89PNG":  # some models answer with the image itself
+        return {"_bytes": raw}
+    return json.loads(raw)
+
+
+def _multipart(fields: dict) -> tuple[bytes, str]:
+    boundary = uuid.uuid4().hex
+    out = b""
+    for k, v in fields.items():
+        out += (f"--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n").encode()
+    out += f"--{boundary}--\r\n".encode()
+    return out, f"multipart/form-data; boundary={boundary}"
+
+
+def generate(prompt: str, width: int, height: int, out: Path, cfg: dict) -> None:
+    account = os.environ.get("CLOUDFLARE_ACCOUNT_ID")
+    token = os.environ.get("CLOUDFLARE_API_TOKEN")
+    if not account or not token:
+        raise RuntimeError("CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN are not set")
+    model = cfg.get("model", "@cf/black-forest-labs/flux-1-schnell")
+    full = f"{prompt}. {cfg.get('style', '')}".strip()
+    url = API.format(account=account, model=model)
+    if "flux-2" in model:  # FLUX.2 models take multipart form fields
+        data, ctype = _multipart({"prompt": full, "width": width, "height": height})
+    else:
+        data, ctype = json.dumps({"prompt": full, "steps": int(cfg.get("steps", 4)),
+                                  "width": width, "height": height}).encode(), "application/json"
+    res = _post(url, token, data, ctype)
+    if "_bytes" in res:
+        out.write_bytes(res["_bytes"])
+        return
+    result = res.get("result", res)
+    img = result.get("image") if isinstance(result, dict) else None
+    if not img:
+        raise RuntimeError(f"no image in answer: {str(res)[:300]}")
+    out.write_bytes(base64.b64decode(img))
