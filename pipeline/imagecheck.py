@@ -66,7 +66,9 @@ def pick_stock(note: str, setting: str, thumbs: list[bytes], key: str) -> int | 
         + (f" The story is set in: {setting}." if setting else "")
         + f" Below are first frames of {len(thumbs)} candidate clips, numbered from 0. Pick the one that"
         " clearly shows what the description asks for and nothing that breaks the setting (no text, logos,"
-        " end screens or wrong era). If none fits, answer -1. Reply as JSON: {\"pick\": <number>, \"why\": \"...\"}")}]
+        " screens, end screens, people in modern clothes for a historical story, or wrong era). It must also"
+        " match the film's look: cinematic, moody, warm natural light, like a high-end history documentary;"
+        " reject bright corporate, cheesy or home-video looking clips. Be strict: if none fits, answer -1. Reply as JSON: {\"pick\": <number>, \"why\": \"...\"}")}]
     for i, raw in enumerate(thumbs):
         parts.append({"text": f"Clip {i}:"})
         parts.append({"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(raw).decode()}})

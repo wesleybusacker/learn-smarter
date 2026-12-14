@@ -51,6 +51,10 @@ Format: `"<shot>: <what the camera sees>"`. Shots: `extreme-wide`, `wide`, `medi
   and logged, so keep these to a few key shots.
 - Generic atmosphere can be a real video clip: `"stock: candle flame dark"`, `"stock: ocean waves
   sunrise"`. Keep stock to things that have no era (fire, water, sky, dust, hands writing).
+- Every real clip must look like it belongs in the same film. AI checks each candidate's frame against
+  the shot and the film's look (cinematic, moody, warm light) and rejects screens, text, modern people
+  in a historical story, and bright corporate or home-video clips; a shot with no fitting clip becomes
+  an AI image. When in doubt, use an AI image: a consistent look beats "real" footage that feels random.
 
 ## 4. Rhythm and budget
 
@@ -58,10 +62,10 @@ Format: `"<shot>: <what the camera sees>"`. Shots: `extreme-wide`, `wide`, `medi
   shots dissolve into each other.
 - Vary the framing like an editor: establish (wide) -> people (medium) -> emotion (close-up) -> detail.
   Never two of the same shot type in a row.
-- Mix for a 10-minute video: about 100 shots = roughly 55 AI images (animated into real motion on
-  Kaggle's free GPUs, see `pipeline/animate.py`) + 30 real clips or photos (Pixabay `stock:`, Wikimedia
-  `commons:`) + 15 graphics. Real footage is not only for "timeless" shots: use it wherever a real
-  place, object, landscape, crowd, hands at work or nature shot fits the line.
+- Mix for a 10-minute video: about 100 shots = roughly 70 AI images (animated into real motion on
+  Kaggle's free GPUs, see `pipeline/animate.py`) + 15 real clips or photos (Pixabay `stock:`, Wikimedia
+  `commons:`) + 15 graphics. Use real footage only where it clearly fits the line and the look:
+  landscapes, ruins, nature, fire, water, hands at work.
   If the script needs more AI images than the day's free limit, the footage step stops cleanly and
   continues the next day where it left off.
 
