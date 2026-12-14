@@ -1,7 +1,8 @@
 # Channel bible: Claude reads this before every task. Edit it to change the channel.
 
 channel:
-  name: "Learn Like the Ancients"  # chosen Dec 14 (owner delegated): handle @LearnLikeTheAncients was free
+  name: "Learn Like the Ancients"  # channel created Dec 14, 2026
+  handle: "@LearnLikeTheAncients"
   tagline: "Ancient methods, modern proof."
   niche: "Science-backed studying, memory and productivity"
   promise: >
