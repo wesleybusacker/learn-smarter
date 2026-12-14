@@ -3,6 +3,10 @@
 channel:
   name: "Learn Like the Ancients"  # channel created Dec 14, 2026
   handle: "@LearnLikeTheAncients"
+  playlists:   # created Dec 14 in Studio; add each new video to the one that fits
+    memory: "Memory Techniques: How to Remember Anything"
+    study: "How to Study: Ancient Methods, Modern Proof"
+    thinkers: "Great Minds on Learning: Seneca, Socrates and More"
   tagline: "Ancient methods, modern proof."
   niche: "Science-backed studying, memory and productivity"
   promise: >
