@@ -1,0 +1,27 @@
+# Your offers. Every video points to exactly one of these (its `offer` in script.json).
+# You make the products in your own product factory; this file only tells the channel about them.
+#
+# kind: free  -> a free download that collects an email (the usual offer in a video)
+#       paid  -> a paid product (sold from your emails, your store, and some videos)
+# url:  the page viewers land on (Gumroad, Kit, Beehiiv...). Leave "" until it exists:
+#       the check step warns, and the upload step refuses to publish a video whose offer has no URL.
+# tracking: true adds ?utm_source=youtube&utm_medium=video&utm_campaign=<video slug> to the link,
+#       so your store or email tool can show which video brought each sign-up or sale.
+
+products:
+  - id: forgetting-curve-planner
+    kind: free
+    name: "Spaced Repetition Planner (printable + Notion)"
+    pitch: "a free planner that tells you exactly what to review each day, so nothing slips"
+    url: ""
+    tracking: true
+    topics: ["spaced repetition", "forgetting curve", "revision schedule", "exam prep"]
+
+  - id: exam-revision-system
+    kind: paid
+    name: "The Exam Revision System"
+    pitch: "the complete system: planner, active-recall question bank template and a 30-day revision plan"
+    price_usd: 19
+    url: ""
+    tracking: true
+    topics: ["exam prep", "active recall", "revision", "spaced repetition"]

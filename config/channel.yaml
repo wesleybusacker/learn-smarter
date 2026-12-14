@@ -1,0 +1,119 @@
+# Channel bible: Claude reads this before every task. Edit it to change the channel.
+
+channel:
+  name: "Learn Smarter Lab"       # placeholder: pick your own name
+  niche: "Science-backed studying, memory and productivity"
+  promise: >
+    Every video explains one learning method, shows the research behind it,
+    and gives the viewer a tool to use it the same day.
+  audience: >
+    English-speaking students aged 16+ and adults learning a skill or studying for an exam
+    (university, professional certificates, languages, career changers). Worldwide, US/UK/CA/AU weighted.
+  language: "en"
+  tone: "Clear, warm, practical, a little playful. Show, don't hype. Never promise results the research doesn't support."
+  series:
+    - name: "Method Breakdown"
+      format: long
+      idea: "One evidence-based method (spaced repetition, active recall, interleaving...): what it is, the research, how to do it step by step, common mistakes."
+    - name: "Brain Myths"
+      format: both
+      idea: "A popular belief about learning tested against the research (learning styles, highlighting, all-nighters)."
+    - name: "Study Mistakes"
+      format: long
+      idea: "The 3-5 most common mistakes with one habit, and the fix for each."
+    - name: "60-Second Method"
+      format: short
+      idea: "One technique in under a minute, cut from a long video and pointing back to it."
+  forbidden_topics:
+    - diagnosing or treating ADHD, dyslexia, anxiety, depression or any condition
+    - medication, "study drugs", nootropics or supplements
+    - medical, financial, legal or political advice
+    - cheating, plagiarism or ways around exam rules
+    - real people's private lives
+    - anything aimed at children under 13
+
+cadence:
+  long_per_week: 1
+  long_publish_day: "saturday"
+  shorts_per_week: 3              # cut from the week's long video
+  shorts_days: ["monday", "wednesday", "friday"]
+  publish_time_local: "18:00"     # 18:00 SAST = 11:00 New York
+  timezone: "Africa/Johannesburg"
+
+shorts:
+  width: 1080
+  height: 1920
+  target_seconds: [30, 60]        # advice, not a rule: Shorts may run up to 3 minutes
+  max_seconds: 180                # YouTube's hard limit for Shorts
+  words_per_second: 2.6
+
+long:
+  width: 1920
+  height: 1080
+  target_minutes: [8, 15]
+  words_per_second: 2.5
+
+voice:
+  engine: kokoro                  # kokoro (free) | elevenlabs (paid, better) | recorded (your own voice)
+  kokoro_model: "full"            # full (~310 MB, best) | small (~90 MB, faster, lower quality)
+  voice: "af_heart"               # kokoro voices to try: af_heart, af_bella, am_michael, bm_george, bf_emma
+  speed: 1.0
+  pause_between_segments: 0.25
+  elevenlabs_voice_id: ""         # from the ElevenLabs voice library; needs ELEVENLABS_API_KEY in .env
+  elevenlabs_model: "eleven_multilingual_v2"
+
+alignment:
+  # Measures when each word is spoken so captions match the voice exactly.
+  # Uses faster-whisper (free, runs on your computer). If it isn't installed,
+  # timing is estimated and captions may drift slightly.
+  enabled: true
+  whisper_model: "base.en"        # tiny.en is faster, small.en is more accurate
+
+captions:
+  font: "Montserrat ExtraBold"    # bundled in assets/fonts
+  size_short: 84
+  size_long: 58
+  words_per_chunk: 3
+  uppercase_short: true
+  primary_colour: "&H00FFFFFF"    # ASS colours are &HAABBGGRR (white)
+  highlight_colour: "&H0000D7FF"  # gold: the word being spoken right now
+  outline: 6
+
+footage:
+  shot_seconds: 2.5               # target length of one shot; long sentences get several shots
+  min_height_short: 1080          # skip clips too small to look sharp on a phone
+  motion_zoom: 0.06               # slow push-in on every clip (0 = none)
+
+music:
+  folder: "assets/music"          # drop royalty-free tracks here (YouTube Studio > Audio Library)
+  volume_db: -20
+  duck: true                      # music dips automatically while the voice speaks
+
+audio:
+  loudness_lufs: -14              # YouTube's playback target
+
+sfx:
+  folder: "assets/sfx"            # optional: short whoosh/pop sounds played on cuts
+  volume_db: -18
+
+upload:
+  default_privacy: "private"      # always private first; scheduling sets publishAt
+  category_id: "27"               # 27 = Education
+  made_for_kids: false
+  default_tags: ["study tips", "how to study", "learning", "memory", "productivity"]
+
+description:
+  footer: |
+    New method every Saturday. Subscribe so you don't miss it.
+  affiliate_note: "Some links above are affiliate links: I may earn a small commission at no cost to you."
+
+trends:
+  youtube_keywords:
+    - "how to study"
+    - "study tips"
+    - "active recall"
+    - "spaced repetition"
+    - "how to remember what you read"
+    - "productivity system"
+  max_channel_subscribers: 200000   # focus on small channels whose wins you can learn from
+  lookback_days: 30

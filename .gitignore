@@ -1,0 +1,14 @@
+.env
+client_secret.json
+token.json
+.venv/
+__pycache__/
+models/*.onnx
+models/*.bin
+content/videos/*/audio/
+content/videos/*/footage/
+content/videos/*/build/
+content/videos/*/final.mp4
+content/videos/*/preview.jpg
+data/trends/*.csv
+data/stats/*.csv

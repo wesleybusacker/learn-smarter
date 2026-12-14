@@ -1,0 +1,133 @@
+"""Fetch free stock footage from Pixabay: one clip per `visual` search of each segment.
+
+Usage: python -m pipeline.footage <slug>
+Needs PIXABAY_API_KEY in .env (free: log in at pixabay.com, then open https://pixabay.com/api/docs/).
+
+Your own files always win: drop mp4/mov/png/jpg files into content/videos/<slug>/footage/ named
+seg_03.mp4 (first shot of segment 3), seg_03_b.png (second shot), and so on. Screen recordings and
+simple diagrams usually beat stock footage for this channel. Existing files are never overwritten.
+
+Picking rules: for Shorts, vertical clips first, then 4K landscape clips (sharp enough to crop),
+then anything else (rendered with a blurred background instead of a blurry crop). Clips already
+used in earlier videos are avoided, so the channel doesn't keep showing the same shots.
+"""
+from __future__ import annotations
+
+import json
+import os
+import string
+import sys
+import urllib.parse
+import urllib.request
+
+from .common import DATA_DIR, config, load_env, load_spec, save_spec, video_dir, visuals
+
+API = "https://pixabay.com/api/videos/"
+MEDIA_EXT = (".mp4", ".mov", ".webm", ".m4v", ".png", ".jpg", ".jpeg")
+USED_FILE = DATA_DIR / "used_footage.json"
+
+
+def shot_name(i: int, j: int) -> str:
+    return f"seg_{i:02d}" if j == 0 else f"seg_{i:02d}_{string.ascii_lowercase[j]}"
+
+
+def shot_files(folder, i: int) -> list:
+    """All footage files for segment i, in shot order (seg_03.*, seg_03_b.*, seg_03_c.* ...)."""
+    if not folder.exists():
+        return []
+    files = [p for p in folder.glob(f"seg_{i:02d}*") if p.suffix.lower() in MEDIA_EXT]
+    good = []
+    for p in files:
+        rest = p.stem[len(f"seg_{i:02d}"):]
+        if rest == "" or (len(rest) == 2 and rest[0] == "_" and rest[1] in string.ascii_lowercase):
+            good.append(p)
+    return sorted(good, key=lambda p: (p.stem != f"seg_{i:02d}", p.stem))
+
+
+def load_used() -> set[int]:
+    try:
+        return set(json.loads(USED_FILE.read_text()))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return set()
+
+
+def save_used(used: set[int]) -> None:
+    USED_FILE.parent.mkdir(parents=True, exist_ok=True)
+    USED_FILE.write_text(json.dumps(sorted(used)))
+
+
+def best_rendition(hit: dict) -> dict:
+    options = [v for v in hit.get("videos", {}).values() if v.get("url") and v.get("width")]
+    options = [v for v in options if v["width"] <= 3840 and v["height"] <= 3840] or options
+    return max(options, key=lambda v: v["width"] * v["height"]) if options else {}
+
+
+def search(query: str, key: str, vertical: bool, min_h: int, avoid: set[int]) -> tuple[dict, dict] | None:
+    params = {"key": key, "q": query[:100], "per_page": 50, "safesearch": "true", "order": "popular"}
+    with urllib.request.urlopen(API + "?" + urllib.parse.urlencode(params), timeout=30) as r:
+        hits = json.load(r).get("hits", [])
+    best, best_score = None, None
+    for h in hits:
+        v = best_rendition(h)
+        if not v:
+            continue
+        w, ht = v["width"], v["height"]
+        if vertical:
+            fits = 2 if (ht > w and ht >= min_h) else 1 if w >= 3840 else 0
+        else:
+            fits = 2 if (w >= ht and w >= 1920) else 1 if w >= ht else 0
+        score = (h["id"] not in avoid, fits, min(h.get("duration", 0), 15) >= 4, h.get("downloads", 0))
+        if best_score is None or score > best_score:
+            best, best_score = (h, v), score
+    return best
+
+
+def fetch(slug: str) -> None:
+    load_env()
+    cfg = config()
+    key = os.environ.get("PIXABAY_API_KEY")
+    spec = load_spec(slug)
+    folder = video_dir(slug) / "footage"
+    folder.mkdir(parents=True, exist_ok=True)
+    vertical = spec.get("format", "short") == "short"
+    min_h = int(cfg.get("footage", {}).get("min_height_short", 1080))
+    used_before = load_used()
+    used_now: set[int] = set()
+    credits = list(spec.get("footage_credits", []))
+    warned = False
+
+    for i, seg in enumerate(spec["segments"]):
+        for j, query in enumerate(visuals(seg)[:26]):
+            name = shot_name(i, j)
+            if any((folder / f"{name}{ext}").exists() for ext in MEDIA_EXT):
+                continue
+            if not key:
+                if not warned:
+                    print("  no PIXABAY_API_KEY in .env: shots without your own files get a plain background")
+                    warned = True
+                continue
+            try:
+                found = search(query, key, vertical, min_h, used_before | used_now)
+            except Exception as exc:  # network or API problem: keep going
+                print(f"  {name}: search failed ({exc})")
+                continue
+            if not found:
+                print(f"  {name}: nothing found for '{query}' (try simpler concrete nouns)")
+                continue
+            hit, rendition = found
+            used_now.add(hit["id"])
+            urllib.request.urlretrieve(rendition["url"], folder / f"{name}.mp4")
+            credit = f"Pixabay #{hit['id']} by {hit.get('user', 'unknown')}"
+            if credit not in credits:
+                credits.append(credit)
+            print(f"  {name}: '{query}' -> {rendition['width']}x{rendition['height']}")
+
+    save_used(used_before | used_now)
+    spec["footage_credits"] = credits
+    save_spec(slug, spec)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        raise SystemExit("Usage: python -m pipeline.footage <slug>")
+    fetch(sys.argv[1])

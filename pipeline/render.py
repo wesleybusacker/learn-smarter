@@ -1,0 +1,285 @@
+"""Assemble the final video with FFmpeg.
+
+Usage: python -m pipeline.render <slug>
+Output: content/videos/<slug>/final.mp4, preview.jpg and build/frames/*.jpg (for a quick look)
+
+What it does:
+- cuts each segment into shots of about footage.shot_seconds, cutting on word boundaries
+- frames every clip properly: vertical clips and 4K clips are cropped, smaller landscape clips sit
+  on a blurred copy of themselves instead of being cropped and stretched
+- adds a slow push-in to every shot
+- burns in captions that follow the voice word by word, highlighting the word being spoken
+- mixes narration, music (ducked under the voice) and optional cut sounds, levelled to -14 LUFS
+"""
+from __future__ import annotations
+
+import json
+import math
+import os
+import random
+import sys
+from pathlib import Path
+
+from .common import ROOT, config, fmt_settings, load_spec, media_duration, media_size, run, save_spec, video_dir
+from .footage import shot_files
+
+FPS = 30
+IMAGE_EXT = (".png", ".jpg", ".jpeg")
+X264 = ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p"]
+
+
+# ---------- timing ----------
+
+def load_words(folder: Path, spec: dict, pause: float) -> list[dict]:
+    path = folder / "audio" / "words.json"
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    from .align import estimate  # no align step run: estimate on the fly
+    return estimate(spec, pause)
+
+
+def plan_shots(spec: dict, words: list[dict], footage: Path, shot_seconds: float) -> list[dict]:
+    """Split every segment into shots, cutting on word starts. Returns shots with absolute start/end."""
+    shots = []
+    for i, seg in enumerate(spec["segments"]):
+        start, end = float(seg["start"]), float(seg["start"]) + float(seg["duration"])
+        files = shot_files(footage, i)
+        n = max(len(files), math.ceil((end - start) / shot_seconds), 1)
+        n = min(n, max(1, int((end - start) / 1.2)))  # never shorter than ~1.2 s a shot
+        seg_word_starts = [w["s"] for w in words if w["seg"] == i and start + 0.6 < w["s"] < end - 0.6]
+        cuts = [start]
+        for k in range(1, n):
+            ideal = start + (end - start) * k / n
+            cut = min(seg_word_starts, key=lambda s: abs(s - ideal)) if seg_word_starts else ideal
+            if cut - cuts[-1] >= 0.8:
+                cuts.append(cut)
+        cuts.append(end)
+        for k in range(len(cuts) - 1):
+            src = files[k % len(files)] if files else None
+            repeat = k // len(files) if files else 0
+            shots.append({"seg": i, "start": cuts[k], "end": cuts[k + 1], "src": src, "repeat": repeat})
+    return shots
+
+
+# ---------- video ----------
+
+def motion(width: int, height: int, seconds: float, zoom: float) -> str:
+    if zoom <= 0:
+        return ""
+    return (f",scale=w='trunc({width}*(1+{zoom}*t/{max(seconds, 0.5):.3f})/2)*2':h=-2:eval=frame,"
+            f"crop={width}:{height}")
+
+
+def render_shot(shot: dict, frames: int, width: int, height: int, zoom: float, out: Path) -> None:
+    src: Path | None = shot["src"]
+    seconds = frames / FPS
+    cover = f"scale={width}:{height}:force_original_aspect_ratio=increase,crop={width}:{height},setsar=1"
+    if src is None:
+        run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"color=c=0x101826:s={width}x{height}:r={FPS}",
+             "-frames:v", str(frames), *X264, str(out)])
+        return
+    if src.suffix.lower() in IMAGE_EXT:
+        # Images: fit inside the frame over a blurred copy, with a slow zoom.
+        vf = (f"split[a][b];[a]{cover},gblur=sigma=40,eq=brightness=-0.1[bg];"
+              f"[b]scale={width}:{height}:force_original_aspect_ratio=decrease[fg];"
+              f"[bg][fg]overlay=(W-w)/2:(H-h)/2,fps={FPS}{motion(width, height, seconds, zoom)},setsar=1")
+        run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-framerate", str(FPS), "-i", str(src),
+             "-filter_complex", vf, "-frames:v", str(frames), *X264, str(out)])
+        return
+
+    w, h = media_size(src)
+    target_vertical = height > width
+    src_vertical = h > w
+    can_crop = (src_vertical == target_vertical) or (target_vertical and w >= 3840)
+    if can_crop:
+        vf = f"{cover},fps={FPS}{motion(width, height, seconds, zoom)},setsar=1"
+    else:  # wrong orientation and not sharp enough to crop: blurred background fill
+        vf = (f"split[a][b];[a]{cover},gblur=sigma=40,eq=brightness=-0.12[bg];"
+              f"[b]scale={width}:{height}:force_original_aspect_ratio=decrease[fg];"
+              f"[bg][fg]overlay=(W-w)/2:(H-h)/2,fps={FPS}{motion(width, height, seconds, zoom)},setsar=1")
+    try:
+        clip_len = media_duration(src)
+    except Exception:
+        clip_len = 0
+    offset = (shot["repeat"] * seconds * 1.3) % clip_len if clip_len > seconds + 1 else 0
+    run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-ss", f"{offset:.2f}", "-i", str(src),
+         "-filter_complex", vf, "-an", "-frames:v", str(frames), *X264, str(out)])
+
+
+# ---------- captions ----------
+
+def ass_time(t: float) -> str:
+    cs = int(round(max(0.0, t) * 100))
+    h, cs = divmod(cs, 360000)
+    m, cs = divmod(cs, 6000)
+    s, cs = divmod(cs, 100)
+    return f"{h}:{m:02d}:{s:02d}.{cs:02d}"
+
+
+def ass_escape(text: str) -> str:
+    return text.replace("\\", "").replace("{", "(").replace("}", ")").replace("\n", " ")
+
+
+def chunk_words(words: list[dict], n: int) -> list[list[dict]]:
+    chunks, cur = [], []
+    for w in words:
+        if cur and (w["seg"] != cur[-1]["seg"] or len(cur) >= n or cur[-1]["w"][-1:] in ".?!:;,"):
+            chunks.append(cur)
+            cur = []
+        cur.append(w)
+    if cur:
+        chunks.append(cur)
+    return chunks
+
+
+def build_captions(spec: dict, words: list[dict], cfg: dict, width: int, height: int, path: Path) -> None:
+    cap = cfg["captions"]
+    short = spec.get("format", "short") == "short"
+    size = cap["size_short"] if short else cap["size_long"]
+    margin_v = int(height * 0.28) if short else int(height * 0.07)
+    upper = short and cap.get("uppercase_short", True)
+    hi, base = cap["highlight_colour"], cap["primary_colour"]
+    lines = [
+        "[Script Info]", "ScriptType: v4.00+", f"PlayResX: {width}", f"PlayResY: {height}", "WrapStyle: 0",
+        "ScaledBorderAndShadow: yes", "",
+        "[V4+ Styles]",
+        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, "
+        "Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+        f"Style: Cap,{cap['font']},{size},{base},&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,{cap['outline']},3,2,70,70,{margin_v},1",
+        f"Style: Top,{cap['font']},{int(size * 0.7)},{base},&H000000FF,&H00000000,&H99000000,0,0,0,0,100,100,0,0,3,16,0,8,80,80,{int(height * 0.1)},1",
+        "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
+    ]
+    for chunk in chunk_words(words, int(cap["words_per_chunk"])):
+        texts = [ass_escape(w["w"].upper() if upper else w["w"]) for w in chunk]
+        for k, w in enumerate(chunk):
+            start = w["s"]
+            end = chunk[k + 1]["s"] if k + 1 < len(chunk) else w["e"] + 0.15
+            parts = [f"{{\\c{hi}&}}{t}{{\\c{base}&}}" if j == k else t for j, t in enumerate(texts)]
+            lines.append(f"Dialogue: 0,{ass_time(start)},{ass_time(end)},Cap,,0,0,0,,{' '.join(parts)}")
+    for seg in spec["segments"]:
+        if seg.get("on_screen"):
+            t0, t1 = float(seg["start"]), float(seg["start"]) + float(seg["duration"])
+            lines.append(f"Dialogue: 1,{ass_time(t0)},{ass_time(t1)},Top,,0,0,0,,{ass_escape(seg['on_screen'])}")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+# ---------- audio ----------
+
+def pick(folder: Path) -> list[Path]:
+    return [p for p in folder.glob("*") if p.suffix.lower() in (".mp3", ".wav", ".m4a", ".ogg")] if folder.exists() else []
+
+
+def audio_graph(cfg: dict, music: Path | None, sfx: Path | None, cut_times: list[float]) -> tuple[list[str], str]:
+    """Extra inputs and the filter graph. Input 1 is the narration."""
+    inputs, parts, mix = [], ["[1:a]aresample=48000,asplit=2[voice][key]"], ["[voice]"]
+    idx = 2
+    if music:
+        inputs += ["-stream_loop", "-1", "-i", str(music)]
+        chain = f"[{idx}:a]aresample=48000,volume={cfg['music']['volume_db']}dB[mus]"
+        if cfg["music"].get("duck", True):
+            chain += ";[mus][key]sidechaincompress=threshold=0.02:ratio=6:attack=30:release=500[musd]"
+            mix.append("[musd]")
+        else:
+            mix.append("[mus]")
+            parts[0] = "[1:a]aresample=48000[voice]"
+        parts.append(chain)
+        idx += 1
+    else:
+        parts[0] = "[1:a]aresample=48000[voice]"
+    if sfx and cut_times:
+        inputs += ["-i", str(sfx)]
+        n = len(cut_times)
+        parts.append(f"[{idx}:a]aresample=48000,volume={cfg['sfx']['volume_db']}dB,asplit={n}" + "".join(f"[s{k}]" for k in range(n)))
+        for k, t in enumerate(cut_times):
+            ms = max(0, int((t - 0.08) * 1000))
+            parts.append(f"[s{k}]adelay={ms}|{ms}[d{k}]")
+            mix.append(f"[d{k}]")
+    lufs = cfg.get("audio", {}).get("loudness_lufs", -14)
+    parts.append(f"{''.join(mix)}amix=inputs={len(mix)}:duration=first:dropout_transition=0:normalize=0,"
+                 f"loudnorm=I={lufs}:TP=-1.5:LRA=11,aresample=48000[a]")
+    return inputs, ";".join(parts)
+
+
+# ---------- main ----------
+
+def render(slug: str) -> Path:
+    cfg = config()
+    spec = load_spec(slug)
+    if any("duration" not in s or "start" not in s for s in spec["segments"]):
+        raise SystemExit("Segments have no timings yet. Run the voice step (and the align step for a recorded voice).")
+    fmt = fmt_settings(spec, cfg)
+    width, height = int(fmt["width"]), int(fmt["height"])
+    foot_cfg = cfg.get("footage", {})
+    pause = float(cfg["voice"].get("pause_between_segments", 0.25))
+
+    folder = video_dir(slug)
+    work = folder / "build"
+    work.mkdir(exist_ok=True)
+    for old in work.glob("part_*.mp4"):
+        old.unlink()
+    words = load_words(folder, spec, pause)
+    shots = plan_shots(spec, words, folder / "footage", float(foot_cfg.get("shot_seconds", 2.5)))
+
+    parts = []
+    for k, shot in enumerate(shots):
+        frames = max(1, round(shot["end"] * FPS) - round(shot["start"] * FPS))
+        out = work / f"part_{k:03d}.mp4"
+        render_shot(shot, frames, width, height, float(foot_cfg.get("motion_zoom", 0.06)), out)
+        parts.append(out)
+    print(f"  {len(parts)} shots rendered")
+
+    concat_list = work / "parts.txt"
+    concat_list.write_text("".join(f"file '{p.name}'\n" for p in parts))
+    video = work / "video.mp4"
+    run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(concat_list), "-c", "copy", str(video)])
+
+    captions = work / "captions.ass"
+    build_captions(spec, words, cfg, width, height, captions)
+
+    total = sum(float(s["duration"]) for s in spec["segments"])
+    narration = folder / "audio" / "narration.wav"
+    final = folder / "final.mp4"
+    fonts_rel = os.path.relpath(ROOT / "assets" / "fonts", work).replace("\\", "/")
+    # Relative paths, run from the build folder: Windows drive letters (C:) break FFmpeg filter syntax.
+    vf = f"[0:v]ass={captions.name}:fontsdir={fonts_rel}[v]"
+
+    tracks = pick(ROOT / cfg["music"]["folder"])
+    music = random.choice(tracks) if tracks else None
+    sounds = pick(ROOT / cfg.get("sfx", {}).get("folder", "assets/sfx"))
+    sfx = random.choice(sounds) if sounds else None
+    cut_times = [float(s["start"]) for s in spec["segments"][1:]]
+    extra_inputs, af = audio_graph(cfg, music, sfx, cut_times)
+
+    cmd = ["ffmpeg", "-y", "-v", "error", "-i", str(video.resolve()), "-i", str(narration.resolve()), *extra_inputs,
+           "-filter_complex", f"{vf};{af}", "-map", "[v]", "-map", "[a]", "-t", f"{total:.3f}",
+           *X264, "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart",
+           str(final.resolve())]
+    run(cmd, cwd=work)
+
+    frames_dir = work / "frames"
+    frames_dir.mkdir(exist_ok=True)
+    for old in frames_dir.glob("*.jpg"):
+        old.unlink()
+    run(["ffmpeg", "-y", "-v", "error", "-ss", f"{min(1.5, total / 2):.2f}", "-i", str(final), "-frames:v", "1",
+         str(folder / "preview.jpg")])
+    for pct in (10, 30, 50, 70, 90):
+        run(["ffmpeg", "-y", "-v", "error", "-ss", f"{total * pct / 100:.2f}", "-i", str(final), "-frames:v", "1",
+             "-vf", "scale=-2:720", str(frames_dir / f"at_{pct:02d}pct.jpg")])
+
+    chapters = [{"time": f"{int(s['start'] // 60)}:{int(s['start'] % 60):02d}", "title": s["chapter"]}
+                for s in spec["segments"] if s.get("chapter")]
+    if chapters:
+        chapters[0]["time"] = "0:00"
+        spec["chapters"] = chapters
+    spec["status"] = "rendered"
+    spec["final_seconds"] = round(total, 2)
+    spec["music_track"] = music.name if music else None
+    save_spec(slug, spec)
+    print(f"Rendered {final} ({total:.1f}s, {len(shots)} shots, captions {spec.get('word_timing', 'estimated')})")
+    return final
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        raise SystemExit("Usage: python -m pipeline.render <slug>")
+    render(sys.argv[1])
