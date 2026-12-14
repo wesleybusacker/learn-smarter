@@ -20,8 +20,10 @@ import random
 import sys
 from pathlib import Path
 
-from .common import ROOT, config, fmt_settings, load_spec, media_duration, media_size, run, save_spec, video_dir
-from .footage import shot_files
+from .common import (ROOT, config, fmt_settings, load_spec, media_duration, media_size, run, save_spec, video_dir,
+                     visuals)
+from .footage import MEDIA_EXT, shot_files, shot_name
+from .graphics import render_graphic
 
 FPS = 30
 IMAGE_EXT = (".png", ".jpg", ".jpeg")
@@ -38,14 +40,32 @@ def load_words(folder: Path, spec: dict, pause: float) -> list[dict]:
     return estimate(spec, pause)
 
 
+def segment_sources(seg: dict, i: int, footage: Path) -> list:
+    """The segment's shots in order: drawn graphics (dicts) and footage files (yours or downloaded)."""
+    own = shot_files(footage, i)
+    out, used = [], set()
+    for j, v in enumerate(visuals(seg)):
+        if isinstance(v, dict):
+            out.append(v)
+            continue
+        match = next((p for p in own if p.stem == shot_name(i, j) and p.suffix.lower() in MEDIA_EXT), None)
+        if match:
+            out.append(match)
+            used.add(match)
+    out += [p for p in own if p not in used]  # extra files you dropped in
+    return out
+
+
 def plan_shots(spec: dict, words: list[dict], footage: Path, shot_seconds: float) -> list[dict]:
     """Split every segment into shots, cutting on word starts. Returns shots with absolute start/end."""
     shots = []
     for i, seg in enumerate(spec["segments"]):
         start, end = float(seg["start"]), float(seg["start"]) + float(seg["duration"])
-        files = shot_files(footage, i)
+        files = segment_sources(seg, i, footage)
         n = max(len(files), math.ceil((end - start) / shot_seconds), 1)
         n = min(n, max(1, int((end - start) / 1.2)))  # never shorter than ~1.2 s a shot
+        if any(isinstance(f, dict) for f in files):  # graphics need time to animate: one shot per item
+            n = max(1, min(len(files), n))
         seg_word_starts = [w["s"] for w in words if w["seg"] == i and start + 0.6 < w["s"] < end - 0.6]
         cuts = [start]
         for k in range(1, n):
@@ -71,8 +91,11 @@ def motion(width: int, height: int, seconds: float, zoom: float) -> str:
 
 
 def render_shot(shot: dict, frames: int, width: int, height: int, zoom: float, out: Path) -> None:
-    src: Path | None = shot["src"]
+    src = shot["src"]
     seconds = frames / FPS
+    if isinstance(src, dict):
+        render_graphic(src, frames, width, height, out, X264)
+        return
     cover = f"scale={width}:{height}:force_original_aspect_ratio=increase,crop={width}:{height},setsar=1"
     if src is None:
         run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"color=c=0x101826:s={width}x{height}:r={FPS}",

@@ -22,7 +22,7 @@
     "memory"
   ],
   "offer": "forgetting-curve-planner",
-  "status": "scripted",
+  "status": "rendered",
   "ai_realistic": false,
   "sources": [
     {
@@ -38,64 +38,138 @@
     {
       "text": "You'll forget most of what you studied today. Unless you do this.",
       "visual": [
-        "student tired desk night",
-        "notebook pages"
+        {
+          "graphic": "title",
+          "text": "You'll forget most of it",
+          "sub": "unless you do one thing"
+        },
+        "student studying notes desk"
       ],
-      "on_screen": "THE FORGETTING CURVE"
+      "start": 0.0,
+      "duration": 3.578
     },
     {
       "text": "In the eighteen eighties, Hermann Ebbinghaus memorised lists of nonsense syllables, and timed how fast they slipped away.",
       "visual": [
-        "old books library",
         "handwriting ink paper",
-        "pocket watch"
-      ]
+        {
+          "graphic": "title",
+          "text": "Hermann Ebbinghaus",
+          "sub": "timed his own forgetting, 1880s"
+        }
+      ],
+      "start": 3.578,
+      "duration": 7.183
     },
     {
       "text": "The steepest drop came in the first hour. By the next day, relearning a list took him about two thirds of the original effort.",
       "visual": [
-        "clock time lapse",
-        "graph chart"
+        {
+          "graphic": "curve",
+          "title": "How fast we forget",
+          "x_label": "Time",
+          "y_label": "Remembered",
+          "marks": [
+            "20 min",
+            "1 hour",
+            "1 day"
+          ]
+        },
+        {
+          "graphic": "number",
+          "value": "2/3",
+          "label": "of the original effort to relearn, one day later"
+        }
       ],
-      "on_screen": "1 day later: 2/3 the effort"
+      "start": 10.761,
+      "duration": 7.482
     },
     {
       "text": "In twenty fifteen, researchers in Amsterdam repeated his experiment, and got almost the same curve.",
       "visual": [
-        "amsterdam canal",
-        "laboratory research"
-      ]
+        {
+          "graphic": "quote",
+          "text": "Same curve, 130 years later.",
+          "source": "Murre & Dros, University of Amsterdam, 2015"
+        },
+        "amsterdam canal houses"
+      ],
+      "start": 18.243,
+      "duration": 6.223
     },
     {
       "text": "So what actually helps? Testing yourself.",
       "visual": [
-        "question mark",
-        "flash cards"
-      ]
+        {
+          "graphic": "title",
+          "text": "Test yourself."
+        }
+      ],
+      "start": 24.466,
+      "duration": 2.639
     },
     {
       "text": "In a classic study, students who practised recalling a passage remembered far more a week later than students who simply reread it.",
       "visual": [
-        "students exam classroom",
-        "writing notes",
-        "calendar"
+        "students writing exam",
+        {
+          "graphic": "bars",
+          "title": "Remembered a week later",
+          "items": [
+            [
+              "Rereading",
+              40
+            ],
+            [
+              "Recall practice",
+              60
+            ]
+          ],
+          "show_values": false
+        }
       ],
-      "on_screen": "Recall beats rereading"
+      "start": 27.105,
+      "duration": 7.887
     },
     {
       "text": "Rereading feels productive. Recalling feels hard. But that effort is what made it last.",
       "visual": [
         "reading book highlighter",
-        "thinking person"
-      ]
+        {
+          "graphic": "quote",
+          "text": "Rereading feels productive. Recalling feels hard. The effort is what makes it last."
+        }
+      ],
+      "start": 34.992,
+      "duration": 5.498
     },
     {
       "text": "Tonight, close your notes, write down everything you remember, then check what you missed.",
       "visual": [
-        "closing book",
-        "writing in notebook"
+        {
+          "graphic": "steps",
+          "title": "Try it tonight",
+          "items": [
+            "Close your notes",
+            "Write everything you remember",
+            "Check what you missed"
+          ]
+        }
       ],
-      "on_screen": "Try it tonight"
+      "start": 40.49,
+      "duration": 4.879
     }
-  ]
+  ],
+  "narration_seconds": 45.37,
+  "word_timing": "measured",
+  "footage_credits": [
+    "Pixabay #214500 by Earth_to_Infinity",
+    "Pixabay #24540 by CLEARSTREAMFILM",
+    "Pixabay #174761 by Matthias_Groeneveld",
+    "Pixabay #87592 by oybekostanov",
+    "Pixabay #263961 by AbdulWahab_092",
+    "Pixabay #20072 by Engin_Akyurt"
+  ],
+  "final_seconds": 45.37,
+  "music_track": null
 }

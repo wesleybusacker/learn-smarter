@@ -73,6 +73,8 @@ def search(query: str, key: str, vertical: bool, min_h: int, avoid: set[int]) ->
     hits = json.loads(get(API + "?" + urllib.parse.urlencode(params), timeout=30)).get("hits", [])
     best, best_score = None, None
     for h in hits:
+        if "ai-generated" in h.get("tags", "").lower().replace(" ", "-"):
+            continue  # keep stock real, so videos don't need the AI disclosure
         v = best_rendition(h)
         if not v:
             continue
@@ -103,6 +105,8 @@ def fetch(slug: str) -> None:
 
     for i, seg in enumerate(spec["segments"]):
         for j, query in enumerate(visuals(seg)[:26]):
+            if isinstance(query, dict):  # a drawn graphic: nothing to download
+                continue
             name = shot_name(i, j)
             if any((folder / f"{name}{ext}").exists() for ext in MEDIA_EXT):
                 continue

@@ -87,15 +87,12 @@ def fmt_settings(spec: dict, cfg: dict) -> dict:
     return cfg["shorts"] if spec.get("format", "short") == "short" else cfg["long"]
 
 
-def visuals(seg: dict) -> list[str]:
-    """A segment's footage searches as a list (the script may give one string or a list)."""
+def visuals(seg: dict) -> list:
+    """A segment's shots as a list: stock searches (strings) and drawn graphics (dicts, see graphics.py)."""
     v = seg.get("visual")
-    if isinstance(v, list):
-        out = [str(x).strip() for x in v if str(x).strip()]
-    elif v:
-        out = [str(v).strip()]
-    else:
-        out = []
+    items = v if isinstance(v, list) else [v] if v else []
+    out = [x if isinstance(x, dict) else str(x).strip() for x in items]
+    out = [x for x in out if x]
     return out or [seg.get("text", "")[:60]]
 
 

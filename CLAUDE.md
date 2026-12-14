@@ -94,7 +94,13 @@ Each video lives in `content/videos/<slug>/`:
 }
 ```
 
-`visual` can be one search string or a list (one per shot). Pixabay searches concrete nouns well
+`visual` can be one search string or a list (one per shot). A shot can also be a drawn graphic
+(free, always on topic, use one for every key fact; full list in `pipeline/graphics.py`): `{"graphic": "title", "text": "Test yourself."}`,
+`{"graphic": "number", "value": "2/3", "label": "of the effort, one day later"}`,
+`{"graphic": "curve", "title": "...", "marks": ["20 min", "1 hour", "1 day"]}` (add `"reviews": true` for
+the spaced-repetition sawtooth), `{"graphic": "bars", "items": [["Rereading", 40], ["Recall", 60]]}`,
+`{"graphic": "steps", "items": ["...", "..."]}` or `{"graphic": "quote", "text": "...", "source": "..."}`.
+Stock clips tagged AI-generated are skipped. Pixabay searches concrete nouns well
 ("library desk notebook", not "the feeling of forgetting"). Aim for a new shot every 2-3 seconds:
 a 3-sentence segment wants 3 or 4 visuals.
 
