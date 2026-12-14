@@ -62,11 +62,11 @@ voice:
   elevenlabs_voice_id: "iP95p4xoKVk53GoZ742B"   # Chris (charming, down-to-earth). Others to try: Will bIHbv24MWmeRgasZH58o,
                                   # Jessica cgSgspJ2msm6clMCkdW9, Alice Xb7hH8MSUJpSbSDYk0k2. Needs ELEVENLABS_API_KEY.
   elevenlabs_model: "eleven_multilingual_v2"
-  gemini_model: "gemini-3.8-flash-tts"   # newer, more expressive (free tier: ~100 takes a day)
+  gemini_model: "gemini-3.1-flash-tts-preview"   # the model sample 27 was made with; keep it so the voice matches
   target_wpm: 0                   # no speed change: the voice must sound exactly like the chosen sample
   gemini_fallback_models: []      # no fallback: another model changes the voice. If the daily limit is hit, voice the video tomorrow
-  gemini_voice: "Sadaltager"      # owner's pick (Dec 14, sample 6): knowledgeable, mature. Others: Gacrux, Charon, Orus, Alnilam
-  gemini_style: "a mature man in his fifties with a deep, calm, confident baritone and a neutral American accent, telling a true story in a warm, relaxed documentary style at a steady pace"
+  gemini_voice: "Charon"          # owner's pick (Dec 14, sample 27 "Charon, documentary")
+  gemini_style: "deep, rich-voiced history documentary narrator, authoritative but warm, steady measured pace, slight gravitas"
   elevenlabs_settings:            # lower stability = more expressive; style adds emphasis; speed 0.7-1.2
     stability: 0.4
     similarity_boost: 0.75
