@@ -8,6 +8,8 @@ import sys
 import time
 import traceback
 
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
+
 LOG = open("/kaggle/working/animate.log", "w")
 
 
@@ -37,6 +39,13 @@ if torch.cuda.device_count() and torch.cuda.get_device_properties(0).total_memor
 else:
     pipe.to("cuda")
 pipe.vae.enable_tiling()
+pipe.vae.enable_slicing()
+if hasattr(pipe.vae, "use_framewise_decoding"):
+    pipe.vae.use_framewise_decoding = True  # decode a few frames at a time: the big memory spike on 16 GB cards
+small_gpu = torch.cuda.get_device_properties(0).total_memory < 20e9
+if small_gpu:  # T4: 16 GB. Fewer pixels and frames keep each clip under the memory limit.
+    cfg["width"], cfg["height"] = min(cfg["width"], 704), min(cfg["height"], 416)
+    cfg["seconds"] = min(cfg["seconds"], 4)
 
 fps = 24
 frames = int(round(cfg["seconds"] * fps / 8)) * 8 + 1  # LTX wants 8k+1 frames
@@ -53,4 +62,7 @@ for k, job in enumerate(spec["jobs"]):
         log(f"{job['name']}: ok in {time.time() - t:.0f}s")
     except Exception:
         log(f"{job['name']}: FAILED\n{traceback.format_exc()[-800:]}")
+    import gc
+    gc.collect()
+    torch.cuda.empty_cache()
 log("done")
