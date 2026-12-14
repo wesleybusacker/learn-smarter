@@ -60,6 +60,34 @@ def motion_prompt(note: str, image_prompt: str) -> str:
             + "realistic natural motion, cinematic film footage, stable faces and hands, no text")
 
 
+MOTION_ASK = """You write the prompt for an image-to-video model (LTX-Video) that animates this still into
+a 5-second shot of a cinematic history documentary. The shot was meant to show: {note}
+
+Write ONE paragraph, 50-90 words, present tense, in this order: what the shot shows (main subject first,
+as it looks in the image); the ONE main movement that brings it to life, chosen to fit the moment (a
+person's small action, an expression change, fire, cloth, dust, water, crowds); one slow camera move
+(push in, dolly, pan, tilt or a gentle drift); the light and mood. Keep movement subtle and physically
+plausible: nothing that needs new people, objects, text or a cut to appear, no fast action, no talking.
+Answer JSON: {{"prompt": "..."}}"""
+
+
+def smart_motion(still: Path, note: str, fallback: str, key: str) -> str:
+    """Gemini looks at the approved still and writes a motion prompt that fits it; keywords if it can't."""
+    if not key:
+        return fallback
+    from .imagecheck import ask, small_jpeg
+    for attempt in range(3):
+        try:
+            ans = ask([{"text": MOTION_ASK.format(note=note)},
+                       {"inline_data": {"mime_type": "image/jpeg", "data": small_jpeg(still)}}], key)
+            text = (ans.get("prompt") if isinstance(ans, dict) else "") or ""
+            if len(text) > 40:
+                return text.strip() + " Realistic natural motion, stable faces and hands, no text."
+        except Exception:
+            time.sleep(5 * (attempt + 1))
+    return fallback
+
+
 def kaggle(*args: str, capture: bool = True) -> str:
     cli = Path(sys.executable).parent / "kaggle"
     out = subprocess.run([str(cli) if cli.exists() else "kaggle", *args], capture_output=capture, text=True)
@@ -84,8 +112,10 @@ def animate(slug: str, only: list[str] | None = None, wait: bool = True) -> None
             continue
         if not still.exists() or (folder / f"{name}.mp4").exists():
             continue
+        fallback = motion_prompt(info.get("note", ""), info.get("prompt", ""))
         jobs.append({"name": name, "image": f"{name}.jpg",
-                     "prompt": motion_prompt(info.get("note", ""), info.get("prompt", ""))})
+                     "prompt": smart_motion(still, info.get("note", ""), fallback, os.environ.get("GEMINI_API_KEY", ""))})
+        print(f"  {name}: {jobs[-1]['prompt'][:110]}...")
     if not jobs:
         print("  nothing to animate (no stills without a clip)")
         return

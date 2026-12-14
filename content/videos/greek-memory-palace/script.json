@@ -173,7 +173,7 @@
       ]
     },
     {
-      "text": "That moment gave the world its oldest memory technique. And two thousand five hundred years later, brain scientists have tested it.",
+      "text": "That moment gave the world its oldest memory technique. Two and a half thousand years later, scientists scanned the brains of memory champions, and found something you wouldn't expect.",
       "visual": [
         "silhouette: [simonides] standing on the rubble against a golden sunrise sky",
         "stock: ancient ruins columns"
@@ -516,14 +516,23 @@
       "text": "At the kitchen sink, the tap sprays fire. Risks. And on the back door, a big green arrow points outside. Next steps.",
       "visual": [
         "detail: a kitchen tap spraying bright flames into a sink, dramatic warm light, surreal",
-        "detail: a large glowing green arrow painted on a back door, evening light"
+        "detail: a bright green cloth ribbon tied to the iron handle of a wooden back door, evening light"
       ]
     },
     {
       "text": "Now close your eyes and walk it. Front door, hallway, sofa, sink, back door. Did all five come back?",
       "visual": [
         "close-up: [student] with her eyes closed, a slow smile spreading, lamp light",
-        "aerial: the glowing dotted path through the apartment floor plan, soft light"
+        {
+          "graphic": "steps",
+          "items": [
+            "Front door",
+            "Hallway",
+            "Sofa",
+            "Sink",
+            "Back door"
+          ]
+        }
       ],
       "on_screen": "Try it now"
     },
@@ -547,8 +556,8 @@
     {
       "text": "I made a free planner that tells you exactly when to walk your palace again. The link is first in the description.",
       "visual": [
-        "detail: a printed weekly planner on a wooden desk beside a pen and a cup of tea, morning light",
-        "medium: [student] ticking off a box on a paper planner, warm light"
+        "detail: an open paper planner with blank pages on a wooden desk beside a pen and a cup of tea, morning light",
+        "close-up: [student] pressing a pen to an open paper notebook, warm light"
       ],
       "on_screen": "Free planner: link in description"
     },
@@ -588,7 +597,7 @@
     {
       "text": "The third is cramming. One idea per stop. If you need twenty items, use twenty stops, or build a second palace.",
       "visual": [
-        "aerial: a top-down view of two small apartment floor plans side by side with glowing dots marking routes, soft light"
+        "aerial: two small apartments seen from above side by side, every room lit by a warm lamp, soft light"
       ]
     },
     {
@@ -612,13 +621,13 @@
       "text": "Where doesn't it help? Understanding. A memory palace stores facts. It doesn't explain them. You still need to know why.",
       "visual": [
         "close-up: [student] frowning thoughtfully over handwritten notes, lamp light",
-        "detail: a pen resting on a page of hand-drawn diagrams, warm light"
+        "detail: a pen resting on an open notebook beside a desk lamp, warm light"
       ]
     },
     {
       "text": "Even Quintilian said it suits names and things in order better than a speech word for word. Use it for the key points, not every line.",
       "visual": [
-        "close-up: an older Roman teacher in a toga raising a finger as he cautions a student, soft courtyard light"
+        "close-up: an older Roman teacher with a short grey beard in a white toga raising one finger in warning, soft courtyard light"
       ],
       "world": "Ancient Rome, about 55 BC: a wealthy Roman villa study, marble columns, papyrus scrolls and wax tablets, oil lamps, men in white wool togas; no books with bound pages, no glasses, no modern objects"
     },
@@ -650,7 +659,7 @@
     {
       "text": "So tonight, pick ten things you need to remember, and walk them through your home.",
       "visual": [
-        "wide: [student] walking slowly through her apartment at night, lamp light, a calm smile"
+        "wide: [student] walking slowly through her apartment at night by lamp light, relaxed and at ease"
       ],
       "world": "Present day: a cosy modern apartment in the evening, warm lamp light, wooden floors, a desk with paper notes and a pen; the student in a dark green sweater; no readable text anywhere"
     },

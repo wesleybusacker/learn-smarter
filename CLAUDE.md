@@ -145,6 +145,7 @@ them, and no claim without a source.
 
 - `python -m pipeline.trends_youtube [--long]` - outlier videos from small channels in the niche
 - `python -m pipeline.check <slug>` - policy and quality checks
+- `python -m pipeline.preflight <slug>` - free AI review of every new image prompt before images are made
 - `python -m pipeline.produce <slug>` - check -> voice -> align -> footage -> image check -> render -> check -> REVIEW.md
 - `python -m pipeline.thumbnail <slug>` - 3 thumbnail versions (AI scene + text options) for the owner to pick
 - `python -m pipeline.imagecheck <slug>` - review AI images with free Gemini vision, remake the misses

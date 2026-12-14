@@ -1,8 +1,9 @@
 """Run the whole build for one script: check -> voice (retake if unclear) -> align -> footage -> image check (remake misses)
 -> render -> check -> REVIEW.md.
 
-Usage: python -m pipeline.produce <slug> [--test-tone]
+Usage: python -m pipeline.produce <slug> [--test-tone] [--force]
 --test-tone swaps the voice for a quiet beep, to test the pipeline without a voice engine.
+--force goes on even if the prompt check (pipeline.preflight) finds serious problems in shot notes.
 """
 from __future__ import annotations
 
@@ -40,12 +41,18 @@ def review_note(slug: str) -> None:
     print("\n".join(lines))
 
 
-def produce(slug: str, test_tone: bool = False) -> int:
+def produce(slug: str, test_tone: bool = False, force: bool = False) -> int:
     print(f"== {slug}")
     print("1/5 checking script")
     if check.check(slug):
         print("Fix the script before producing.")
         return 1
+    if (load_spec(slug).get("footage_source") == "ai") and not force:
+        from . import preflight
+        print("   checking every new AI shot note before spending the free image quota")
+        if any(x.get("severity") == "serious" for x in preflight.review(slug)):
+            print("Fix the shot notes above (footage/preflight.json), or rerun with --force.")
+            return 1
     print("2/5 voice")
     tts.voice(slug, test_tone)
     print("3/5 word timings")
@@ -88,4 +95,4 @@ def produce(slug: str, test_tone: bool = False) -> int:
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         raise SystemExit("Usage: python -m pipeline.produce <slug> [--test-tone]")
-    sys.exit(produce(sys.argv[1], "--test-tone" in sys.argv))
+    sys.exit(produce(sys.argv[1], "--test-tone" in sys.argv, "--force" in sys.argv))

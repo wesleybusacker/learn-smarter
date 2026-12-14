@@ -136,7 +136,7 @@
     {
       "text": "Most people say the same thing. Read it again. And again. Science rates it one of the weakest ways to study. Here's what works instead, and the experiment that proved it.",
       "visual": [
-        "close-up: [student] rereading highlighted notes, eyes glazing over, lamp light",
+        "close-up: [student] slumped over highlighted notes, chin on his hand, heavy-lidded, lamp light",
         "stock: clock ticking night"
       ]
     },
@@ -230,7 +230,7 @@
           "graphic": "title",
           "text": "One wrong character = fail"
         },
-        "detail: a brush hovering over a single ink character on paper, the brushstroke blurred, lamp light"
+        "close-up: [candidate]'s hand holding an ink brush just above a sheet of paper, lamp light"
       ]
     },
     {
@@ -290,7 +290,7 @@
           ],
           "title": "Provincial exam, roughly"
         },
-        "wide: a crowd of candidates pushing to read a long list posted on a wall, morning, faces anxious"
+        "wide: seen from behind, a crowd of candidates in robes pressing toward a long paper notice on a brick wall, morning"
       ]
     },
     {
@@ -343,13 +343,13 @@
             "Group B: read once, then test yourself"
           ]
         },
-        "close-up: a student rereading the page, finger tracing the lines"
+        "close-up: [student] rereading the page, finger tracing the lines, desk lamp light"
       ]
     },
     {
       "text": "The other group read it once or twice, then closed the page and wrote down everything they could remember. No hints. No answers.",
       "visual": [
-        "medium: a student with the page turned face down, writing from memory on blank paper, concentrated",
+        "medium: [student] with the page turned face down, writing from memory on blank paper, concentrated",
         "close-up: a pen writing quickly on blank paper, daylight"
       ]
     },
@@ -410,7 +410,7 @@
     {
       "text": "Less reading. More remembering. Much more left a week later.",
       "visual": [
-        "close-up: the testing student smiling quietly as she finishes writing, daylight"
+        "close-up: [student] smiling quietly as he finishes writing, daylight"
       ]
     },
     {
@@ -457,7 +457,7 @@
     {
       "text": "The students who tested themselves gave up a little on day one, and kept far more for the long run.",
       "visual": [
-        "wide: a calm student walking out of a library into sunlight, bag over shoulder"
+        "wide: [student] walking calmly out of a library into sunlight, bag over shoulder"
       ]
     },
     {
@@ -512,7 +512,7 @@
     {
       "text": "It also shows you what you don't know, before the exam does.",
       "visual": [
-        "close-up: [student] frowning at a blank space on his page, then circling it in pen, lamp light"
+        "close-up: [student] frowning at a blank space on his page, pen in hand, lamp light"
       ]
     },
     {
@@ -583,7 +583,7 @@
       "text": "Let's say you're studying the causes of a historical war tonight. You read your notes once. Five causes, a few dates, a few names.",
       "visual": [
         "medium: [student] reading a single page of notes once, lamp light",
-        "detail: a notebook page with five short handwritten bullet points, blurred and unreadable, lamp light"
+        "detail: an open notebook with a few lines of handwriting, shallow depth of field so the words blur, lamp light"
       ]
     },
     {
@@ -595,7 +595,7 @@
     {
       "text": "You check. Two causes missing, one date wrong. You fix them in red. Now you know exactly where your gaps are.",
       "visual": [
-        "detail: red pen corrections on a handwritten page, lamp light",
+        "detail: a red pen resting on a handwritten page marked with red ink, shallow depth of field, lamp light",
         "close-up: [student] circling a mistake and nodding, lamp light"
       ]
     },
@@ -633,8 +633,8 @@
     {
       "text": "To make the spacing easy, I made a free planner that tells you what to test yourself on each day. Link's first in the description.",
       "visual": [
-        "detail: a printed weekly planner on a desk beside a pen and a mug, morning light",
-        "close-up: [student] ticking a box on the planner"
+        "detail: an open paper planner with blank pages on a desk beside a pen and a mug, morning light",
+        "close-up: [student] pressing a pen to an open paper planner, morning light"
       ],
       "on_screen": "Free planner: link in description"
     },

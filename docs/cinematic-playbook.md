@@ -86,6 +86,10 @@ back), not from acting. Don't add dramatic punctuation ("...", "!") to push the 
 
 ## 6. Before producing
 
+- Run `python -m pipeline.preflight <slug>` (produce runs it too): a free AI review of every new shot
+  note that flags wrong-era objects, vague notes, text inside images, recurring people without a
+  `[name]`, and busy shots, with a suggested rewrite. Fix the serious ones before any image is made.
+
 - Every cast member has a description and appears as `[name]`.
 - `world` is set, with the "never show" list.
 - No two neighbouring shots share a shot type.
@@ -93,7 +97,7 @@ back), not from acting. Don't add dramatic punctuation ("...", "!") to push the 
 - Then run `python -m pipeline.produce <slug>` and read `REVIEW.md`: it lists the voice clarity and
   any image the automatic check still flags after two remakes. Fix only those.
 
-## 6. Titles and hooks (from 2026 title and retention data)
+## 7. Titles and hooks (from 2026 title and retention data)
 
 - Titles 30-50 characters, main search keyword in the first 40% ("How to Remember Anything...").
   Curiosity, warning ("Stop...") and age ("2,500-Year-Old") frames beat plain how-to titles.
@@ -103,3 +107,22 @@ back), not from acting. Don't add dramatic punctuation ("...", "!") to push the 
   15 seconds ("The trick he used that night can help you remember almost anything."). Most drop-off
   happens in the first 30 seconds (vidIQ retention guide).
 - Thumbnail text: 2-4 words that add to the title, never repeat it.
+
+## 8. Keep them watching (retention)
+
+The click is earned by the title and thumbnail; the watch time is earned minute by minute.
+
+- **Open loop in the first 30 seconds.** Raise one question the video answers only near the end
+  ("How did he name every body?"). Pay it off; never leave it hanging.
+- **Re-hook every 60-90 seconds.** At each chapter change, one line that pulls forward: a question,
+  a "but here's the problem", a surprising number, or a promise of what comes next ("The second part
+  is the one most people skip."). Write these as their own short segments.
+- **Hold the best for later.** Put the most surprising study or story beat in the second half, and
+  tease it early ("The brain scans told a stranger story. We'll get there.").
+- **Concrete over abstract.** Names, places, numbers and one person to follow beat general claims.
+- **Change something every 2-3 seconds on screen** (new shot, graphic or camera move) and vary
+  the shot types; a long still on a long sentence is where people leave.
+- **No dead air at the end.** Close fast: the payoff, the one action, the next video. No recap of
+  everything just said.
+- **Shorts:** the first line must make sense with the sound off as on-screen text, and the loop
+  point (last line into first) should feel natural.
