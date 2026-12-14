@@ -3,7 +3,7 @@
   "format": "long",
   "series": "Ancient Method, Modern Proof",
   "parent": null,
-  "title": "The Exam That Ran China for 1,300 Years",
+  "title": "Stop Rereading Your Notes. Do This Instead",
   "hook_options": [
     "Twenty thousand men, locked in brick cells for three days. One wrong character meant failure.",
     "To pass this exam, boys memorised 431,000 characters. Most still failed.",
@@ -134,7 +134,7 @@
       "world": "Present day: a small student bedroom at night, desk lamp, laptop with blank screen, notebook, sticky notes, a mug; the student in a grey hoodie; no readable text"
     },
     {
-      "text": "Most people say the same thing. Read it again. And again. Science says that's the worst way to spend your time. Here's what works instead.",
+      "text": "Most people say the same thing. Read it again. And again. Science rates it one of the weakest ways to study. Here's what works instead, and the experiment that proved it.",
       "visual": [
         "close-up: [student] rereading highlighted notes, eyes glazing over, lamp light",
         "stock: clock ticking night"
@@ -693,5 +693,7 @@
       ],
       "world": "Ancient Rome, about 60 AD: a villa garden with marble columns and cypress trees, men in white wool togas; no modern objects"
     }
-  ]
+  ],
+  "title_choice_reason": "Picked from research (owner asked Claude to decide): 30-50 characters, main search keyword early, curiosity or warning frame, no ALL CAPS.",
+  "hook_chosen": "Twenty thousand men, locked in brick cells for three days. One wrong character meant failure."
 }

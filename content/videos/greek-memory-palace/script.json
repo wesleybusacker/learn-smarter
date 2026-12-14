@@ -3,7 +3,7 @@
   "format": "long",
   "series": "Ancient Method, Modern Proof",
   "parent": null,
-  "title": "The Greek Trick for Remembering Anything",
+  "title": "How to Remember Anything (A 2,500-Year-Old Trick)",
   "hook_options": [
     "A roof collapsed on twenty guests. One poet could name every body.",
     "In forty days, ordinary people more than doubled what they could remember. The trick is ancient.",
@@ -103,7 +103,7 @@
       "chapter": "The banquet"
     },
     {
-      "text": "Two and a half thousand years ago, in Thessaly in northern Greece, a rich man named Scopas threw a feast.",
+      "text": "The trick he used that night can help you remember almost anything. It started two and a half thousand years ago, in Thessaly in northern Greece, when a rich man named Scopas threw a feast.",
       "visual": [
         "extreme-wide: a hillside town in ancient Thessaly at dusk, a large marble house glowing with torchlight, mountains behind",
         "medium: [scopas] reclining at the head of a banquet table, raising a clay wine cup, lamplight on his face"
@@ -661,5 +661,7 @@
       ],
       "world": "Imperial China, Ming dynasty: an examination compound with long rows of tiny open-fronted brick cells, candidates in plain robes, ink brushes and paper; no modern objects"
     }
-  ]
+  ],
+  "title_choice_reason": "Picked from research (owner asked Claude to decide): 30-50 characters, main search keyword early, curiosity or warning frame, no ALL CAPS.",
+  "hook_chosen": "A roof collapsed on twenty guests. One poet could name every body."
 }

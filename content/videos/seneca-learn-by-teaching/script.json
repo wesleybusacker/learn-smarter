@@ -3,7 +3,7 @@
   "format": "long",
   "series": "Ancient Method, Modern Proof",
   "parent": null,
-  "title": "While We Teach, We Learn: Seneca's Study Secret",
+  "title": "The Fastest Way to Learn Anything Is to Teach It",
   "hook_options": [
     "Two thousand years ago, a Roman gave strange advice. To learn something, teach it.",
     "Students who only thought they'd have to teach remembered more. Nobody even taught.",
@@ -103,6 +103,16 @@
       ],
       "world": "Ancient Rome and its countryside, about 62 to 65 AD: a quiet villa with marble columns, a garden of cypress and olive trees, a study with papyrus scrolls in pigeonholes, wax tablets, oil lamps; men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects",
       "chapter": "The letter"
+    },
+    {
+      "text": "Modern experiments say he was right. And you don't even need a student. Here's how it works.",
+      "visual": [
+        "close-up: [seneca] looking up from his letter with a faint smile, lamp light",
+        {
+          "graphic": "title",
+          "text": "Teach it to learn it"
+        }
+      ]
     },
     {
       "text": "The man was Seneca. Philosopher, playwright, and for more than ten years, one of the most powerful advisers to the emperor Nero.",
@@ -496,5 +506,7 @@
       ],
       "world": "Ancient Athens, about 400 BC: a stone marketplace (agora) with columns and stalls, men in plain wool robes and sandals; no modern objects"
     }
-  ]
+  ],
+  "title_choice_reason": "Picked from research (owner asked Claude to decide): 30-50 characters, main search keyword early, curiosity or warning frame, no ALL CAPS.",
+  "hook_chosen": "Two thousand years ago, a Roman gave strange advice. To learn something, teach it."
 }
