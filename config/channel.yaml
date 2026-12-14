@@ -63,10 +63,10 @@ voice:
                                   # Jessica cgSgspJ2msm6clMCkdW9, Alice Xb7hH8MSUJpSbSDYk0k2. Needs ELEVENLABS_API_KEY.
   elevenlabs_model: "eleven_multilingual_v2"
   gemini_model: "gemini-3.8-flash-tts"   # newer, more expressive (free tier: ~100 takes a day)
-  target_wpm: 155                 # storyteller pace; slower takes are sped up slightly (max 15%)
+  target_wpm: 145                 # relaxed but brisk; only a clearly slow take is nudged up (max 6%, so it never sounds sped up)
   gemini_fallback_models: ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]  # used when the daily free limit is hit
   gemini_voice: "Algenib"         # gravelly storyteller (owner's pick, sample 03). Others: Fenrir, Orus, Alnilam, Gacrux, Charon
-  gemini_style: "gripping cinematic documentary storyteller, deep and confident, brisk with suspense"
+  gemini_style: "warm, relaxed documentary narrator telling a true story to one listener; calm, natural and understated, conversational, steady pace, never dramatic or theatrical"
   elevenlabs_settings:            # lower stability = more expressive; style adds emphasis; speed 0.7-1.2
     stability: 0.4
     similarity_boost: 0.75
@@ -110,7 +110,7 @@ footage:
 
 music:
   folder: "assets/music"          # drop royalty-free tracks here (YouTube Studio > Audio Library)
-  volume_db: -8                   # tracks are levelled to -16 LUFS first; -8 sits clearly under the voice
+  volume_db: -11                  # tracks are levelled to -16 LUFS first; -11 sits softly under the voice
   duck: true                      # music dips automatically while the voice speaks
 
 audio:

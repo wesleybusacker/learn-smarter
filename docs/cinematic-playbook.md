@@ -45,6 +45,10 @@ Format: `"<shot>: <what the camera sees>"`. Shots: `extreme-wide`, `wide`, `medi
   forgetting = footprints fading in sand.
 - Facts and numbers are drawn graphics (`{"graphic": "number", ...}`), not AI images. They are free,
   exact and readable.
+- Real places, objects and old artworks can come from Wikimedia Commons (free licences only; credited
+  automatically): `"commons: Temple of Poseidon Sounion"`, `"commons: ancient Greek symposium fresco"`,
+  add " video" at the end for film. Wikimedia sometimes rate-limits cloud servers; a miss is skipped
+  and logged, so keep these to a few key shots.
 - Generic atmosphere can be a real video clip: `"stock: candle flame dark"`, `"stock: ocean waves
   sunrise"`. Keep stock to things that have no era (fire, water, sky, dust, hands writing).
 
@@ -60,10 +64,18 @@ Format: `"<shot>: <what the camera sees>"`. Shots: `extreme-wide`, `wide`, `medi
 
 ## 5. Music
 
-Set `"music"` on the script (the opening mood) and on any segment where the mood turns. Tracks in
-`assets/music`: `suspense` (mystery, danger, the cold open), `epic-ancient` (history, grandeur, the
-turn), `inspiring` (the method, the payoff). They cross-fade over 2.5 seconds. Change mood at most
-every 30-60 seconds. Make a new track with `python -m pipeline.music "<mood>" <name>`.
+One track per video, set once with `"music"` on the script, picked to fit the whole story:
+`suspense` (mysteries, danger, unsolved questions), `epic-ancient` (history and grandeur),
+`inspiring` (methods, progress, discovery). Switch only when the story truly changes tone for a
+long stretch (for example a dark first half and a hopeful method section), at most once per video,
+by putting `"music"` on the segment where it turns. Music sits softly under the voice; it should be
+felt, not noticed. Make a new track with `python -m pipeline.music "<mood>" <name>`.
+
+## Voice
+
+The narrator is calm and natural, like telling a true story to one person: relaxed, conversational,
+steady pace, never theatrical. Tension comes from the writing (short sentences, a question held
+back), not from acting. Don't add dramatic punctuation ("...", "!") to push the voice.
 
 ## 6. Before producing
 

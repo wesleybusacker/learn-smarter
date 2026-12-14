@@ -331,7 +331,7 @@ def gemini_synthesize(slug: str, cfg: dict) -> None:
     out_dir = video_dir(slug) / "audio"
     out_dir.mkdir(parents=True, exist_ok=True)
     text = "\n\n".join(seg["text"].strip() for seg in spec["segments"])
-    style = cfg.get("gemini_style", "gripping cinematic documentary storyteller, deep and confident, brisk with suspense")
+    style = cfg.get("gemini_style", "warm, relaxed documentary narrator, calm and natural, steady pace")
     models = [cfg.get("gemini_model", "gemini-3.8-flash-tts")] + list(cfg.get("gemini_fallback_models", []))
     voice_name = cfg.get("gemini_voice", "Algenib")
     cache = out_dir / "gemini_cache"
@@ -373,11 +373,11 @@ def gemini_synthesize(slug: str, cfg: dict) -> None:
                          + "\n  ".join(errors))
     samples = np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768.0
     write_wav(out_dir / "narration.wav", samples, 24000)
-    # Pace: a take slower than the target speed is sped up a little (pitch stays the same).
+    # Pace: a clearly slow take is nudged up a little (max 6%, pitch kept), never enough to sound sped up.
     wpm = len(text.split()) / (len(samples) / 24000) * 60
     target = float(cfg.get("target_wpm", 0) or 0)
     if target and wpm < target * 0.97:
-        tempo = min(target / wpm, 1.15)
+        tempo = min(target / wpm, 1.06)
         tmp = out_dir / "narration_slow.wav"
         (out_dir / "narration.wav").replace(tmp)
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(tmp), "-af", f"atempo={tempo:.3f}", str(out_dir / "narration.wav")],

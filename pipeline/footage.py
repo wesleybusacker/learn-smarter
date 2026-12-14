@@ -17,6 +17,7 @@ import json
 import os
 import string
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -49,6 +50,77 @@ def shot_files(folder, i: int) -> list:
         if rest == "" or (len(rest) == 2 and rest[0] == "_" and rest[1] in string.ascii_lowercase):
             good.append(p)
     return sorted(good, key=lambda p: (p.stem != f"seg_{i:02d}", p.stem))
+
+
+COMMONS = "https://commons.wikimedia.org/w/api.php"
+FREE_LICENCES = ("public domain", "pd", "cc0", "cc by", "cc-by")  # no NC (non-commercial) or ND (no edits)
+
+
+def commons_fetch(query: str, out_stem: Path, vertical: bool) -> str | None:
+    """Best free-licensed match on Wikimedia Commons: a video if the query asks for one ("... video"),
+    else a large photo or painting in the right orientation. Returns the credit line, or None."""
+    want_video = query.lower().endswith(" video")
+    q = (query[:-6] if want_video else query) + (" filetype:video" if want_video else " filetype:bitmap")
+    params = {"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrlimit": 20,
+              "gsrsearch": q, "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata",
+              "iiextmetadatafilter": "LicenseShortName|Artist|ObjectName"}
+    data = json.loads(commons_get(COMMONS + "?" + urllib.parse.urlencode(params)))
+    best, best_score = None, -1.0
+    for page in data.get("query", {}).get("pages", {}).values():
+        ii = (page.get("imageinfo") or [{}])[0]
+        meta = ii.get("extmetadata", {})
+        lic = meta.get("LicenseShortName", {}).get("value", "")
+        low = lic.lower()
+        if not any(low.startswith(f) for f in FREE_LICENCES) or "nc" in low.split("-") or "-nd" in low or " nd" in low:
+            continue
+        w, h = ii.get("width", 0), ii.get("height", 0)
+        mime = ii.get("mime", "")
+        if want_video != mime.startswith("video/") or not (mime.startswith("video/") or mime in ("image/jpeg", "image/png")):
+            continue
+        if max(w, h) < 1400 or (h > w) != vertical:
+            continue
+        score = min(w * h, 12_000_000) - page.get("index", 0) * 400_000  # big, and high in the search ranking
+        if score > best_score:
+            best, best_score = (page, ii, lic, meta), score
+    if not best:
+        return None
+    page, ii, lic, meta = best
+    w, h = ii.get("width", 0), ii.get("height", 0)
+    if ii["mime"].startswith("video/"):
+        raw = commons_get(ii["url"], timeout=300)
+        (out_stem.with_suffix(".webm" if "webm" in ii["mime"] else ".mp4")).write_bytes(raw)
+    else:
+        import io
+        from PIL import Image
+        # Wikimedia asks tools to fetch standard thumbnail sizes, not originals.
+        name = ii["url"].rsplit("/", 1)[1]
+        thumb = ii["url"].replace("/commons/", "/commons/thumb/", 1) + f"/1920px-{name}" if max(w, h) > 1920 else ii["url"]
+        raw = commons_get(thumb, timeout=300)
+        im = Image.open(io.BytesIO(raw)).convert("RGB")
+        im.thumbnail((2688, 2688))
+        im.save(out_stem.with_suffix(".jpg"), quality=92)
+    artist = re_strip(meta.get("Artist", {}).get("value", "unknown"))
+    return f"{page['title'].removeprefix('File:')} by {artist} ({lic}), Wikimedia Commons"
+
+
+def commons_get(url: str, timeout: int = 60) -> bytes:
+    """Wikimedia limits busy clients: identify politely, go slowly, and back off when told to."""
+    import time
+    req = urllib.request.Request(url, headers={"User-Agent": "VideoPipeline/1.0 (educational video tool; low volume)"})
+    for wait in (0, 5, 20):
+        time.sleep(wait or 1)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as exc:
+            if exc.code != 429:
+                raise
+    raise RuntimeError("Wikimedia is rate-limiting this connection; try again later")
+
+
+def re_strip(html: str) -> str:
+    import re
+    return re.sub(r"<[^>]+>", "", html).strip()[:80] or "unknown"
 
 
 def load_prompts(folder: Path) -> dict:
@@ -149,6 +221,20 @@ def fetch(slug: str) -> None:
                 continue
             name = shot_name(i, j)
             if any((folder / f"{name}{ext}").exists() for ext in MEDIA_EXT):
+                continue
+            if isinstance(query, str) and query.lower().startswith("commons:"):
+                # A real photo, artwork or film from Wikimedia Commons (public domain or free licence)
+                try:
+                    credit = commons_fetch(query.split(":", 1)[1].strip(), folder / name, vertical)
+                except Exception as exc:
+                    credit = None
+                    print(f"  {name}: Wikimedia search failed ({exc})")
+                if credit:
+                    if credit not in credits:
+                        credits.append(credit)
+                    print(f"  {name}: Wikimedia Commons -> {credit[:70]}")
+                else:
+                    print(f"  {name}: nothing suitable on Wikimedia Commons for '{query}'")
                 continue
             stock_here = isinstance(query, str) and query.lower().startswith("stock:")
             if stock_here:  # "stock: candle flame" asks for a real Pixabay video clip, even in AI mode
