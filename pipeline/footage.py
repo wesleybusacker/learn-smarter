@@ -25,6 +25,12 @@ from .common import DATA_DIR, config, load_env, load_spec, save_spec, video_dir,
 API = "https://pixabay.com/api/videos/"
 MEDIA_EXT = (".mp4", ".mov", ".webm", ".m4v", ".png", ".jpg", ".jpeg")
 USED_FILE = DATA_DIR / "used_footage.json"
+HEADERS = {"User-Agent": "learn-smarter-pipeline/1.0"}  # Pixabay refuses Python's default user agent
+
+
+def get(url: str, timeout: int = 60) -> bytes:
+    with urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=timeout) as r:
+        return r.read()
 
 
 def shot_name(i: int, j: int) -> str:
@@ -64,8 +70,7 @@ def best_rendition(hit: dict) -> dict:
 
 def search(query: str, key: str, vertical: bool, min_h: int, avoid: set[int]) -> tuple[dict, dict] | None:
     params = {"key": key, "q": query[:100], "per_page": 50, "safesearch": "true", "order": "popular"}
-    with urllib.request.urlopen(API + "?" + urllib.parse.urlencode(params), timeout=30) as r:
-        hits = json.load(r).get("hits", [])
+    hits = json.loads(get(API + "?" + urllib.parse.urlencode(params), timeout=30)).get("hits", [])
     best, best_score = None, None
     for h in hits:
         v = best_rendition(h)
@@ -116,7 +121,7 @@ def fetch(slug: str) -> None:
                 continue
             hit, rendition = found
             used_now.add(hit["id"])
-            urllib.request.urlretrieve(rendition["url"], folder / f"{name}.mp4")
+            (folder / f"{name}.mp4").write_bytes(get(rendition["url"], timeout=300))
             credit = f"Pixabay #{hit['id']} by {hit.get('user', 'unknown')}"
             if credit not in credits:
                 credits.append(credit)
