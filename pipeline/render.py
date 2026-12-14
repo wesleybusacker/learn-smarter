@@ -28,6 +28,9 @@ from .graphics import render_graphic
 FPS = 30
 IMAGE_EXT = (".png", ".jpg", ".jpeg")
 X264 = ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p"]
+# The upload file: capped near YouTube's recommended 1080p bitrate so film grain can't balloon the size.
+X264_FINAL = ["-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "12M", "-bufsize", "24M",
+              "-pix_fmt", "yuv420p"]
 
 
 # ---------- timing ----------
@@ -63,8 +66,8 @@ def plan_shots(spec: dict, words: list[dict], footage: Path, shot_seconds: float
         start, end = float(seg["start"]), float(seg["start"]) + float(seg["duration"])
         files = segment_sources(seg, i, footage)
         n = max(len(files), math.ceil((end - start) / shot_seconds), 1)
-        if files and all(isinstance(f, Path) and f.suffix.lower() in IMAGE_EXT for f in files):
-            n = len(files)  # stills (AI or your own): each holds longer, never repeats with a cut
+        if files and any(isinstance(f, Path) and f.suffix.lower() in IMAGE_EXT for f in files):
+            n = len(files)  # stills (AI or your own), maybe mixed with clips: one shot each, no repeats
         n = min(n, max(1, int((end - start) / 1.2)))  # never shorter than ~1.2 s a shot
         if any(isinstance(f, dict) for f in files):  # graphics need time to animate: one shot per item
             n = max(1, min(len(files), n))
@@ -130,6 +133,11 @@ def render_shot(shot: dict, frames: int, width: int, height: int, zoom: float, o
              "-frames:v", str(frames), *X264, str(out)])
         return
     if src.suffix.lower() in IMAGE_EXT:
+        if shot.get("parallax"):
+            from . import parallax
+            if parallax.available():
+                parallax.render(src, out, width, height, frames, FPS, shot.get("index", 0) % 4, zoom, X264)
+                return
         run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-framerate", str(FPS), "-i", str(src),
              "-filter_complex", still_motion(src, width, height, frames, zoom, shot.get("index", 0)),
              "-frames:v", str(frames), *X264, str(out)])
@@ -252,6 +260,44 @@ def audio_graph(cfg: dict, music: Path | None, sfx: Path | None, cut_times: list
 
 # ---------- main ----------
 
+def dissolve(parts: list[Path], shots: list[dict], fade: float, out: Path) -> None:
+    """Join the shots with soft dissolves. Each part (but the last) runs `fade` seconds long, and the
+    next shot fades in over that tail, so every shot still starts on the word it was cut on."""
+    batch = 40  # join in batches so very long videos don't build one enormous filter graph
+    pieces, k = [], 0
+    while k < len(parts):
+        group = list(range(k, min(k + batch, len(parts))))
+        piece = out.with_name(f"dissolve_{len(pieces):02d}.mp4")
+        last_group = group[-1] == len(parts) - 1
+        inputs, chain, label = [], [], "[0:v]"
+        for i in group:
+            inputs += ["-i", str(parts[i])]
+        t0 = shots[group[0]]["start"]
+        for j, i in enumerate(group[1:], start=1):
+            offset = shots[i]["start"] - t0
+            chain.append(f"{label}[{j}:v]xfade=transition=fade:duration={fade:.3f}:offset={offset:.3f}[x{j}]")
+            label = f"[x{j}]"
+        graph = ";".join(chain) if chain else "[0:v]null[x0]"
+        if not chain:
+            label = "[x0]"
+        run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", graph, "-map", label, *X264, str(piece)])
+        pieces.append((piece, group, last_group))
+        k = group[-1] + 1
+    if len(pieces) == 1:
+        pieces[0][0].replace(out)
+        return
+    # Batches meet with the same dissolve: each batch but the last ends `fade` seconds long.
+    inputs, chain, label = [], [], "[0:v]"
+    for j, (piece, group, _) in enumerate(pieces):
+        inputs += ["-i", str(piece)]
+        if j:
+            chain.append(f"{label}[{j}:v]xfade=transition=fade:duration={fade:.3f}:offset={shots[group[0]]['start']:.3f}[y{j}]")
+            label = f"[y{j}]"
+    run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", ";".join(chain), "-map", label, *X264, str(out)])
+    for piece, _, _ in pieces:
+        piece.unlink(missing_ok=True)
+
+
 def render(slug: str) -> Path:
     cfg = config()
     spec = load_spec(slug)
@@ -270,11 +316,16 @@ def render(slug: str) -> Path:
     words = load_words(folder, spec, pause)
     shots = plan_shots(spec, words, folder / "footage", float(foot_cfg.get("shot_seconds", 2.5)))
 
+    fade = float(foot_cfg.get("crossfade", 0.0))
+    use_parallax = bool(foot_cfg.get("parallax", False))
     parts = []
     for k, shot in enumerate(shots):
         frames = max(1, round(shot["end"] * FPS) - round(shot["start"] * FPS))
+        if fade > 0 and k + 1 < len(shots):
+            frames += round(fade * FPS)  # the next shot dissolves in over this tail
         out = work / f"part_{k:03d}.mp4"
         shot["index"] = k
+        shot["parallax"] = use_parallax
         render_shot(shot, frames, width, height, float(foot_cfg.get("motion_zoom", 0.06)), out)
         parts.append(out)
     print(f"  {len(parts)} shots rendered")
@@ -282,7 +333,10 @@ def render(slug: str) -> Path:
     concat_list = work / "parts.txt"
     concat_list.write_text("".join(f"file '{p.name}'\n" for p in parts))
     video = work / "video.mp4"
-    run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(concat_list), "-c", "copy", str(video)])
+    if fade > 0 and len(parts) > 1:
+        dissolve(parts, shots, fade, video)
+    else:
+        run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(concat_list), "-c", "copy", str(video)])
 
     captions = work / "captions.ass"
     build_captions(spec, words, cfg, width, height, captions)
@@ -292,10 +346,12 @@ def render(slug: str) -> Path:
     final = folder / "final.mp4"
     fonts_rel = os.path.relpath(ROOT / "assets" / "fonts", work).replace("\\", "/")
     # Relative paths, run from the build folder: Windows drive letters (C:) break FFmpeg filter syntax.
-    vf = f"[0:v]ass={captions.name}:fontsdir={fonts_rel}[v]"
+    look = "noise=alls=4:allf=t,vignette=PI/5," if foot_cfg.get("film_look") else ""
+    vf = f"[0:v]{look}ass={captions.name}:fontsdir={fonts_rel}[v]"
 
     tracks = pick(ROOT / cfg["music"]["folder"])
-    music = random.choice(tracks) if tracks else None
+    wanted = [t for t in tracks if t.stem == spec.get("music")]
+    music = (wanted or [random.choice(tracks)])[0] if tracks else None
     sounds = pick(ROOT / cfg.get("sfx", {}).get("folder", "assets/sfx"))
     sfx = random.choice(sounds) if sounds else None
     cut_times = [float(s["start"]) for s in spec["segments"][1:]]
@@ -303,7 +359,7 @@ def render(slug: str) -> Path:
 
     cmd = ["ffmpeg", "-y", "-v", "error", "-i", str(video.resolve()), "-i", str(narration.resolve()), *extra_inputs,
            "-filter_complex", f"{vf};{af}", "-map", "[v]", "-map", "[a]", "-t", f"{total:.3f}",
-           *X264, "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart",
+           *X264_FINAL, "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart",
            str(final.resolve())]
     run(cmd, cwd=work)
 

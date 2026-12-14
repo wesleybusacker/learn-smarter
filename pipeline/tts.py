@@ -283,6 +283,20 @@ def use_recording(slug: str) -> None:
     print("Recording ready. Run the align step to measure segment timings.")
 
 
+def _find_audio(obj):
+    """The base64 audio in a Gemini answer, wherever the API version puts it."""
+    if isinstance(obj, dict):
+        if isinstance(obj.get("data"), str) and len(obj["data"]) > 1000:
+            return obj["data"]
+        obj = list(obj.values())
+    if isinstance(obj, list):
+        for item in obj:
+            found = _find_audio(item)
+            if found:
+                return found
+    return None
+
+
 def gemini_synthesize(slug: str, cfg: dict) -> None:
     """Free Gemini text-to-speech: the whole script in one take, read with a style direction.
 
@@ -296,24 +310,37 @@ def gemini_synthesize(slug: str, cfg: dict) -> None:
     out_dir = video_dir(slug) / "audio"
     out_dir.mkdir(parents=True, exist_ok=True)
     text = "\n\n".join(seg["text"].strip() for seg in spec["segments"])
-    style = cfg.get("gemini_style", "Read this like a calm, captivating documentary narrator.")
-    body = {
-        "contents": [{"parts": [{"text": f"{style}\n\n{text}"}]}],
-        "generationConfig": {
-            "responseModalities": ["AUDIO"],
-            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": cfg.get("gemini_voice", "Charon")}}},
-        },
-    }
+    style = cfg.get("gemini_style", "gripping cinematic documentary storyteller, deep and confident, brisk with suspense")
+    model = cfg.get("gemini_model", "gemini-3.8-flash-tts")
+    voice_name = cfg.get("gemini_voice", "Fenrir")
+    if model.startswith("gemini-2"):
+        # Older models: the style rides in the prompt text.
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        body = {
+            "contents": [{"parts": [{"text": f"{style}\n\n{text}"}]}],
+            "generationConfig": {
+                "responseModalities": ["AUDIO"],
+                "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}},
+            },
+        }
+    else:
+        # Gemini 3.x TTS reads the text field word for word, so the style goes in speech_metadata.
+        url = "https://generativelanguage.googleapis.com/v1beta/interactions"
+        body = {
+            "model": model,
+            "input": [{"type": "user_input", "content": [{"type": "text", "text": text, "annotations": [
+                {"type": "speech_metadata", "style": style}]}]}],
+            "response_format": {"type": "audio"},
+            "generation_config": {"speech_config": [{"voice": voice_name}]},
+        }
     cache = out_dir / "gemini_cache"
     cache.mkdir(exist_ok=True)
-    model = cfg.get("gemini_model", "gemini-2.5-flash-preview-tts")
     digest = hashlib.sha256(json.dumps([model, body], sort_keys=True).encode()).hexdigest()[:16]
     cached = cache / f"{digest}.pcm"
     if cached.exists():
         pcm = cached.read_bytes()
         print("  reused the cached Gemini take (no request made)")
     else:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
                                      headers={"Content-Type": "application/json", "x-goog-api-key": key})
         try:
@@ -321,8 +348,14 @@ def gemini_synthesize(slug: str, cfg: dict) -> None:
                 data = json.loads(r.read())
         except urllib.error.HTTPError as exc:
             raise SystemExit(f"Gemini TTS failed ({exc.code}): {exc.read().decode()[:400]}")
-        part = data["candidates"][0]["content"]["parts"][0]["inlineData"]
-        pcm = base64.b64decode(part["data"])
+        audio = _find_audio(data)
+        if audio is None:
+            raise SystemExit(f"Gemini TTS answered without audio: {str(data)[:300]}")
+        pcm = base64.b64decode(audio)
+        if pcm[:4] == b"RIFF":  # a WAV file: keep only the samples
+            import io
+            with wave.open(io.BytesIO(pcm)) as w:
+                pcm = w.readframes(w.getnframes())
         cached.write_bytes(pcm)
     samples = np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768.0
     write_wav(out_dir / "narration.wav", samples, 24000)

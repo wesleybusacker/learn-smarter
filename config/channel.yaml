@@ -62,9 +62,9 @@ voice:
   elevenlabs_voice_id: "iP95p4xoKVk53GoZ742B"   # Chris (charming, down-to-earth). Others to try: Will bIHbv24MWmeRgasZH58o,
                                   # Jessica cgSgspJ2msm6clMCkdW9, Alice Xb7hH8MSUJpSbSDYk0k2. Needs ELEVENLABS_API_KEY.
   elevenlabs_model: "eleven_multilingual_v2"
-  gemini_model: "gemini-2.5-flash-preview-tts"
-  gemini_voice: "Charon"          # others to try: Algenib (gravelly), Orus (firm), Iapetus (clear), Sadaltager
-  gemini_style: "Narrate this like a calm, captivating documentary storyteller. Unhurried, warm, with natural pauses and quiet tension, never robotic."
+  gemini_model: "gemini-3.8-flash-tts"   # newer, more expressive (free tier: ~100 takes a day)
+  gemini_voice: "Fenrir"          # samples in project files v2/voice-samples. Others: Orus, Algenib (gravelly), Alnilam, Gacrux, Charon
+  gemini_style: "gripping cinematic documentary storyteller, deep and confident, brisk with suspense"
   elevenlabs_settings:            # lower stability = more expressive; style adds emphasis; speed 0.7-1.2
     stability: 0.4
     similarity_boost: 0.75
@@ -102,10 +102,13 @@ footage:
   shot_seconds: 2.5               # target length of one shot; long sentences get several shots
   min_height_short: 1080          # skip clips too small to look sharp on a phone
   motion_zoom: 0.06               # slow push-in on every clip (0 = none)
+  parallax: true                  # stills move in 3D (near things slide past far ones), using a free depth model
+  crossfade: 0.5                  # seconds of dissolve between shots (0 = hard cuts)
+  film_look: true                 # light film grain and vignette
 
 music:
   folder: "assets/music"          # drop royalty-free tracks here (YouTube Studio > Audio Library)
-  volume_db: -20
+  volume_db: -8                   # tracks are levelled to -16 LUFS first; -8 sits clearly under the voice
   duck: true                      # music dips automatically while the voice speaks
 
 audio:

@@ -114,7 +114,10 @@ def fetch(slug: str) -> None:
             name = shot_name(i, j)
             if any((folder / f"{name}{ext}").exists() for ext in MEDIA_EXT):
                 continue
-            if source == "ai":
+            stock_here = isinstance(query, str) and query.lower().startswith("stock:")
+            if stock_here:  # "stock: candle flame" asks for a real Pixabay video clip, even in AI mode
+                query = query.split(":", 1)[1].strip()
+            if source == "ai" and not stock_here:
                 if ai_stopped:
                     continue
                 from .aiimages import QuotaReached, generate
