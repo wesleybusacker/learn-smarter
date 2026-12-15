@@ -677,5 +677,10 @@
   ],
   "title_choice_reason": "Picked from research (owner asked Claude to decide): 30-50 characters, main search keyword early, curiosity or warning frame, no ALL CAPS.",
   "hook_chosen": "A roof collapsed on a crowded banquet. One poet could name every body.",
-  "footage_credits": []
+  "footage_credits": {
+    "seg_03_b": "L Attic black-figured amphora depicting the Dioscuri, Castor & Pollux; attributed to Exekias as painter potter by signature; from Vulci, Etruria, c. 540-530 BC (48465617167).jpg by Gary Todd from Xinzheng, China (Public domain), Wikimedia Commons",
+    "seg_13_b": "Writing tablet and stylus - oldest record of a commercial transaction in the City of London.jpg by Mx. Granger (CC0), Wikimedia Commons",
+    "seg_15_b": "M. Tullius Cicero, Capitoline Museum, Rome.jpg by Wilfredo Rodríguez (Wilfredor) (CC0), Wikimedia Commons",
+    "seg_61_b": "Greece Cape Sounion BW 2017-10-09 10-12-43.jpg by Berthold Werner (CC BY-SA 3.0), Wikimedia Commons"
+  }
 }

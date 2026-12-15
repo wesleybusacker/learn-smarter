@@ -108,6 +108,14 @@ def animate(slug: str, only: list[str] | None = None, wait: bool = True) -> None
     cfg = config().get("animation", {})
     folder = video_dir(slug) / "footage"
     log = load_prompts(folder)
+    # Stills made elsewhere (Kaggle Z-Image, Commons) have no entry in prompts.json: use the script's shot note.
+    spec = load_spec(slug)
+    for i, seg in enumerate(spec["segments"]):
+        shots = seg.get("visual") or []
+        for j, q in enumerate(shots if isinstance(shots, list) else [shots]):
+            name = f"seg_{i:02d}" + ("" if j == 0 else "_" + chr(97 + j))
+            if isinstance(q, str) and (name not in log or log[name].get("note") != q):
+                log[name] = {"note": q, "prompt": q}
     jobs = []
     for name, info in sorted(log.items()):
         still = folder / f"{name}.jpg"
