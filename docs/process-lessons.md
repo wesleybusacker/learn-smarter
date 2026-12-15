@@ -79,3 +79,10 @@ Read it before /make. Add a line every time something goes wrong or a fix works.
   glass, ballpoint pen, glass lamp, chairs) once negatives were removed, garbled card faces, and silhouettes
   rendered as lit portraits. Fix in the shot note, positively: name the period object ("a painted clay kylix",
   "a pointed bronze stylus"), say "a black silhouette ... bright light directly behind", show card backs.
+- Video 2 first pass (Dec 15): the modern half came out as ~30 near-identical shots of the same student
+  at a desk, in a classroom full of other students. Causes: shot notes leaned on [student] close-ups, and
+  the "people in shot" test matched words inside the cast description ("university student") and "hand".
+  Fixes: that test now ignores cast descriptions and hands; cast-only shots get "the only person in the
+  scene"; and the modern shots were rewritten as details, places, backs and over-shoulders. Rule: in a
+  teaching section, at most a third of shots show the character's face; vary place (desk, bedroom,
+  kitchen table, library, walk) and scale (detail, medium, wide).
