@@ -67,3 +67,6 @@ Read it before /make. Add a line every time something goes wrong or a fix works.
 - Gemini image models have 0 free API quota; Nano Banana is paid (about $0.04 an image).
 - Wikimedia Commons refuses this cloud server (429) and changed its thumbnail sizes: fetch Commons art
   inside the Kaggle kernel with the API's iiurlwidth thumbnail, free licences only, credits saved.
+- Standing rule (owner, Dec 15): if a Kaggle batch run sits QUEUED for more than about 10 minutes, don't wait:
+  run the same notebook in a live session from the owner's Kaggle tab in Chrome (Run All), which gets a GPU
+  within a minute, then save the outputs from there.
