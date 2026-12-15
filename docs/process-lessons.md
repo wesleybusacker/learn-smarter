@@ -70,3 +70,8 @@ Read it before /make. Add a line every time something goes wrong or a fix works.
 - Standing rule (owner, Dec 15): if a Kaggle batch run sits QUEUED for more than about 10 minutes, don't wait:
   run the same notebook in a live session from the owner's Kaggle tab in Chrome (Run All), which gets a GPU
   within a minute, then save the outputs from there.
+- Gemini TTS free tier is only 10 requests a day per model (resets midnight Pacific = 10 AM SAST). Never
+  test or debug against it on a production day. A whole 8-minute script in one request returns no audio,
+  and parts of about 300 words often stop with a false finishReason SAFETY. tts.py now reads parts of
+  about 150 words (halves of 300), caches every part, and splits further only on a SAFETY stop: about
+  9 requests for a 1,250-word script. Only part 1 of video 1 got voiced on Dec 15; the rest waits a day.
