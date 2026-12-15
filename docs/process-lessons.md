@@ -58,3 +58,12 @@ Read it before /make. Add a line every time something goes wrong or a fix works.
   (breath, glance, gesture, cloth, fire, birds) over walking. Turning around is in the negative prompt.
 - Motion prompts over 128 tokens were cut off; the kernel now allows 256.
 - Downloading Kaggle output needs www.kaggleusercontent.com allowed in the environment.
+
+## Free image route (Dec 15)
+- Z-Image-Turbo on Kaggle's free T4 x2: load with device_map="balanced" (transformer on GPU 0, text encoder
+  and VAE on GPU 1); 1280x720 runs out of memory, 1024x576 works at about 145 s an image. No daily cap.
+- Z-Image has no negative prompt: "no other people, no candles" drew guests and candlesticks. Prompts for it
+  go through `positive_only` (build(..., positive=True)): drop every "no ...", world = era and materials only.
+- Gemini image models have 0 free API quota; Nano Banana is paid (about $0.04 an image).
+- Wikimedia Commons refuses this cloud server (429) and changed its thumbnail sizes: fetch Commons art
+  inside the Kaggle kernel with the API's iiurlwidth thumbnail, free licences only, credits saved.

@@ -66,8 +66,21 @@ def world_at(spec: dict, seg_index: int) -> str:
     return world
 
 
-def build(query: str, spec: dict, cfg: dict, with_refs: bool, seg_index: int = 0) -> tuple[str, list[str]]:
-    """The full prompt for one shot, and the cast names whose reference portraits go with it."""
+NEG = re.compile(r"[,;]?\s*\b(no|without)\s+[^,.;]*", re.I)
+
+
+def positive_only(text: str) -> str:
+    """For models with no negative prompt (Z-Image): naming a thing, even after "no", tends to draw it
+    (Dec 2026: "no other people, no candles" gave guests and candlesticks). Keep only what should appear."""
+    text = NEG.sub("", text)
+    text = re.sub(r"\balone\b", "the only person in the scene, completely alone", text)
+    return re.sub(r"\s+([,.;])", r"\1", re.sub(r"\s{2,}", " ", text)).strip()
+
+
+def build(query: str, spec: dict, cfg: dict, with_refs: bool, seg_index: int = 0,
+          positive: bool = False) -> tuple[str, list[str]]:
+    """The full prompt for one shot, and the cast names whose reference portraits go with it.
+    positive=True: for models that ignore negatives, drop every "no ..." and name only what is in the shot."""
     shot, text = split_shot(query)
     cast = {k.lower(): v for k, v in (spec.get("cast") or {}).items()}
     names = cast_in(text, spec)[:4]
@@ -84,18 +97,26 @@ def build(query: str, spec: dict, cfg: dict, with_refs: bool, seg_index: int = 0
     body = TOKEN.sub(sub, text)
     parts = []
     if shot:
-        parts.append(SHOTS[shot] + ".")
-    parts.append(body.rstrip(".") + ".")
+        prefix = SHOTS[shot]
+        if positive:  # "people are small" adds people to empty landscapes
+            prefix = prefix.replace(" and people are small", "")
+        parts.append(prefix + ".")
+    parts.append((positive_only(body) if positive else body).rstrip(".") + ".")
     if ref_no:
         parts.append("Keep each referenced person's face, hair, age and clothing exactly as in their reference image, "
                      "but give them the new pose, action and expression described here; ignore the reference's "
                      "background and pose.")
     world = world_at(spec, seg_index)
+    if world and positive:
+        # Era and building materials only: listing people and props puts them in every shot.
+        era, _, look = world.partition(":")
+        first = look.split(",")[0].strip()
+        world = f"{era.strip()}, {first}" if first and "people" not in first else era.strip()
     if world:
         parts.append(f"Setting and period: {world}.")
     style = cfg.get("ai_images", {}).get("style", "")
     if style:
-        parts.append(style)
+        parts.append(positive_only(style) if positive else style)
     return " ".join(parts), names
 
 

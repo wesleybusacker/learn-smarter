@@ -96,7 +96,7 @@
     {
       "text": "A roof collapsed on a crowded banquet. One poet could name every body.",
       "visual": [
-        "wide: a torch-lit marble banquet hall at night, guests reclining on couches at low tables, [simonides] standing near the open doorway",
+        "wide: a torch-lit marble banquet hall at night seen from the far end, long low tables, small distant figures reclining, warm haze",
         "low-angle: the roof of the marble banquet hall caving in, beams and stone blocks falling, dust bursting into the night"
       ],
       "world": "Ancient Greece, about 500 BC: marble and limestone architecture, bronze oil lamps, clay cups, people in plain wool tunics and robes with sandals; no chairs, glasses, candles in candlesticks or modern objects",
@@ -119,8 +119,8 @@
     {
       "text": "Like many poems of the time, it praised the gods too. A long passage honoured the twin heroes Castor and Pollux.",
       "visual": [
-        "medium: the banquet guests laughing and drinking on their couches, lamplight, clay cups",
-        "detail: a painted vase on a stand showing two young horsemen, warm lamplight"
+        "detail: clay wine cups, bread and grapes on a low marble table, a hand reaching for a cup, warm lamplight",
+        "commons: Dioscuri amphora horsemen"
       ]
     },
     {
@@ -148,7 +148,7 @@
       "text": "Behind him, the roof of the hall came down. Every guest inside was killed.",
       "visual": [
         "low-angle: the banquet hall collapsing in a cloud of dust, broken columns, moonlight",
-        "close-up: [simonides] outdoors at night, turning back in shock as a cloud of dust rolls toward him, his robe blown back"
+        "over-shoulder: [simonides] seen from behind in a moonlit courtyard as a cloud of dust bursts out of the hall doorway"
       ]
     },
     {
@@ -169,7 +169,7 @@
       "text": "He saw where each guest had been reclining. Scopas at the head of the table. His brother beside him. One by one, he named them all.",
       "visual": [
         "aerial: a long banquet table seen from directly above, guests reclining at their places, bronze oil lamps, warm light",
-        "medium: [simonides] standing on fallen stone blocks at dawn, pointing, a few grieving families standing behind him, no one seated, no tables"
+        "wide: [simonides] small in the frame, pointing across a field of fallen stone blocks at dawn, a few grieving figures beyond"
       ]
     },
     {
@@ -194,7 +194,7 @@
       "text": "In the ancient world, memory was everything. Paper was rare, and a speaker could not read from notes.",
       "visual": [
         "wide: an open-air Greek assembly on a stone hillside, a speaker addressing a crowd of men in wool robes, bright afternoon sun",
-        "detail: a wax writing tablet and a bronze stylus on a stone bench"
+        "commons: Roman wax tablet stylus"
       ],
       "chapter": "Why it mattered"
     },
@@ -202,14 +202,14 @@
       "text": "Lawyers, politicians and poets spoke for hours from memory. Forgetting a point could lose a case, or a war.",
       "visual": [
         "medium: a Greek orator speaking passionately to a crowd, arm outstretched, sunlight",
-        "close-up: listeners in the crowd leaning forward, intent faces, warm light"
+        "detail: sandaled feet of a listening crowd on worn stone steps, bright sunlight"
       ]
     },
     {
       "text": "Over four hundred years after the banquet, the Roman statesman Cicero wrote the story down, and explained the method.",
       "visual": [
         "medium: [cicero] seated at a marble table writing on a wax tablet, oil lamp beside him, scrolls stacked nearby",
-        "close-up: [cicero] pausing in thought, stylus raised, warm lamplight"
+        "commons: Cicero bust Capitoline Museums"
       ],
       "world": "Ancient Rome, about 55 BC: marble columns, papyrus scrolls and wax tablets, oil lamps, men in white wool togas; no bound books, glasses or modern objects"
     },
@@ -247,8 +247,8 @@
     {
       "text": "A century later, the Roman teacher Quintilian was still describing the same method to students of public speaking, house by house and room by room.",
       "visual": [
-        "medium: an older Roman teacher in a toga speaking to a small group of young men in a sunlit courtyard",
-        "wide: the interior of a Roman house seen through a sequence of open doorways, atrium and rooms, soft daylight"
+        "over-shoulder: an older Roman teacher in a white toga seen from behind, speaking to a few young men in a sunlit courtyard",
+        "commons: Pompeii house atrium peristyle"
       ]
     },
     {
@@ -295,21 +295,21 @@
           "value": "100",
           "label": "words in five minutes"
         },
-        "medium: a young man at a competition table staring at a stack of shuffled cards, focused, bright hall light"
+        "detail: hands fanning out a shuffled deck of playing cards on a competition table, bright light, shallow focus"
       ]
     },
     {
       "text": "One of the researchers in this story, Boris Konrad, had been one of the top ten memory athletes in the world himself.",
       "visual": [
-        "wide: a memory championship hall with rows of competitors at tables, quiet concentration, bright light",
-        "close-up: [researcher] with a quiet confident smile, daylight"
+        "wide: a memory championship hall with rows of empty tables, card decks and small timers on each, bright light",
+        "medium: [researcher] standing by a window in a university office, side view, daylight"
       ]
     },
     {
       "text": "Then in 2017, a team led by Martin Dresler asked the real question. Can ordinary people learn it?",
       "visual": [
-        "wide: a university testing room with a few people at laptops, natural daylight",
-        "medium: [researcher] explaining something to a volunteer at a table, laptop open, daylight"
+        "wide: an empty university testing room with laptops closed on the desks, natural daylight",
+        "over-shoulder: [researcher] across a table from a volunteer, a laptop open between them, daylight"
       ]
     },
     {
@@ -320,7 +320,7 @@
           "value": "51",
           "label": "people with ordinary memories"
         },
-        "wide: a row of volunteers in ordinary clothes waiting in a bright university corridor"
+        "wide: a bright university corridor with a line of people seen from behind, soft focus"
       ]
     },
     {
@@ -331,7 +331,7 @@
           "value": "30 min",
           "label": "a day, for 40 days"
         },
-        "medium: a man in his twenties in a grey hoodie at a desk with his eyes closed in concentration, morning light through a window"
+        "detail: an hourglass beside a closed notebook on a wooden desk, morning light through a window"
       ]
     },
     {
@@ -356,8 +356,8 @@
     {
       "text": "After forty days, they remembered about sixty-two. Close to the champions, who remembered nearly all of them.",
       "visual": [
-        "close-up: [researcher] looking at results on a laptop and smiling in surprise, daylight",
-        "medium: a volunteer leaving the testing room with a quiet smile, bright corridor"
+        "close-up: [researcher] looking at a laptop and smiling in surprise, the screen facing away from the camera, daylight",
+        "detail: the door of a testing room left ajar, bright corridor light beyond"
       ]
     },
     {
@@ -392,7 +392,7 @@
     {
       "text": "But it also warned that many of those studies were small, so the exact size of the benefit is still uncertain.",
       "visual": [
-        "close-up: a stack of research papers on a desk with a pair of reading hands resting on top, lamp light",
+        "detail: a stack of research papers under a desk lamp with a pair of reading glasses on top, the pages blank",
         "stock: rain window night"
       ],
       "on_screen": "Honest caveat"
@@ -463,14 +463,14 @@
       "text": "Step two. Plan a route through it with ten stops, always in the same order. Front door, hallway, sofa, kitchen sink, and so on.",
       "visual": [
         "aerial: a top-down view of a small apartment floor plan with glowing dots marking a path through the rooms, soft light",
-        "medium: [student] standing at her front door looking down the hallway, evening light"
+        "over-shoulder: [student] at her front door looking down the hallway, evening light"
       ]
     },
     {
       "text": "Step three. Turn each item you need to remember into a picture. Make it big, strange, funny or moving. Boring pictures fade.",
       "visual": [
         "detail: a kitchen sink overflowing with bright red apples, warm light, surreal",
-        "close-up: [student] laughing to herself at her desk, lamp light"
+        "detail: a bowl of red apples on a desk beside a pen and a closed notebook, lamp light"
       ]
     },
     {
@@ -483,7 +483,7 @@
     {
       "text": "Step five. To remember, close your eyes and walk the route. Each stop hands you the next item.",
       "visual": [
-        "close-up: [student] with her eyes closed, lips moving silently, lamp light",
+        "silhouette: [student] standing still in a dark hallway, lit from behind by a warm lamp",
         "medium: a cosy apartment corridor with distinct furniture pieces under warm lamp light"
       ]
     },
@@ -561,7 +561,7 @@
       "text": "I made a free planner that tells you exactly when to walk your palace again. The link is first in the description.",
       "visual": [
         "detail: a closed dark leather planner on a wooden desk beside a pen and a cup of tea, morning light",
-        "close-up: [student] pressing a pen to an open paper notebook, warm light"
+        "detail: a hand pressing a pen to an open blank notebook, warm light"
       ],
       "on_screen": "Free planner: link in description"
     },
@@ -624,7 +624,7 @@
     {
       "text": "Where doesn't it help? Understanding. A memory palace stores facts. It doesn't explain them. You still need to know why.",
       "visual": [
-        "close-up: [student] frowning thoughtfully over a blank notepad, warm desk lamp light",
+        "over-shoulder: [student] at her desk looking down at a blank notepad, warm desk lamp light",
         "detail: a pen resting on a closed blank journal beside a desk lamp, warm light"
       ]
     },
@@ -657,7 +657,7 @@
       "text": "Two thousand five hundred years later, the science says you can learn the same skill. In about forty days of practice.",
       "visual": [
         "silhouette: [simonides] walking away along a hillside road at sunrise",
-        "extreme-wide: sunrise over ancient Greek temple ruins on a hill above the sea, golden light"
+        "commons: Temple of Poseidon Sounion"
       ]
     },
     {
