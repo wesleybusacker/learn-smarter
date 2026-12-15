@@ -56,6 +56,7 @@ For each shot below, find problems an image model would get wrong. Problem types
 - "person": a person who clearly recurs (named or "the student") written without a [cast] name, or a [name] not in the cast
 - "busy": more than one main action, or several people doing different specific things
 - "dull": a flat, generic or static shot when a more striking, cinematic framing would tell the moment better
+- "faces": a close or medium shot of several people's faces, or a crowd that is not a small, distant part of a wide shot, or a face shot where an object, place, hand, back or silhouette would tell the moment as well (AI faces and crowds look fake)
 Severity: "serious" if the image would likely be wrong or off-topic; "minor" if it would be fine but weaker.
 Only report real problems; most good notes have none. For each problem give a rewritten note that keeps the
 same shot-type prefix (e.g. "close-up:") and [names], fixes the problem, and stays under 30 words.
