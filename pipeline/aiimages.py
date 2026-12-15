@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import base64
 import json
+import time
 import os
 import urllib.error
 import urllib.request
@@ -24,6 +25,33 @@ API = "https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{model}"
 
 class QuotaReached(Exception):
     pass
+
+
+LEDGER = Path(__file__).resolve().parent.parent / "data" / "image_ledger.json"
+
+
+def _recent(now: float) -> list[float]:
+    try:
+        stamps = json.loads(LEDGER.read_text())
+    except (OSError, ValueError):
+        stamps = []
+    return [t for t in stamps if now - t < 86400]
+
+
+def _check_budget(cfg: dict) -> None:
+    """Stop before Cloudflare does: going over the free 10,000 neurons/day blocked images for a whole extra
+    day (Dec 2026). The cap counts images in the last 24 hours, with a safety margin."""
+    cap = int(cfg.get("daily_cap", 70))  # about 120 neurons per 4b image: 70 leaves a margin under 10,000
+    used = len(_recent(time.time()))
+    if used >= cap:
+        raise QuotaReached(f"local daily cap reached ({used}/{cap} images in the last 24 hours); run again later")
+
+
+def _record() -> None:
+    now = time.time()
+    stamps = _recent(now) + [now]
+    LEDGER.parent.mkdir(exist_ok=True)
+    LEDGER.write_text(json.dumps(stamps))
 
 
 def _post(url: str, token: str, data: bytes, content_type: str) -> dict:
@@ -73,7 +101,9 @@ def generate(prompt: str, width: int, height: int, out: Path, cfg: dict, refs: l
         data, ctype = _multipart(fields, files)
     else:  # FLUX.1 schnell takes JSON and only makes 1024x1024 squares (render crops them to fit)
         data, ctype = json.dumps({"prompt": full, "steps": int(cfg.get("steps", 4))}).encode(), "application/json"
+    _check_budget(cfg)
     res = _post(url, token, data, ctype)
+    _record()
     if "_bytes" in res:
         raw = res["_bytes"]
     else:

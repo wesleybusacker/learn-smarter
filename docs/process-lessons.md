@@ -24,11 +24,13 @@ Read it before /make. Add a line every time something goes wrong or a fix works.
 - Chosen hooks stay under 16 words (check warns).
 
 ## Images
-- 2026-12-15: The Cloudflare allowance was spent before the day's first image (cause unknown). Rule: start
-  animation, which needs no image quota, while waiting, and check quotas with one call before planning a day.
+- 2026-12-15: Images were refused all morning although the dashboard showed 0 used today: on Dec 14 we went
+  47% over the 10,000 free neurons (about 120 images at about 120 neurons each), and the overage blocked the
+  next day too. Rule: the pipeline now stops itself at 70 images per rolling 24 hours (data/image_ledger.json).
+  While images are blocked, run the animation, which needs no image quota.
 - 2026-12-14: Preflight caught 27 serious prompt problems across 3 scripts (wrong era, readable text,
   vague subject) before any image was made. Always run preflight before images; it is free, images are not.
-- Cloudflare free allowance is about 60 images a day (error 4006 when spent): plan one video's images per day.
+- Cloudflare free allowance: 10,000 neurons a day, about 80 images; our cap is 70 (error 4006 when spent).
 
 ## Voice
 - Owner picked voice 27: Charon on gemini-3.1-flash-tts-preview with the documentary style line. No speed
