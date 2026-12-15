@@ -100,7 +100,7 @@
       "text": "You understood it while reading. Then someone asked you to explain it, and you couldn't.",
       "visual": [
         "medium: [learner] pausing mid-sentence at a kitchen table, a friend opposite her, an awkward look",
-        "close-up: [learner] looking down at her notes, lips pressed together"
+        "detail: a hand gripping a pen over a page of notes on a kitchen table, evening lamp light"
       ]
     },
     {
@@ -215,7 +215,7 @@
     {
       "text": "It sounds backwards. Teachers are supposed to already know. So how would teaching make you learn?",
       "visual": [
-        "close-up: [learner] frowning at a laptop late at night, kitchen light",
+        "over-shoulder: [learner] at a kitchen table late at night, a laptop screen glowing in front of her, the text blurred",
         "detail: a teacher's empty wooden chair facing an empty classroom, soft morning light"
       ],
       "world": "Present day: a small apartment in the evening, warm lamp light, people in ordinary modern clothes; no readable text",
@@ -391,7 +391,7 @@
             "Fix the gaps, then teach again"
           ]
         },
-        "close-up: [learner] reading with a pen, glancing up as if picturing her audience"
+        "over-shoulder: [learner] reading her notes with a pen in hand, the page blurred, warm light"
       ]
     },
     {
@@ -410,21 +410,21 @@
     {
       "text": "Step four. Notice where you stop, wave your hands, or say 'basically'. Those are your gaps. Write them down.",
       "visual": [
-        "close-up: [learner] pausing, then scribbling a note on a sticky note, warm light",
+        "detail: a hand writing a single word on a yellow sticky note, warm light",
         "detail: three sticky notes on a laptop lid, blank, warm light"
       ]
     },
     {
       "text": "Step five. Go back to your notes, fix only those gaps, and teach it again. A few days later, teach it one more time.",
       "visual": [
-        "medium: [learner] checking her notes against the sticky notes, nodding",
+        "detail: yellow sticky notes pressed beside lines in an open notebook, morning light",
         "wide: morning light on the kitchen table, the phone on its tripod ready again"
       ]
     },
     {
       "text": "Let's try it. Say you're learning how photosynthesis works for a biology exam. You read the chapter once, then press record.",
       "visual": [
-        "medium: [learner] pressing record on her phone, taking a breath, warm light"
+        "detail: a finger pressing the red record button on a phone mounted on a small tripod, warm kitchen light"
       ]
     },
     {
@@ -449,7 +449,7 @@
       "text": "To keep it going, I made a free planner that tells you when to teach each topic again. Link's first in the description.",
       "visual": [
         "detail: a printed weekly planner on a kitchen table beside a mug and a pen, morning light",
-        "close-up: [learner] ticking a box on the planner"
+        "detail: a pen ticking a box on a printed weekly planner, morning light"
       ],
       "on_screen": "Free planner: link in description"
     },
@@ -463,7 +463,7 @@
     {
       "text": "Teach it simply, as if to a curious twelve-year-old. Plain words force you to understand it, not just repeat the textbook.",
       "visual": [
-        "medium: [learner] explaining with her hands, making a simple comparison, warm light"
+        "over-shoulder: [learner] explaining with her hands to a phone on a small tripod, warm light"
       ]
     },
     {
@@ -482,7 +482,7 @@
     {
       "text": "And make sure what you're teaching is right. Teaching locks in what you say, mistakes included. Check your gaps against a good source.",
       "visual": [
-        "close-up: [learner] checking a textbook carefully, finger on a line, lamp light"
+        "detail: a finger running along a line of a textbook, the print blurred, lamp light"
       ]
     },
     {
