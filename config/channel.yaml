@@ -69,10 +69,13 @@ voice:
                                   # Jessica cgSgspJ2msm6clMCkdW9, Alice Xb7hH8MSUJpSbSDYk0k2. Needs ELEVENLABS_API_KEY.
   elevenlabs_model: "eleven_multilingual_v2"
   gemini_model: "gemini-3.1-flash-tts-preview"   # the model sample 27 was made with; keep it so the voice matches
-  target_wpm: 0                   # no speed change: the voice must sound exactly like the chosen sample
+  target_wpm: 150                 # owner (Dec 15): "a tiny bit slow, especially how he starts". A slow take is nudged up, max 6%, pitch kept
   gemini_fallback_models: []      # no fallback: another model changes the voice. If the daily limit is hit, voice the video tomorrow
   gemini_voice: "Charon"          # owner's pick (Dec 14, sample 27 "Charon, documentary")
-  gemini_style: "deep, rich-voiced history documentary narrator, authoritative but warm, steady measured pace, slight gravitas"
+  gemini_style: "deep, rich-voiced older man, a seasoned storyteller and a professor who loves his subject, recalling a story he knows by heart: warm gravitas, quietly intrigued and engaged, a spark of excitement without overdoing it, steady pace that starts confidently from the very first line"
+  # Dec 15 owner notes on voice 27: keep it, small tweaks only: a bit deeper and older, more of a storyteller or
+  # passionate lecturer, a touch more intrigue, not slow at the start. Previous direction: "deep, rich-voiced
+  # history documentary narrator, authoritative but warm, steady measured pace, slight gravitas"
   elevenlabs_settings:            # lower stability = more expressive; style adds emphasis; speed 0.7-1.2
     stability: 0.4
     similarity_boost: 0.75
