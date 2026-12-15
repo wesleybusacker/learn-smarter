@@ -75,3 +75,7 @@ Read it before /make. Add a line every time something goes wrong or a fix works.
   and parts of about 300 words often stop with a false finishReason SAFETY. tts.py now reads parts of
   about 150 words (halves of 300), caches every part, and splits further only on a SAFETY stop: about
   9 requests for a 1,250-word script. Only part 1 of video 1 got voiced on Dec 15; the rest waits a day.
+- First full Z-Image pass (video 1, 89 shots, 3.5 h): 74 good. Misses were era props drifting modern (wine
+  glass, ballpoint pen, glass lamp, chairs) once negatives were removed, garbled card faces, and silhouettes
+  rendered as lit portraits. Fix in the shot note, positively: name the period object ("a painted clay kylix",
+  "a pointed bronze stylus"), say "a black silhouette ... bright light directly behind", show card backs.

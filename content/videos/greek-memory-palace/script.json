@@ -126,7 +126,7 @@
     {
       "text": "Scopas was not pleased. He told Simonides he would pay only half the fee. The poet could ask the twins for the rest.",
       "visual": [
-        "close-up: [scopas] smirking as he speaks, wine cup in hand, lamplight",
+        "close-up: [scopas] smirking as he speaks, holding a shallow painted clay kylix drinking cup, bronze oil lamp light",
         "close-up: [simonides] keeping his face still, a flicker of anger in his eyes"
       ]
     },
@@ -140,7 +140,7 @@
     {
       "text": "Simonides stepped out into the night. There was no one there.",
       "visual": [
-        "wide: [simonides] alone outdoors in a moonlit stone courtyard at night, looking around, no other people, cold blue moonlight",
+        "wide: [simonides] alone outdoors in an empty moonlit stone courtyard at night, looking around, the only light is cold blue moonlight",
         "stock: moon night clouds"
       ]
     },
@@ -162,14 +162,14 @@
       "text": "Then Simonides closed his eyes. And in his mind, he walked back into the room.",
       "visual": [
         "close-up: [simonides] alone outdoors, eyes closed, dust drifting around him, warm low dawn sunlight on his face",
-        "medium: a dreamlike golden vision of the banquet table with every guest in place, soft glow, hazy edges"
+        "medium: a dreamlike golden vision of an ancient Greek banquet, guests reclining on wooden couches beside low tables with clay cups, bread and grapes, bronze oil lamps, soft glow, hazy edges"
       ]
     },
     {
       "text": "He saw where each guest had been reclining. Scopas at the head of the table. His brother beside him. One by one, he named them all.",
       "visual": [
-        "aerial: a long banquet table seen from directly above, guests reclining at their places, bronze oil lamps, warm light",
-        "wide: [simonides] small in the frame, pointing across a field of fallen stone blocks at dawn, a few grieving figures beyond"
+        "aerial: a long low ancient Greek banquet table seen from directly above, guests in wool robes reclining on couches, clay cups, bread, grapes and bronze oil lamps, warm light",
+        "extreme-wide: a vast field of fallen marble blocks at dawn, [simonides] a tiny figure in the distance pointing across it"
       ]
     },
     {
@@ -208,7 +208,7 @@
     {
       "text": "Over four hundred years after the banquet, the Roman statesman Cicero wrote the story down, and explained the method.",
       "visual": [
-        "medium: [cicero] seated at a marble table writing on a wax tablet, oil lamp beside him, scrolls stacked nearby",
+        "medium: [cicero] seated at a marble table pressing a bronze stylus into a wooden wax tablet, a small bronze oil lamp with a single flame beside him, papyrus scrolls stacked nearby",
         "commons: Cicero bust Capitoline Museums"
       ],
       "world": "Ancient Rome, about 55 BC: marble columns, papyrus scrolls and wax tablets, oil lamps, men in white wool togas; no bound books, glasses or modern objects"
@@ -229,7 +229,7 @@
     {
       "text": "Second, turn each thing you want to remember into a vivid picture, and put it in one of those places.",
       "visual": [
-        "medium: [cicero] walking slowly through a colonnade, looking at each column in turn, golden light",
+        "medium: [cicero] walking slowly through a colonnade, bare forearms, hands clasped behind his back, looking at each column in turn, golden light",
         "detail: a bronze statue in a niche of a Roman villa, lit by a single oil lamp"
       ]
     },
@@ -241,14 +241,14 @@
           "text": "The places are the wax tablet. The images are the letters written on it.",
           "source": "Cicero, On the Orator (paraphrased)"
         },
-        "detail: a hand pressing a stylus into a wax tablet, soft lamplight"
+        "detail: a hand pressing a pointed bronze stylus into the dark wax of a wooden writing tablet, soft lamplight"
       ]
     },
     {
       "text": "A century later, the Roman teacher Quintilian was still describing the same method to students of public speaking, house by house and room by room.",
       "visual": [
         "over-shoulder: an older Roman teacher in a white toga seen from behind, speaking to a few young men in a sunlit courtyard",
-        "commons: Pompeii house atrium peristyle"
+        "commons: Pompeii atrium"
       ]
     },
     {
@@ -280,7 +280,7 @@
     {
       "text": "Most of them were using a spatial strategy, walking through places in their mind. The same idea as Simonides.",
       "visual": [
-        "medium: a dreamlike glowing pathway through a familiar house, soft light, hazy edges",
+        "wide: an empty hallway inside a home glowing with soft golden light, hazy dreamlike edges",
         {
           "graphic": "title",
           "text": "The same idea as Simonides."
@@ -295,7 +295,7 @@
           "value": "100",
           "label": "words in five minutes"
         },
-        "detail: hands fanning out a shuffled deck of playing cards on a competition table, bright light, shallow focus"
+        "detail: hands fanning a deck of playing cards face down, the patterned backs showing, on a competition table, shallow focus"
       ]
     },
     {
@@ -401,7 +401,7 @@
       "text": "Why would places help? Your brain is very good at remembering where things are. It's one of the things it does best.",
       "visual": [
         "extreme-wide: an ancient hunter-gatherer camp at dusk on a wide plain, small fires, distant hills",
-        "medium: a person in animal-skin clothing scanning the landscape from a rock, golden hour"
+        "medium: a person in animal-skin clothing standing on a rock, shading their eyes with one hand as they scan the landscape, golden hour"
       ],
       "world": "Prehistoric times: open grassland at dusk, people in simple hide clothing; no modern objects",
       "chapter": "Why it works"
@@ -483,7 +483,7 @@
     {
       "text": "Step five. To remember, close your eyes and walk the route. Each stop hands you the next item.",
       "visual": [
-        "silhouette: [student] standing still in a dark hallway, lit from behind by a warm lamp",
+        "silhouette: [student] a black silhouette standing still at the end of a dark hallway, a bright warm lamp directly behind them",
         "medium: a cosy apartment corridor with distinct furniture pieces under warm lamp light"
       ]
     },
@@ -595,7 +595,7 @@
           "text": "The keenest of all our senses is the sense of sight.",
           "source": "Cicero, On the Orator 2.357"
         },
-        "detail: a bright purple umbrella opening inside a bathtub, vivid colour, soft light, surreal"
+        "detail: a bright purple umbrella standing fully open inside a white bathtub, vivid colour, soft light, surreal"
       ]
     },
     {
@@ -656,7 +656,7 @@
     {
       "text": "Two thousand five hundred years later, the science says you can learn the same skill. In about forty days of practice.",
       "visual": [
-        "silhouette: [simonides] walking away along a hillside road at sunrise",
+        "silhouette: [simonides] a black silhouette seen from behind walking away along a hillside road toward a huge rising sun",
         "commons: Temple of Poseidon Sounion"
       ]
     },
