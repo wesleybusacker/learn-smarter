@@ -39,7 +39,13 @@ Format: `"<shot>: <what the camera sees>"`. Shots: `extreme-wide`, `wide`, `medi
 
 - Describe a photograph, not an idea: subject + action + place + light. "close-up: [simonides] with
   his eyes closed, dust drifting past, warm low sun on his face" beats "Simonides remembers".
-- One main subject per image. Crowds are fine in wide shots; avoid close-ups of hands and of many faces.
+- **Art direction: show less face, more world.** AI looks most fake on faces, crowds and hands doing
+  things, and most real on objects, places, light and silhouettes. Per video aim for at most about a
+  third of shots with a visible face, and never a crowd of faces closer than a wide shot. Tell the story
+  with details (a hand on a wax tablet, a cup tipping, dust in a beam of light), places (an empty hall,
+  a doorway at night), silhouettes and backs, over-shoulder shots, and the one character in close-up
+  only at the big emotional beats. Every face shot should earn its place.
+- One main subject per image. Crowds only in wide or aerial shots, small and out of focus.
 - Name the light every time (dawn, torchlight, cold blue night, golden hour). It carries the mood.
 - No words in the picture: no signs, screens with text, books open to readable pages, labels.
   Put words in an `on_screen` label or a graphic instead.
