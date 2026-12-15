@@ -72,6 +72,7 @@ NEG = re.compile(r"[,;]?\s*\b(no|without)\s+[^,.;]*", re.I)
 def positive_only(text: str) -> str:
     """For models with no negative prompt (Z-Image): naming a thing, even after "no", tends to draw it
     (Dec 2026: "no other people, no candles" gave guests and candlesticks). Keep only what should appear."""
+    text = re.sub(r";\s*(no|without)\b[^.]*", "", text, flags=re.I)  # "; no chairs, glasses or candles"
     text = NEG.sub("", text)
     text = re.sub(r"\balone\b", "the only person in the scene, completely alone", text)
     return re.sub(r"\s+([,.;])", r"\1", re.sub(r"\s{2,}", " ", text)).strip()
@@ -109,9 +110,13 @@ def build(query: str, spec: dict, cfg: dict, with_refs: bool, seg_index: int = 0
     world = world_at(spec, seg_index)
     if world and positive:
         # Era and building materials only: listing people and props puts them in every shot.
-        era, _, look = world.partition(":")
-        first = look.split(",")[0].strip()
-        world = f"{era.strip()}, {first}" if first and "people" not in first else era.strip()
+        # Era and look, minus "no ..." clauses; the people item only when the shot has people in it
+        # (listing it in empty shots adds people; dropping it in crowd shots gave a modern dinner party).
+        era, _, look = positive_only(world).partition(":")
+        has_people = "alone" not in body and re.search(r"\b(people|guests?|men|man|woman|women|crowd|figures?|hands?|"
+                                              r"servant|students?|teacher|orator|speaker|families)\b", body, re.I)
+        items = [x.strip() for x in look.split(",") if x.strip() and (has_people or "people" not in x)]
+        world = ", ".join([era.strip()] + items)
     if world:
         parts.append(f"Setting and period: {world}.")
     style = cfg.get("ai_images", {}).get("style", "")

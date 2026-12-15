@@ -31,8 +31,14 @@ def commons(job):
               "gsrsearch": job["commons"] + " filetype:bitmap", "prop": "imageinfo",
               "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1280,
               "iiextmetadatafilter": "LicenseShortName|Artist"}
-    pages = requests.get("https://commons.wikimedia.org/w/api.php", params=params, headers=ua,
-                         timeout=60).json().get("query", {}).get("pages", {}).values()
+    words = job["commons"].split()
+    pages = []
+    while not pages and len(words) >= 2:  # nothing found: drop the last word and search again
+        params["gsrsearch"] = " ".join(words) + " filetype:bitmap"
+        pages = list(requests.get("https://commons.wikimedia.org/w/api.php", params=params, headers=ua,
+                                  timeout=60).json().get("query", {}).get("pages", {}).values())
+        words = words[:-1]
+        time.sleep(1)
     ok = ("public domain", "pd", "cc0", "cc by", "cc-by")
     found = []
     for pg in sorted(pages, key=lambda p: p.get("index", 99)):
