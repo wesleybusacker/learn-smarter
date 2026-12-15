@@ -556,7 +556,7 @@
     {
       "text": "I made a free planner that tells you exactly when to walk your palace again. The link is first in the description.",
       "visual": [
-        "detail: an open paper planner with blank pages on a wooden desk beside a pen and a cup of tea, morning light",
+        "detail: a closed leather-bound planner with a ribbon bookmark on a wooden desk beside a pen and a cup of tea, morning light",
         "close-up: [student] pressing a pen to an open paper notebook, warm light"
       ],
       "on_screen": "Free planner: link in description"
@@ -627,7 +627,7 @@
     {
       "text": "Even Quintilian said it suits names and things in order better than a speech word for word. Use it for the key points, not every line.",
       "visual": [
-        "close-up: an older Roman teacher with a short grey beard in a white toga raising one finger in warning, soft courtyard light"
+        "over-shoulder: an older Roman teacher in a white toga seen from behind, raising one finger to a few young students in a courtyard, soft light"
       ],
       "world": "Ancient Rome, about 55 BC: a wealthy Roman villa study, marble columns, papyrus scrolls and wax tablets, oil lamps, men in white wool togas; no books with bound pages, no glasses, no modern objects"
     },
@@ -643,7 +643,7 @@
     {
       "text": "Simonides didn't have a special brain. He had noticed where people were sitting, and he used it.",
       "visual": [
-        "medium: [simonides] standing calmly in the morning light among the ruins, families behind him",
+        "medium: [simonides] standing calmly in the morning light among ancient ruins",
         "close-up: [simonides] opening his eyes, warm sunlight"
       ],
       "world": "Ancient Greece, about 500 BC: marble and limestone halls, bronze oil lamps, guests recline on couches (klinai) at low tables, clay wine cups, everyone in plain wool tunics and robes with sandals; no chairs, glasses, candles in candlesticks or modern objects",
