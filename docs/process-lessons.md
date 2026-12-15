@@ -24,6 +24,8 @@ Read it before /make. Add a line every time something goes wrong or a fix works.
 - Chosen hooks stay under 16 words (check warns).
 
 ## Images
+- 2026-12-15: The Cloudflare allowance was spent before the day's first image (cause unknown). Rule: start
+  animation, which needs no image quota, while waiting, and check quotas with one call before planning a day.
 - 2026-12-14: Preflight caught 27 serious prompt problems across 3 scripts (wrong era, readable text,
   vague subject) before any image was made. Always run preflight before images; it is free, images are not.
 - Cloudflare free allowance is about 60 images a day (error 4006 when spent): plan one video's images per day.
@@ -34,6 +36,8 @@ Read it before /make. Add a line every time something goes wrong or a fix works.
 - Voice segments one after another, not in parallel, or the free tier rate-limits.
 
 ## Motion (Kaggle, LTX-Video)
+- 2026-12-15: An automatic clip check (Gemini on the start, middle and end frames) now rejects warped or
+  turned-around clips; on the 5 test clips it matched the owner's verdict exactly. Never judge a clip without frames.
 - 2026-12-14: LTX ran out of memory on a 16 GB T4 at 768x448, 5 s. Fix in the kernel: VAE tiling,
   slicing and framewise decoding, 704x416, 4 s clips, cache cleared between jobs.
 - About 9.5 minutes of GPU per 4-second clip; 30 free GPU hours a week. Animate about 10 key shots
