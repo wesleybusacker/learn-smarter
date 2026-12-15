@@ -112,7 +112,7 @@
           "value": "1,300",
           "label": "years of imperial exams, 605 to 1905"
         },
-        "commons: Jiangnan examination hall Nanjing"
+        "wide: the great gate of the Jiangnan examination compound with crowds of candidates waiting outside, morning light"
       ]
     },
     {
@@ -244,7 +244,7 @@
     {
       "text": "Some sewed miniature books into their shoes. Others wore shirts covered in tiny handwritten classics under their robes.",
       "visual": [
-        "commons: cheating shirt imperial examination",
+        "detail: a cotton undershirt covered in rows of tiny ink characters, soft light, the characters too small to read",
         "close-up: a guard pulling a tiny book out of a cloth shoe, lamplight"
       ]
     },
@@ -263,7 +263,7 @@
           "value": "20,644",
           "label": "exam cells in Nanjing's hall"
         },
-        "commons: examination cells Canton Thomson"
+        "aerial: rows of exam cells stretching to the horizon at sunset, golden light"
       ]
     },
     {
@@ -498,7 +498,7 @@
       "text": "Why? When you reread, the answer is right in front of you. Your brain recognises it, and mistakes that for knowing it.",
       "visual": [
         "detail: an open textbook with every line highlighted, pages fanning slightly under a desk lamp",
-        "detail: an answer key lying face up right next to a page of questions, soft lamp light"
+        "detail: a printed worksheet with each answer written right below its question, lamp light, the text blurred"
       ],
       "chapter": "Why it works"
     },
