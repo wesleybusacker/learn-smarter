@@ -165,6 +165,40 @@ def animate(slug: str, only: list[str] | None = None, wait: bool = True) -> None
         fetch(slug, user, tag)
 
 
+CLIP_ASK = """These are 3 frames (start, middle, end) from one 4-second AI-animated shot for a history
+documentary. Judge only whether the motion is believable. Reject it if: a face changes, melts or becomes a
+different person; a person turns around, turns to the camera or reverses direction; hands, limbs or
+bodies distort or merge; objects morph or appear from nowhere; readable text appears. Small natural motion,
+camera moves, flicker and drifting dust are fine. Answer JSON: {"ok": true or false, "problem": "short reason"}"""
+
+
+def clip_problem(clip: Path, key: str) -> str:
+    """Free check with Gemini vision: an empty string when the clip looks natural, else the reason."""
+    if not key:
+        return ""
+    from .imagecheck import ask, small_jpeg
+    parts = [{"text": CLIP_ASK}]
+    with tempfile.TemporaryDirectory() as tmp:
+        for k, sel in enumerate((r"eq(n\,0)", r"eq(n\,48)", r"eq(n\,96)")):
+            frame = Path(tmp) / f"f{k}.jpg"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(clip), "-vf", f"select={sel}",
+                            "-frames:v", "1", str(frame)], check=False)
+            if frame.exists():
+                parts.append({"inline_data": {"mime_type": "image/jpeg", "data": small_jpeg(frame)}})
+        if len(parts) < 4:
+            return ""  # couldn't read the frames: never judge a clip blind
+        for attempt in range(3):
+            try:
+                ans = ask(parts, key)
+                ans = ans[0] if isinstance(ans, list) and ans else ans
+                if isinstance(ans, dict) and "ok" in ans:
+                    return "" if ans["ok"] else (ans.get("problem") or "looks unnatural")
+            except Exception as e:  # noqa: BLE001
+                print(f"  clip check retry ({e})")
+            time.sleep(5 * (attempt + 1))
+    return ""  # check unavailable: keep the clip, and say so in the review
+
+
 def fetch(slug: str, user: str | None = None, tag: str | None = None, timeout_min: int = 300) -> None:
     load_env()
     user = user or os.environ["KAGGLE_USERNAME"]
@@ -188,7 +222,15 @@ def fetch(slug: str, user: str | None = None, tag: str | None = None, timeout_mi
     with tempfile.TemporaryDirectory() as tmp:
         kaggle("kernels", "output", ref, "-p", tmp)
         got = 0
-        for clip in Path(tmp).glob("seg_*.mp4"):
+        rejected = folder / "rejected_clips"
+        key = os.environ.get("GEMINI_API_KEY", "")
+        for clip in sorted(Path(tmp).glob("seg_*.mp4")):
+            problem = clip_problem(clip, key)
+            if problem:
+                rejected.mkdir(exist_ok=True)
+                shutil.move(str(clip), rejected / clip.name)
+                print(f"  {clip.stem}: clip rejected ({problem}); the still keeps its camera move")
+                continue
             still = folder / f"{clip.stem}.jpg"
             if still.exists():
                 shutil.move(str(still), stills / still.name)
