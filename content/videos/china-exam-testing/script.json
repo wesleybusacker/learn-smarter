@@ -49,7 +49,7 @@
   "ai_realistic": true,
   "footage_source": "ai",
   "music": "suspense",
-  "world": "Imperial China, late Qing dynasty, 1800s: the Jiangnan examination compound in Nanjing, endless rows of tiny open-fronted brick cells with two wooden boards for desk and seat, candidates in plain blue-grey cotton robes with long queues, ink stones, brushes, paper scrolls, oil lamps; no modern objects, no readable writing",
+  "world": "Imperial China, late Qing dynasty, 1800s: grey brick and dark wood buildings, people in plain cotton robes, men with long braided queues, oil lamps, ink and brushes; no modern objects, no readable writing",
   "cast": {
     "candidate": "a Chinese exam candidate in his mid-20s, thin face, tired dark eyes, a long black braided queue, a plain blue-grey cotton scholar's robe",
     "boy": "a seven-year-old Chinese village boy with a shaved forehead and a short braided queue, round face, plain brown cotton robe",
@@ -101,7 +101,7 @@
         "aerial: endless rows of tiny brick exam cells inside a vast walled compound at dawn, mist, thousands of candidates",
         "close-up: [candidate] in a cramped brick cell writing with a brush by oil-lamp light, sweat on his brow"
       ],
-      "world": "Imperial China, late Qing dynasty, 1800s: the Jiangnan examination compound in Nanjing, endless rows of tiny open-fronted brick cells with two wooden boards for desk and seat, candidates in plain blue-grey cotton robes with long queues, ink stones, brushes, paper scrolls, oil lamps; no modern objects, no readable writing",
+      "world": "Imperial China, late Qing dynasty, 1800s: grey brick and dark wood buildings, people in plain cotton robes, men with long braided queues, oil lamps, ink and brushes; no modern objects, no readable writing",
       "chapter": "The exam"
     },
     {
@@ -131,7 +131,7 @@
         },
         "medium: [student] at a desk at night surrounded by open notebooks, tired eyes, desk lamp"
       ],
-      "world": "Present day: a small student bedroom at night, desk lamp, laptop with blank screen, notebook, sticky notes, a mug; the student in a grey hoodie; no readable text"
+      "world": "Present day: a student's home in the evening, people in ordinary modern clothes, warm lamp light; no readable text"
     },
     {
       "text": "Most people say the same thing. Read it again. And again. Science rates it one of the weakest ways to study. Here's what works instead, and the experiment that proved it.",
@@ -146,7 +146,7 @@
         "wide: a village schoolroom with paper windows, boys at low wooden desks, morning light",
         "close-up: [boy] at a low desk with a brush, serious face, soft window light"
       ],
-      "world": "Imperial China, 1800s: a small village schoolroom with paper windows, low wooden desks, a teacher in a dark robe, boys in plain cotton robes, bamboo scrolls and books with blank pages; no readable writing, no modern objects",
+      "world": "Imperial China, 1800s: a village, wooden buildings with paper windows, people in plain cotton robes; no readable writing, no modern objects",
       "chapter": "Years of memorising"
     },
     {
@@ -239,7 +239,7 @@
         "wide: guards searching candidates at a stone gate, robes opened, crowds waiting, early morning",
         "detail: a tiny book smaller than a matchbox resting in an open palm, soft light"
       ],
-      "world": "Imperial China, late Qing dynasty, 1800s: the Jiangnan examination compound in Nanjing, endless rows of tiny open-fronted brick cells with two wooden boards for desk and seat, candidates in plain blue-grey cotton robes with long queues, ink stones, brushes, paper scrolls, oil lamps; no modern objects, no readable writing"
+      "world": "Imperial China, late Qing dynasty, 1800s: grey brick and dark wood buildings, people in plain cotton robes, men with long braided queues, oil lamps, ink and brushes; no modern objects, no readable writing"
     },
     {
       "text": "Some sewed miniature books into their shoes. Others wore shirts covered in tiny handwritten classics under their robes.",
@@ -323,7 +323,7 @@
         "close-up: [student] scrolling the same notes again and again, lamp light",
         "wide: a university psychology lab with simple desks, daylight"
       ],
-      "world": "Present day, 2000s United States: a university psychology testing room, students in casual clothes at simple desks with blank paper, natural light; no readable text",
+      "world": "Present day, 2000s United States: a university campus, students in casual clothes, natural light; no readable text",
       "chapter": "The experiment"
     },
     {
@@ -492,7 +492,7 @@
         "detail: a page covered in bright yellow highlighter, lamp light",
         "close-up: [student] looking at his highlighted notes with doubt"
       ],
-      "world": "Present day: a small student bedroom at night, desk lamp, laptop with blank screen, notebook, sticky notes, a mug; the student in a grey hoodie; no readable text"
+      "world": "Present day: a student's home in the evening, people in ordinary modern clothes, warm lamp light; no readable text"
     },
     {
       "text": "Why? When you reread, the answer is right in front of you. Your brain recognises it, and mistakes that for knowing it.",
@@ -663,7 +663,7 @@
         "aerial: the empty rows of the Jiangnan exam cells at sunset, golden light, long shadows",
         "medium: [candidate] closing his book and looking out at the sunset from his cell"
       ],
-      "world": "Imperial China, late Qing dynasty, 1800s: the Jiangnan examination compound in Nanjing, endless rows of tiny open-fronted brick cells with two wooden boards for desk and seat, candidates in plain blue-grey cotton robes with long queues, ink stones, brushes, paper scrolls, oil lamps; no modern objects, no readable writing",
+      "world": "Imperial China, late Qing dynasty, 1800s: grey brick and dark wood buildings, people in plain cotton robes, men with long braided queues, oil lamps, ink and brushes; no modern objects, no readable writing",
       "chapter": "The answer"
     },
     {
@@ -678,7 +678,7 @@
       "visual": [
         "close-up: [student] closing his notebook, eyes closed, recalling with a small smile, lamp light"
       ],
-      "world": "Present day: a small student bedroom at night, desk lamp, laptop with blank screen, notebook, sticky notes, a mug; the student in a grey hoodie; no readable text"
+      "world": "Present day: a student's home in the evening, people in ordinary modern clothes, warm lamp light; no readable text"
     },
     {
       "text": "Tonight, take one page of notes, read it once, close it, and write down everything you remember.",
@@ -691,7 +691,7 @@
       "visual": [
         "wide: a Roman philosopher in a toga teaching a young man in a sunlit garden, columns behind"
       ],
-      "world": "Ancient Rome, about 60 AD: a villa garden with marble columns and cypress trees, men in white wool togas; no modern objects"
+      "world": "Ancient Rome, about 60 AD: marble architecture, men in white wool togas; no modern objects"
     }
   ],
   "title_choice_reason": "Picked from research (owner asked Claude to decide): 30-50 characters, main search keyword early, curiosity or warning frame, no ALL CAPS.",

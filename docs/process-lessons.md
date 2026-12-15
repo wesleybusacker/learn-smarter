@@ -24,6 +24,13 @@ Read it before /make. Add a line every time something goes wrong or a fix works.
 - Chosen hooks stay under 16 words (check warns).
 
 ## Images
+- 2026-12-15: Scene bleed. The cast reference portraits were made with the "world" text, which described a
+  banquet full of guests, so every shot of that person copied the banquet (guests alive after the collapse,
+  Simonides in an MRI lab, the scientist in a tunic). The modern world text named an MRI scanner, so it
+  appeared in every modern shot. The picture check passed them. Fixes: portraits on an empty studio
+  backdrop with era clothing only; world = era and look only, never scenes or props (playbook); the picture
+  check now gets the narration and fails wrong location, wrong shot type and story-breaking extra people.
+  Rule: after the first 10 images of a new video, look at a contact sheet before making the rest.
 - 2026-12-15: Images were refused all morning although the dashboard showed 0 used today: on Dec 14 we went
   47% over the 10,000 free neurons (about 120 images at about 120 neurons each), and the overage blocked the
   next day too. Rule: the pipeline now stops itself at 70 images per rolling 24 hours (data/image_ledger.json).

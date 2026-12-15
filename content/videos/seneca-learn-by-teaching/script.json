@@ -50,7 +50,7 @@
   "ai_realistic": true,
   "footage_source": "ai",
   "music": "inspiring",
-  "world": "Ancient Rome and its countryside, about 62 to 65 AD: a quiet villa with marble columns, a garden of cypress and olive trees, a study with papyrus scrolls in pigeonholes, wax tablets, oil lamps; men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects",
+  "world": "Ancient Rome, about 62 to 65 AD: marble architecture, cypress and olive trees, papyrus scrolls and wax tablets, oil lamps, men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects",
   "cast": {
     "seneca": "Seneca, a Roman philosopher in his mid-60s, balding with short grey hair at the sides, a short grey beard, a thin intelligent face with deep lines, a cream wool toga",
     "lucilius": "Lucilius, a Roman official in his late 40s with short dark hair greying at the temples, clean-shaven, broad shoulders, a white toga with a narrow purple stripe",
@@ -109,7 +109,7 @@
         "medium: [seneca] writing a letter by oil lamp in a villa study at night, scrolls around him",
         "detail: a reed pen moving across papyrus, ink glistening, lamp light"
       ],
-      "world": "Ancient Rome and its countryside, about 62 to 65 AD: a quiet villa with marble columns, a garden of cypress and olive trees, a study with papyrus scrolls in pigeonholes, wax tablets, oil lamps; men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects",
+      "world": "Ancient Rome, about 62 to 65 AD: marble architecture, cypress and olive trees, papyrus scrolls and wax tablets, oil lamps, men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects",
       "chapter": "The letter"
     },
     {
@@ -142,7 +142,7 @@
         "wide: a sunlit Roman residence on a Sicilian coast, a stone terrace above the sea, olive trees",
         "medium: [lucilius] on a terrace by the sea unrolling a letter, bright morning light"
       ],
-      "world": "Roman Sicily, about 63 AD: a sunlit provincial governor's residence by the sea, stone terrace, olive trees, a messenger on horseback; men in Roman tunics and togas; no modern objects"
+      "world": "Roman Sicily, about 63 AD: a sunlit coast, stone buildings, olive trees, men in Roman tunics and togas; no modern objects"
     },
     {
       "text": "Those letters still survive. They're about how to live well, how to deal with fear, and how to grow wiser.",
@@ -164,7 +164,7 @@
         },
         "close-up: [seneca] pausing over his letter, lamp light on his face"
       ],
-      "world": "Ancient Rome and its countryside, about 62 to 65 AD: a quiet villa with marble columns, a garden of cypress and olive trees, a study with papyrus scrolls in pigeonholes, wax tablets, oil lamps; men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects"
+      "world": "Ancient Rome, about 62 to 65 AD: marble architecture, cypress and olive trees, papyrus scrolls and wax tablets, oil lamps, men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects"
     },
     {
       "text": "For Seneca, learning wasn't something you kept. It was something you passed on.",
@@ -188,7 +188,7 @@
         },
         "medium: [seneca] and [lucilius] talking as they walk side by side through a sunlit garden"
       ],
-      "world": "Ancient Rome and its countryside, about 62 to 65 AD: a quiet villa with marble columns, a garden of cypress and olive trees, a study with papyrus scrolls in pigeonholes, wax tablets, oil lamps; men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects"
+      "world": "Ancient Rome, about 62 to 65 AD: marble architecture, cypress and olive trees, papyrus scrolls and wax tablets, oil lamps, men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects"
     },
     {
       "text": "Then he added one line that became famous. The process is mutual. For people learn while they teach.",
@@ -218,7 +218,7 @@
         "close-up: [learner] frowning at a laptop late at night, kitchen light",
         "detail: a teacher's empty wooden chair facing an empty classroom, soft morning light"
       ],
-      "world": "Present day: a small apartment kitchen table at night, warm pendant light, a laptop with a blank screen, a notebook, a phone on a small tripod; the learner in a mustard cardigan; no readable text",
+      "world": "Present day: a small apartment in the evening, warm lamp light, people in ordinary modern clothes; no readable text",
       "chapter": "The puzzle"
     },
     {
@@ -240,7 +240,7 @@
         "wide: a bright university seminar room with students at tables, daylight",
         "medium: a researcher handing out sheets of paper to students, daylight"
       ],
-      "world": "Present day: a bright university psychology lab and seminar room, students in casual clothes, laptops with blank screens, a small video camera on a tripod; natural daylight; no readable text",
+      "world": "Present day: a university campus, students in casual clothes, natural daylight; no readable text",
       "chapter": "The experiments"
     },
     {
@@ -364,7 +364,7 @@
       "visual": [
         "medium: [seneca] walking with [lucilius] under a colonnade, explaining with his hands, golden light"
       ],
-      "world": "Ancient Rome and its countryside, about 62 to 65 AD: a quiet villa with marble columns, a garden of cypress and olive trees, a study with papyrus scrolls in pigeonholes, wax tablets, oil lamps; men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects"
+      "world": "Ancient Rome, about 62 to 65 AD: marble architecture, cypress and olive trees, papyrus scrolls and wax tablets, oil lamps, men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects"
     },
     {
       "text": "Here's how to use it, even if you have nobody to teach.",
@@ -375,7 +375,7 @@
         },
         "medium: [learner] setting her phone on a small tripod at the kitchen table, warm light"
       ],
-      "world": "Present day: a small apartment kitchen table at night, warm pendant light, a laptop with a blank screen, a notebook, a phone on a small tripod; the learner in a mustard cardigan; no readable text",
+      "world": "Present day: a small apartment in the evening, warm lamp light, people in ordinary modern clothes; no readable text",
       "chapter": "How to do it"
     },
     {
@@ -491,7 +491,7 @@
         "wide: [seneca] on a villa terrace at sunset, looking out over the hills",
         "close-up: [lucilius] smiling as he rolls up a letter, golden light"
       ],
-      "world": "Ancient Rome and its countryside, about 62 to 65 AD: a quiet villa with marble columns, a garden of cypress and olive trees, a study with papyrus scrolls in pigeonholes, wax tablets, oil lamps; men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects",
+      "world": "Ancient Rome, about 62 to 65 AD: marble architecture, cypress and olive trees, papyrus scrolls and wax tablets, oil lamps, men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects",
       "chapter": "The answer"
     },
     {
@@ -505,14 +505,14 @@
       "visual": [
         "medium: [learner] watching her recording back with a small smile, kitchen light"
       ],
-      "world": "Present day: a small apartment kitchen table at night, warm pendant light, a laptop with a blank screen, a notebook, a phone on a small tripod; the learner in a mustard cardigan; no readable text"
+      "world": "Present day: a small apartment in the evening, warm lamp light, people in ordinary modern clothes; no readable text"
     },
     {
       "text": "And if you want to learn how to ask the questions that make you think, the man who never gave answers, Socrates, is next.",
       "visual": [
         "wide: an old Greek philosopher in a plain robe talking with young men in a sunlit Athenian marketplace"
       ],
-      "world": "Ancient Athens, about 400 BC: a stone marketplace (agora) with columns and stalls, men in plain wool robes and sandals; no modern objects"
+      "world": "Ancient Athens, about 400 BC: stone architecture, men in plain wool robes and sandals; no modern objects"
     }
   ],
   "title_choice_reason": "Picked from research (owner asked Claude to decide): 30-50 characters, main search keyword early, curiosity or warning frame, no ALL CAPS.",

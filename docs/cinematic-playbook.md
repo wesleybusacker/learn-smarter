@@ -18,11 +18,13 @@ Short sentences. One idea per segment. Every claim sourced (see CLAUDE.md).
 
 ## 2. World and cast (consistency)
 
-- `"world"`: one line that fixes the period and place for every image, including what to show and
-  what must never appear. Be concrete about the things models get wrong: furniture, lighting, clothes.
-  Good: `"Ancient Greece, about 500 BC: marble halls, bronze oil lamps, guests recline on couches
-  (klinai) at low tables, everyone in plain wool tunics and robes with sandals; no chairs, glasses,
-  candles in candlesticks or modern objects"`.
+- `"world"`: one line that fixes the ERA and LOOK for every image, plus what must never appear:
+  materials, light, clothing, and the "no ..." list. Never describe a scene, people doing things, or
+  props: whatever the world names gets painted into every shot (Dec 2026: "guests recline on couches"
+  put living guests in the rubble after the collapse; "MRI scanner" put a scanner in the library).
+  Rooms, crowds and objects belong in each shot's own note.
+  Good: `"Ancient Greece, about 500 BC: marble and limestone architecture, bronze oil lamps, people in
+  plain wool tunics and robes with sandals; no chairs, glasses, candles in candlesticks or modern objects"`.
 - When the story changes era or place, set `"world"` on that segment; it holds until changed again.
 - `"cast"`: every person who appears in more than one shot, including unnamed ones ("the student").
   One line each: age, build, face, hair, the clothes they always wear, one distinctive detail.
