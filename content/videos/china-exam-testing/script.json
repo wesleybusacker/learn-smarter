@@ -251,7 +251,7 @@
     {
       "text": "Then they were sealed into their cells. Two wooden boards. One for a desk, one for a seat and a bed.",
       "visual": [
-        "medium: [candidate] squeezing into a narrow brick cell with two wooden boards, a lamp and a water jug",
+        "medium: [candidate] squeezing into a narrow brick cell with two wooden boards, a small clay oil lamp and a glazed earthenware water jar",
         "low-angle: a long empty corridor of cells at dusk, lamps beginning to glow"
       ]
     },
@@ -343,13 +343,13 @@
             "Group B: read once, then test yourself"
           ]
         },
-        "close-up: [student] rereading the page, finger tracing the lines, desk lamp light"
+        "detail: a finger tracing lines of blurred printed text on a single page under a desk lamp, again and again"
       ]
     },
     {
       "text": "The other group read it just once. Then they closed the page and wrote down everything they could remember, three times over. No hints. No answers.",
       "visual": [
-        "medium: [student] with the page turned face down, writing from memory on blank paper, concentrated",
+        "detail: a printed page lying face down on a desk beside a blank sheet being filled with handwriting, daylight",
         "close-up: a pen writing quickly on blank paper, daylight"
       ]
     },
@@ -443,8 +443,8 @@
     {
       "text": "Cram the night before by rereading, and you might do fine the next morning.",
       "visual": [
-        "medium: [student] cramming at 2 AM, surrounded by notes and empty mugs, lamp light",
-        "close-up: [student] walking into an exam hall the next morning, tired but confident"
+        "wide: [student] alone at a cluttered home desk at 2 AM, surrounded by open notes and empty mugs, one lamp in a dark room",
+        "over-shoulder: [student] seen from behind walking into a large bright exam hall in the morning, rows of desks ahead"
       ]
     },
     {
@@ -490,22 +490,22 @@
       "text": "Rereading and highlighting, the two things most students do, were rated low.",
       "visual": [
         "detail: a page covered in bright yellow highlighter, lamp light",
-        "close-up: [student] looking at his highlighted notes with doubt"
+        "detail: a hand holding a page striped with yellow highlighter, the lines too blurred to read, lamp light"
       ],
       "world": "Present day: a student's home in the evening, people in ordinary modern clothes, warm lamp light; no readable text"
     },
     {
       "text": "Why? When you reread, the answer is right in front of you. Your brain recognises it, and mistakes that for knowing it.",
       "visual": [
-        "close-up: [student] nodding along as he reads, lamp light",
-        "detail: a reflection of an open notebook in dark glasses, soft light"
+        "detail: an open textbook with every line highlighted, pages fanning slightly under a desk lamp",
+        "detail: an answer key lying face up right next to a page of questions, soft lamp light"
       ],
       "chapter": "Why it works"
     },
     {
       "text": "When you test yourself, you have to pull the answer out of memory. And each time you pull it out, the path to it gets easier to find.",
       "visual": [
-        "medium: [student] with his notebook closed, staring at the ceiling, trying to remember",
+        "medium: [student] alone in his room, notebook closed on his lap, eyes on the ceiling, trying to remember",
         "detail: a narrow forest path becoming clearer and wider with each pass, morning light"
       ]
     },
@@ -522,7 +522,7 @@
           "graphic": "title",
           "text": "Test yourself: 4 steps"
         },
-        "wide: [student] clearing his desk, one notebook and a blank sheet left, lamp light"
+        "detail: a tidy home desk at night with one closed notebook and one blank sheet of paper under a lamp"
       ],
       "chapter": "How to do it"
     },
@@ -538,14 +538,14 @@
             "Test again in a few days"
           ]
         },
-        "close-up: [student] reading a page slowly, finger on the lines"
+        "detail: a hand resting on an open notebook, reading slowly by lamp light, the writing blurred"
       ]
     },
     {
       "text": "Step two. Close them. On a blank page, write down everything you remember. Or say it out loud, as if explaining it to a friend.",
       "visual": [
-        "medium: [student] writing on a blank sheet with his notebook face down, focused, lamp light",
-        "close-up: [student] talking quietly to himself, hands moving as he explains"
+        "detail: a closed notebook face down beside a blank sheet filling with handwriting, a pen moving fast, lamp light",
+        "medium: [student] alone in his bedroom pacing, explaining something out loud to an empty chair, hands moving"
       ]
     },
     {
@@ -559,7 +559,7 @@
       "text": "Step three. Open your notes and check. Fix what you missed, in a different colour.",
       "visual": [
         "detail: a red pen adding notes in the margin of a handwritten page, lamp light",
-        "medium: [student] comparing his page to his notes, nodding"
+        "detail: two pages side by side on a desk, a red pen ticking one and circling a gap on the other, lamp light"
       ]
     },
     {
@@ -582,7 +582,7 @@
     {
       "text": "Let's say you're studying the causes of a historical war tonight. You read your notes once. Five causes, a few dates, a few names.",
       "visual": [
-        "medium: [student] reading a single page of notes once, lamp light",
+        "detail: a single page of handwritten notes under a desk lamp, a mug of tea beside it, the words blurred",
         "detail: an open notebook with a few lines of handwriting, shallow depth of field so the words blur, lamp light"
       ]
     },
@@ -596,7 +596,7 @@
       "text": "You check. Two causes missing, one date wrong. You fix them in red. Now you know exactly where your gaps are.",
       "visual": [
         "detail: a red pen resting on a handwritten page marked with red ink, shallow depth of field, lamp light",
-        "close-up: [student] circling a mistake and nodding, lamp light"
+        "detail: a red circle drawn around a gap on a handwritten page, lamp light"
       ]
     },
     {
@@ -620,35 +620,35 @@
           ],
           "title": "Causes recalled, out of 5 (example)"
         },
-        "medium: [student] smiling at a full page written from memory, morning light"
+        "detail: a full page of handwriting with only a few small red corrections, morning light through a window"
       ]
     },
     {
       "text": "Flashcards work the same way, as long as you answer before you flip. Past exam papers work even better.",
       "visual": [
         "detail: a hand holding a blank flashcard, about to flip it, lamp light",
-        "medium: [student] working through an exam paper with a timer beside him, focused"
+        "detail: a printed past exam paper on a kitchen table with a pencil and a small timer, morning light"
       ]
     },
     {
       "text": "To make the spacing easy, I made a free planner that tells you what to test yourself on each day. Link's first in the description.",
       "visual": [
         "detail: an open paper planner with blank pages on a desk beside a pen and a mug, morning light",
-        "close-up: [student] pressing a pen to an open paper planner, morning light"
+        "detail: a hand ticking off a day in an open paper planner, morning light"
       ],
       "on_screen": "Free planner: link in description"
     },
     {
       "text": "A few honest notes. These studies mostly used students learning facts and texts, and results vary between people and subjects.",
       "visual": [
-        "medium: [student] studying calmly at a library table, daylight"
+        "wide: [student] seen from behind studying at a long library table by a tall window, daylight"
       ],
       "chapter": "The honest part"
     },
     {
       "text": "Testing won't replace understanding. If you can't explain something, rereading won't fix it either. Go back and learn it, then test.",
       "visual": [
-        "close-up: [student] drawing a simple diagram to understand an idea, lamp light"
+        "detail: a hand sketching a simple boxes-and-arrows diagram on a blank page, lamp light"
       ]
     },
     {
@@ -676,14 +676,14 @@
     {
       "text": "The answer, it turns out, is not to read it more. It's to pull it out of your head, again and again, until it stays.",
       "visual": [
-        "close-up: [student] closing his notebook, eyes closed, recalling with a small smile, lamp light"
+        "close-up: [student] at his home desk, eyes closed, recalling with a small smile, lamp light"
       ],
       "world": "Present day: a student's home in the evening, people in ordinary modern clothes, warm lamp light; no readable text"
     },
     {
       "text": "Tonight, take one page of notes, read it once, close it, and write down everything you remember.",
       "visual": [
-        "medium: [student] writing on a blank page, the room quiet, lamp light"
+        "detail: a blank page slowly filling with handwriting in a quiet room at night, lamp light"
       ]
     },
     {

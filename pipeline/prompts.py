@@ -113,10 +113,17 @@ def build(query: str, spec: dict, cfg: dict, with_refs: bool, seg_index: int = 0
         # Era and look, minus "no ..." clauses; the people item only when the shot has people in it
         # (listing it in empty shots adds people; dropping it in crowd shots gave a modern dinner party).
         era, _, look = positive_only(world).partition(":")
-        has_people = "alone" not in body and re.search(r"\b(people|guests?|men|man|woman|women|crowd|figures?|hands?|"
-                                              r"servant|students?|teacher|orator|speaker|families)\b", body, re.I)
+        # Judge "people in the shot" on the note without cast names/descriptions ("a modern university
+        # student" in a description put a classroom of students behind him in every shot, Dec 2026).
+        bare = TOKEN.sub("", text)
+        has_people = "alone" not in body and re.search(r"\b(people|guests?|men|man|woman|women|crowd|figures?|servant|"
+                                              r"students|teacher|orator|speaker|families|guards?|candidates|group)\b",
+                                              bare, re.I)
         items = [x.strip() for x in look.split(",") if x.strip() and (has_people or "people" not in x)]
         world = ", ".join([era.strip()] + items)
+        if names and not has_people and "alone" not in body:
+            body_extra = " The only person in the scene."
+            parts[-1] = parts[-1].rstrip(".") + "." + body_extra
     if world:
         parts.append(f"Setting and period: {world}.")
     style = cfg.get("ai_images", {}).get("style", "")
