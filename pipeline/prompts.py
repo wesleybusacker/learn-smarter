@@ -17,6 +17,7 @@ Script fields (see CLAUDE.md):
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 
 SHOTS = {
@@ -100,10 +101,15 @@ def build(query: str, spec: dict, cfg: dict, with_refs: bool, seg_index: int = 0
 
 def portrait_prompt(name: str, spec: dict, cfg: dict) -> str:
     desc = (spec.get("cast") or {}).get(name) or {k.lower(): v for k, v in spec.get("cast", {}).items()}[name]
-    world = f" Period: {spec['world']}." if spec.get("world") else ""
-    return (f"Character reference photo of {desc}. Full figure from head to knees, standing, facing the camera "
-            f"with a neutral expression, plain dark grey studio background, soft even light, sharp detail on the "
-            f"face and clothing, photorealistic.{world} No text.")
+    first = next((i for i, seg in enumerate(spec["segments"]) if f"[{name}]" in json.dumps(seg.get("visual", "")).lower()), 0)
+    world = world_at(spec, first)
+    era = f" Clothing and look of this period: {world.split(':')[0]}." if world else ""
+    # The reference must hold the person ONLY: any room, furniture or other people in it get copied into
+    # every shot of that person (Dec 2026: banquet guests appeared in every Simonides shot).
+    return (f"Character reference photo of {desc}.{era} Head and upper body, facing the camera, neutral "
+            f"expression, alone in an empty seamless plain grey photo studio: no other people, no furniture, "
+            f"no columns, no lamps, no room, no props. Soft even light, sharp detail on face and clothing, "
+            f"photorealistic. No text.")
 
 
 def video_seed(slug: str) -> int:

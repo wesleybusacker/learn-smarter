@@ -49,7 +49,7 @@
   "ai_realistic": true,
   "footage_source": "ai",
   "music": "epic-ancient",
-  "world": "Ancient Greece, about 500 BC: marble and limestone halls, bronze oil lamps, guests recline on couches (klinai) at low tables, clay wine cups, everyone in plain wool tunics and robes with sandals; no chairs, glasses, candles in candlesticks or modern objects",
+  "world": "Ancient Greece, about 500 BC: marble and limestone architecture, bronze oil lamps, clay cups, people in plain wool tunics and robes with sandals; no chairs, glasses, candles in candlesticks or modern objects",
   "cast": {
     "simonides": "Simonides, a 60-year-old Greek poet with a long white beard, deep-set dark eyes, a weathered tanned face and a cream wool robe with a thin red border",
     "scopas": "Scopas, a heavy-set wealthy Greek nobleman of about 50, short black curly beard, gold ring, rich purple wool robe",
@@ -99,7 +99,7 @@
         "wide: a torch-lit marble banquet hall at night, guests reclining on couches at low tables, [simonides] standing near the open doorway",
         "low-angle: the roof of the marble banquet hall caving in, beams and stone blocks falling, dust bursting into the night"
       ],
-      "world": "Ancient Greece, about 500 BC: marble and limestone halls, bronze oil lamps, guests recline on couches (klinai) at low tables, clay wine cups, everyone in plain wool tunics and robes with sandals; no chairs, glasses, candles in candlesticks or modern objects",
+      "world": "Ancient Greece, about 500 BC: marble and limestone architecture, bronze oil lamps, clay cups, people in plain wool tunics and robes with sandals; no chairs, glasses, candles in candlesticks or modern objects",
       "chapter": "The banquet"
     },
     {
@@ -140,7 +140,7 @@
     {
       "text": "Simonides stepped out into the night. There was no one there.",
       "visual": [
-        "wide: [simonides] alone in a moonlit courtyard outside the hall, looking around, cold blue night",
+        "wide: [simonides] alone outdoors in a moonlit stone courtyard at night, looking around, no other people, cold blue moonlight",
         "stock: moon night clouds"
       ]
     },
@@ -148,7 +148,7 @@
       "text": "Behind him, the roof of the hall came down. Every guest inside was killed.",
       "visual": [
         "low-angle: the banquet hall collapsing in a cloud of dust, broken columns, moonlight",
-        "close-up: [simonides] turning back in shock, dust rolling toward him, his robe blown by the blast"
+        "close-up: [simonides] outdoors at night, turning back in shock as a cloud of dust rolls toward him, his robe blown back"
       ]
     },
     {
@@ -161,7 +161,7 @@
     {
       "text": "Then Simonides closed his eyes. And in his mind, he walked back into the room.",
       "visual": [
-        "close-up: [simonides] with his eyes closed, standing in drifting dust, warm low sunlight on his face",
+        "close-up: [simonides] alone outdoors, eyes closed, dust drifting around him, warm low dawn sunlight on his face",
         "medium: a dreamlike golden vision of the banquet table with every guest in place, soft glow, hazy edges"
       ]
     },
@@ -169,13 +169,13 @@
       "text": "He saw where each guest had been reclining. Scopas at the head of the table. His brother beside him. One by one, he named them all.",
       "visual": [
         "aerial: a long banquet table seen from directly above, guests reclining at their places, bronze oil lamps, warm light",
-        "medium: [simonides] pointing across the rubble while grieving families turn to look"
+        "medium: [simonides] standing on fallen stone blocks at dawn, pointing, a few grieving families standing behind him, no one seated, no tables"
       ]
     },
     {
       "text": "That moment gave the world its oldest memory technique. Two and a half thousand years later, scientists scanned the brains of memory champions, and found something you wouldn't expect.",
       "visual": [
-        "silhouette: [simonides] standing on the rubble against a golden sunrise sky",
+        "silhouette: [simonides] alone outdoors on a pile of fallen stone blocks against a golden sunrise sky",
         "stock: ancient ruins columns"
       ],
       "on_screen": "The memory palace"
@@ -211,7 +211,7 @@
         "medium: [cicero] seated at a marble table writing on a wax tablet, oil lamp beside him, scrolls stacked nearby",
         "close-up: [cicero] pausing in thought, stylus raised, warm lamplight"
       ],
-      "world": "Ancient Rome, about 55 BC: a wealthy Roman villa study, marble columns, papyrus scrolls and wax tablets, oil lamps, men in white wool togas; no books with bound pages, no glasses, no modern objects"
+      "world": "Ancient Rome, about 55 BC: marble columns, papyrus scrolls and wax tablets, oil lamps, men in white wool togas; no bound books, glasses or modern objects"
     },
     {
       "text": "His advice had two parts. First, choose places you know well, in a fixed order.",
@@ -264,7 +264,7 @@
         "wide: a modern brain-imaging lab with an MRI scanner, cool clean light",
         "medium: a man in a grey jumper lying on the MRI scanner bed as a technician adjusts it"
       ],
-      "world": "Present day, 2010s Europe: a clean university brain-imaging lab and testing room, MRI scanner, laptops with blank screens, natural light; people in ordinary modern clothes; no readable text on screens or walls",
+      "world": "Present day, 2010s Europe: university buildings, people in ordinary modern clothes, natural light; no readable text on screens or walls",
       "chapter": "What science found"
     },
     {
@@ -281,7 +281,10 @@
       "text": "Most of them were using a spatial strategy, walking through places in their mind. The same idea as Simonides.",
       "visual": [
         "medium: a dreamlike glowing pathway through a familiar house, soft light, hazy edges",
-        "close-up: [simonides] with his eyes closed, warm low sunlight on his face"
+        {
+          "graphic": "title",
+          "text": "The same idea as Simonides."
+        }
       ]
     },
     {
@@ -328,7 +331,7 @@
           "value": "30 min",
           "label": "a day, for 40 days"
         },
-        "medium: a young man at a desk with his eyes closed in concentration, morning light through a window"
+        "medium: a man in his twenties in a grey hoodie at a desk with his eyes closed in concentration, morning light through a window"
       ]
     },
     {
@@ -400,7 +403,7 @@
         "extreme-wide: an ancient hunter-gatherer camp at dusk on a wide plain, small fires, distant hills",
         "medium: a person in animal-skin clothing scanning the landscape from a rock, golden hour"
       ],
-      "world": "Prehistoric plains at dusk: grassland, small fires, people in simple hide clothing; no modern objects",
+      "world": "Prehistoric times: open grassland at dusk, people in simple hide clothing; no modern objects",
       "chapter": "Why it works"
     },
     {
@@ -411,7 +414,8 @@
           "text": "Hippocampus: memory + places"
         },
         "detail: a glowing seahorse-shaped structure inside a softly lit translucent brain model, dark background"
-      ]
+      ],
+      "world": "Neutral: a plain dark studio background, soft light; no text"
     },
     {
       "text": "A list of random words is hard to hold. But a strange picture, sitting on your own front door step, is easy to see again.",
@@ -419,13 +423,13 @@
         "detail: a giant golden fish lying on a doorstep of a modern house, morning light, surreal",
         "close-up: a front door with an elephant's trunk curling out of the letterbox, playful, soft daylight"
       ],
-      "world": "Present day: a cosy modern apartment in the evening, warm lamp light, wooden floors, a desk with paper notes and a pen; the student in a dark green sweater; no readable text anywhere"
+      "world": "Present day: a cosy modern apartment, warm lamp light, wooden floors; no readable text anywhere"
     },
     {
       "text": "The route gives you the order for free. You just walk it, and the pictures are waiting.",
       "visual": [
         "over-shoulder: [student] walking down a hallway at home, lamp light, objects along the way",
-        "medium: a dreamlike glowing path through a cosy apartment, soft hazy light"
+        "medium: a wooden hallway in a cosy apartment with a lamp, a rug and a coat hook, soft hazy lamp light"
       ]
     },
     {
@@ -480,7 +484,7 @@
       "text": "Step five. To remember, close your eyes and walk the route. Each stop hands you the next item.",
       "visual": [
         "close-up: [student] with her eyes closed, lips moving silently, lamp light",
-        "medium: a dreamlike glowing path through the apartment with soft shapes at each stop"
+        "medium: a cosy apartment corridor with distinct furniture pieces under warm lamp light"
       ]
     },
     {
@@ -496,7 +500,7 @@
             "Next steps"
           ]
         },
-        "medium: [student] at her desk looking at a short handwritten list, lamp light"
+        "medium: [student] at her desk looking at an open blank paper notebook, lamp light"
       ]
     },
     {
@@ -556,7 +560,7 @@
     {
       "text": "I made a free planner that tells you exactly when to walk your palace again. The link is first in the description.",
       "visual": [
-        "detail: a closed leather-bound planner with a ribbon bookmark on a wooden desk beside a pen and a cup of tea, morning light",
+        "detail: a closed dark leather planner on a wooden desk beside a pen and a cup of tea, morning light",
         "close-up: [student] pressing a pen to an open paper notebook, warm light"
       ],
       "on_screen": "Free planner: link in description"
@@ -613,15 +617,15 @@
             "Vocabulary"
           ]
         },
-        "medium: [student] giving a short talk to a small group in a living room, no notes, warm light"
+        "medium: [student] standing calmly in a bright living room, speaking with one hand raised, warm light"
       ],
       "chapter": "When to use it"
     },
     {
       "text": "Where doesn't it help? Understanding. A memory palace stores facts. It doesn't explain them. You still need to know why.",
       "visual": [
-        "close-up: [student] frowning thoughtfully over handwritten notes, lamp light",
-        "detail: a pen resting on an open notebook beside a desk lamp, warm light"
+        "close-up: [student] frowning thoughtfully over a blank notepad, warm desk lamp light",
+        "detail: a pen resting on a closed blank journal beside a desk lamp, warm light"
       ]
     },
     {
@@ -629,7 +633,7 @@
       "visual": [
         "over-shoulder: an older Roman teacher in a white toga seen from behind, raising one finger to a few young students in a courtyard, soft light"
       ],
-      "world": "Ancient Rome, about 55 BC: a wealthy Roman villa study, marble columns, papyrus scrolls and wax tablets, oil lamps, men in white wool togas; no books with bound pages, no glasses, no modern objects"
+      "world": "Ancient Rome, about 55 BC: marble columns, papyrus scrolls and wax tablets, oil lamps, men in white wool togas; no bound books, glasses or modern objects"
     },
     {
       "text": "Use it to hold what you understand, not to replace understanding it.",
@@ -646,7 +650,7 @@
         "medium: [simonides] standing calmly in the morning light among ancient ruins",
         "close-up: [simonides] opening his eyes, warm sunlight"
       ],
-      "world": "Ancient Greece, about 500 BC: marble and limestone halls, bronze oil lamps, guests recline on couches (klinai) at low tables, clay wine cups, everyone in plain wool tunics and robes with sandals; no chairs, glasses, candles in candlesticks or modern objects",
+      "world": "Ancient Greece, about 500 BC: marble and limestone architecture, bronze oil lamps, clay cups, people in plain wool tunics and robes with sandals; no chairs, glasses, candles in candlesticks or modern objects",
       "chapter": "The answer"
     },
     {
@@ -661,7 +665,7 @@
       "visual": [
         "wide: [student] walking slowly through her apartment at night by lamp light, relaxed and at ease"
       ],
-      "world": "Present day: a cosy modern apartment in the evening, warm lamp light, wooden floors, a desk with paper notes and a pen; the student in a dark green sweater; no readable text anywhere"
+      "world": "Present day: a cosy modern apartment, warm lamp light, wooden floors; no readable text anywhere"
     },
     {
       "text": "Next, the exam that ruled China for thirteen hundred years, and the study habit it accidentally proved works better than rereading.",

@@ -88,7 +88,11 @@ def review(batch: list[tuple[str, Path, dict]], spec: dict, folder: Path, key: s
         "glasses, watches, phones, plastic, electric lights, modern furniture in a historical scene); a "
         "named character doesn't look like their reference portrait (face, beard, hair, age, clothing); "
         "visible text, letters, logos or watermarks; deformed or extra fingers, limbs or faces; it looks "
-        "like a cartoon or illustration rather than a film still. Small imperfections a viewer won't "
+        "like a cartoon or illustration rather than a film still; the location is wrong (indoors when the "
+        "note says outside, a lab when it says a library, the wrong era); the shot type is wrong (a wide "
+        "shot when the note asks for a close-up or silhouette); people or objects the note doesn't ask "
+        "for change the story (living guests in the rubble after a collapse, someone else in a shot where "
+        "the character is alone, equipment from another scene). Small imperfections a viewer won't "
         "notice in 4 seconds are fine.\n"
         "Each image's own setting is given with it.\n")}]
     names_needed = sorted({n for _, _, info in batch for n in info.get("cast", [])})
@@ -99,8 +103,9 @@ def review(batch: list[tuple[str, Path, dict]], spec: dict, folder: Path, key: s
             parts.append({"inline_data": {"mime_type": "image/jpeg", "data": small_jpeg(ref, 512)}})
     for k, (name, path, info) in enumerate(batch, start=1):
         seg_no = int(name[4:6])
+        line = spec["segments"][seg_no]["text"] if seg_no < len(spec["segments"]) else ""
         parts.append({"text": f"Image {k} ({name}). Setting: {world_at(spec, seg_no) or 'not given'}. "
-                              f"Shot note: {info.get('note', '')}"})
+                              f"Narration over this shot: \"{line}\" Shot note: {info.get('note', '')}"})
         parts.append({"inline_data": {"mime_type": "image/jpeg", "data": small_jpeg(path)}})
     parts.append({"text": (
         'Answer as JSON: {"results": [{"image": 1, "pass": true, "problem": "", "fix": ""}, ...]} with one '
