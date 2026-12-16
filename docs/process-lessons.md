@@ -86,3 +86,8 @@ Read it before /make. Add a line every time something goes wrong or a fix works.
   scene"; and the modern shots were rewritten as details, places, backs and over-shoulders. Rule: in a
   teaching section, at most a third of shots show the character's face; vary place (desk, bedroom,
   kitchen table, library, walk) and scale (detail, medium, wide).
+- Dec 16, video 3 pictures: a world line that lists people ("men in togas") put onlookers behind every Roman cast shot,
+  and two-person shots were told "the only person in the scene". Rule: world items naming people/students/guests are
+  kept only when the shot note itself has people; two named cast get "only these two people". Don't let a note word
+  like "carved figures" or "teacher's chair" count as people. Apply text replacements once (a double replace corrupted
+  the world line). A metaphor shot (forest path) must still fit the segment's world, or set a world for that segment.

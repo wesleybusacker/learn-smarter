@@ -117,12 +117,15 @@ def build(query: str, spec: dict, cfg: dict, with_refs: bool, seg_index: int = 0
         # student" in a description put a classroom of students behind him in every shot, Dec 2026).
         bare = TOKEN.sub("", text)
         has_people = "alone" not in body and re.search(r"\b(people|guests?|men|man|woman|women|crowd|figures?|servant|"
-                                              r"students|teacher|orator|speaker|families|guards?|candidates|group)\b",
+                                              r"students|teacher|orator|speaker|families|guards?|candidates|group|messengers?|boy|girl|friends?|slaves?)\b",
                                               bare, re.I)
-        items = [x.strip() for x in look.split(",") if x.strip() and (has_people or "people" not in x)]
+        # Any item that brings people ("men in togas", "people in robes") only when the shot has people.
+        items = [x.strip() for x in look.split(",") if x.strip() and (
+            has_people or not re.search(r"\b(people|men|women|man|woman|students?|guests?|crowds?|families)\b", x, re.I))]
         world = ", ".join([era.strip()] + items)
         if names and not has_people and "alone" not in body:
-            body_extra = " The only person in the scene."
+            body_extra = (" The only person in the scene." if len(names) == 1
+                          else f" Only these {len(names)} people in the scene, nobody else.".replace(" 2 ", " two "))
             parts[-1] = parts[-1].rstrip(".") + "." + body_extra
     if world:
         parts.append(f"Setting and period: {world}.")

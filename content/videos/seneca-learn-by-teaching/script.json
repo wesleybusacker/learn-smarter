@@ -50,7 +50,7 @@
   "ai_realistic": true,
   "footage_source": "ai",
   "music": "inspiring",
-  "world": "Ancient Rome, about 62 to 65 AD: marble architecture, cypress and olive trees, papyrus scrolls and wax tablets, oil lamps, men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects",
+  "world": "Ancient Rome, about 62 to 65 AD: marble architecture, cypress and olive trees, papyrus scrolls and wax tablets, small open clay oil lamps with a single bare flame, men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects",
   "cast": {
     "seneca": "Seneca, a Roman philosopher in his mid-60s, balding with short grey hair at the sides, a short grey beard, a thin intelligent face with deep lines, a cream wool toga",
     "lucilius": "Lucilius, a Roman official in his late 40s with short dark hair greying at the temples, clean-shaven, broad shoulders, a white toga with a narrow purple stripe",
@@ -101,15 +101,16 @@
       "visual": [
         "medium: [learner] pausing mid-sentence at a kitchen table, a friend opposite her, an awkward look",
         "detail: a hand gripping a pen over a page of notes on a kitchen table, evening lamp light"
-      ]
+      ],
+      "world": "Present day: a small apartment in the evening, a kitchen table, people in ordinary modern clothes, warm lamp light; no readable text"
     },
     {
       "text": "Two thousand years ago, a Roman gave strange advice. To learn something, teach it.",
       "visual": [
-        "medium: [seneca] writing a letter by oil lamp in a villa study at night, scrolls around him",
-        "detail: a reed pen moving across papyrus, ink glistening, lamp light"
+        "medium: [seneca] writing a letter by small open clay oil lamp with a single bare flame in a villa study at night, scrolls around him",
+        "detail: a sharpened reed dipped in black ink moving across papyrus, ink glistening, lamp light"
       ],
-      "world": "Ancient Rome, about 62 to 65 AD: marble architecture, cypress and olive trees, papyrus scrolls and wax tablets, oil lamps, men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects",
+      "world": "Ancient Rome, about 62 to 65 AD: marble architecture, cypress and olive trees, papyrus scrolls and wax tablets, small open clay oil lamps with a single bare flame, men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects",
       "chapter": "The letter"
     },
     {
@@ -164,7 +165,7 @@
         },
         "close-up: [seneca] pausing over his letter, lamp light on his face"
       ],
-      "world": "Ancient Rome, about 62 to 65 AD: marble architecture, cypress and olive trees, papyrus scrolls and wax tablets, oil lamps, men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects"
+      "world": "Ancient Rome, about 62 to 65 AD: marble architecture, cypress and olive trees, papyrus scrolls and wax tablets, small open clay oil lamps with a single bare flame, men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects"
     },
     {
       "text": "For Seneca, learning wasn't something you kept. It was something you passed on.",
@@ -176,7 +177,8 @@
       "text": "In letter number seven, Seneca told Lucilius to be careful about the company he kept.",
       "visual": [
         "close-up: [lucilius] reading carefully, brow furrowed, sea breeze in his hair, sunlight"
-      ]
+      ],
+      "world": "Roman Sicily, about 63 AD: a sunlit coast, stone buildings, olive trees, men in Roman tunics and togas; no modern objects"
     },
     {
       "text": "Spend time with people who make you better, he wrote. And welcome the people you can make better.",
@@ -188,7 +190,7 @@
         },
         "medium: [seneca] and [lucilius] talking as they walk side by side through a sunlit garden"
       ],
-      "world": "Ancient Rome, about 62 to 65 AD: marble architecture, cypress and olive trees, papyrus scrolls and wax tablets, oil lamps, men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects"
+      "world": "Ancient Rome, about 62 to 65 AD: marble architecture, cypress and olive trees, papyrus scrolls and wax tablets, small open clay oil lamps with a single bare flame, men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects"
     },
     {
       "text": "Then he added one line that became famous. The process is mutual. For people learn while they teach.",
@@ -208,7 +210,7 @@
           "graphic": "title",
           "text": "Docendo discimus"
         },
-        "detail: a weathered marble slab with worn, half-eroded carvings, low raking sunlight"
+        "detail: a weathered marble slab with worn, half-eroded carved leaves and lettering, bare stone, low raking sunlight"
       ],
       "on_screen": "By teaching, we learn"
     },
@@ -216,7 +218,7 @@
       "text": "It sounds backwards. Teachers are supposed to already know. So how would teaching make you learn?",
       "visual": [
         "over-shoulder: [learner] at a kitchen table late at night, a laptop screen glowing in front of her, the text blurred",
-        "detail: a teacher's empty wooden chair facing an empty classroom, soft morning light"
+        "detail: a wooden classroom desk at the front of the room with a neat stack of marked papers and a red pen, the chair behind it empty, soft morning light"
       ],
       "world": "Present day: a small apartment in the evening, warm lamp light, people in ordinary modern clothes; no readable text",
       "chapter": "The puzzle"
@@ -335,7 +337,7 @@
     {
       "text": "Their conclusion was that much of the power of teaching comes from pulling the ideas out of your own head.",
       "visual": [
-        "detail: a glowing path of light through a dark forest, getting brighter, soft light",
+        "detail: a single desk lamp glowing over an open blank notebook in a dark room, the warm light spreading across the page",
         "close-up: a student with her eyes closed, recalling, daylight"
       ]
     },
@@ -364,7 +366,7 @@
       "visual": [
         "medium: [seneca] walking with [lucilius] under a colonnade, explaining with his hands, golden light"
       ],
-      "world": "Ancient Rome, about 62 to 65 AD: marble architecture, cypress and olive trees, papyrus scrolls and wax tablets, oil lamps, men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects"
+      "world": "Ancient Rome, about 62 to 65 AD: marble architecture, cypress and olive trees, papyrus scrolls and wax tablets, small open clay oil lamps with a single bare flame, men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects"
     },
     {
       "text": "Here's how to use it, even if you have nobody to teach.",
@@ -410,7 +412,7 @@
     {
       "text": "Step four. Notice where you stop, wave your hands, or say 'basically'. Those are your gaps. Write them down.",
       "visual": [
-        "detail: a hand writing a single word on a yellow sticky note, warm light",
+        "detail: a hand writing a short scribble on a yellow sticky note, the writing blurred, warm light",
         "detail: three sticky notes on a laptop lid, blank, warm light"
       ]
     },
@@ -424,7 +426,7 @@
     {
       "text": "Let's try it. Say you're learning how photosynthesis works for a biology exam. You read the chapter once, then press record.",
       "visual": [
-        "detail: a finger pressing the red record button on a phone mounted on a small tripod, warm kitchen light"
+        "detail: a finger tapping the red record button on a smartphone screen, the phone mounted on a small tripod, warm kitchen light"
       ]
     },
     {
@@ -491,19 +493,19 @@
         "wide: [seneca] on a villa terrace at sunset, looking out over the hills",
         "close-up: [lucilius] smiling as he rolls up a letter, golden light"
       ],
-      "world": "Ancient Rome, about 62 to 65 AD: marble architecture, cypress and olive trees, papyrus scrolls and wax tablets, oil lamps, men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects",
+      "world": "Ancient Rome, about 62 to 65 AD: marble architecture, cypress and olive trees, papyrus scrolls and wax tablets, small open clay oil lamps with a single bare flame, men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects",
       "chapter": "The answer"
     },
     {
       "text": "He was right about this one. The fastest way to really learn something is to try to give it away.",
       "visual": [
-        "silhouette: [seneca] and [lucilius] walking together under a colonnade at golden hour"
+        "silhouette: [seneca] and [lucilius] as two black silhouettes walking side by side under a colonnade, a blazing golden sunset directly behind them"
       ]
     },
     {
       "text": "Pick one topic you studied this week, close your notes, and teach it to your phone for three minutes. Then watch it back and find your gaps.",
       "visual": [
-        "medium: [learner] watching her recording back with a small smile, kitchen light"
+        "over-shoulder: [learner] holding her phone, watching her own recording play on its screen, a small smile, kitchen light"
       ],
       "world": "Present day: a small apartment in the evening, warm lamp light, people in ordinary modern clothes; no readable text"
     },
