@@ -59,6 +59,11 @@ def segment_sources(seg: dict, i: int, footage: Path) -> list:
     return out
 
 
+def animated_still(f) -> bool:
+    """A short clip made from one of our stills (pipeline.animate keeps the still in footage/stills/)."""
+    return isinstance(f, Path) and f.suffix.lower() == ".mp4" and (f.parent / "stills" / f"{f.stem}.jpg").exists()
+
+
 def plan_shots(spec: dict, words: list[dict], footage: Path, shot_seconds: float) -> list[dict]:
     """Split every segment into shots, cutting on word starts. Returns shots with absolute start/end."""
     shots = []
@@ -66,8 +71,10 @@ def plan_shots(spec: dict, words: list[dict], footage: Path, shot_seconds: float
         start, end = float(seg["start"]), float(seg["start"]) + float(seg["duration"])
         files = segment_sources(seg, i, footage)
         n = max(len(files), math.ceil((end - start) / shot_seconds), 1)
-        if files and any(isinstance(f, Path) and f.suffix.lower() in IMAGE_EXT for f in files):
-            n = len(files)  # stills (AI or your own), maybe mixed with clips: one shot each, no repeats
+        if files and any(isinstance(f, Path) and (f.suffix.lower() in IMAGE_EXT or animated_still(f)) for f in files):
+            # stills, and stills animated into short clips: one shot each, no repeats (a 4 s clip cut into
+            # three shots jumped back to its start at every cut: "jumping and glitching", Dec 2026)
+            n = len(files)
         n = min(n, max(1, int((end - start) / 1.2)))  # never shorter than ~1.2 s a shot
         if any(isinstance(f, dict) for f in files):  # graphics need time to animate: one shot per item
             n = max(1, min(len(files), n))
@@ -82,6 +89,13 @@ def plan_shots(spec: dict, words: list[dict], footage: Path, shot_seconds: float
         for k in range(len(cuts) - 1):
             src = files[k % len(files)] if files else None
             repeat = k // len(files) if files else 0
+            if animated_still(src) and cuts[k + 1] - cuts[k] > 1.8 * media_duration(src) + 1:
+                # too long for the clip even slowed down: the clip, then the still with a camera move
+                mid = cuts[k] + 1.6 * media_duration(src)
+                shots.append({"seg": i, "start": cuts[k], "end": mid, "src": src, "repeat": repeat})
+                shots.append({"seg": i, "start": mid, "end": cuts[k + 1],
+                              "src": src.parent / "stills" / f"{src.stem}.jpg", "repeat": repeat})
+                continue
             shots.append({"seg": i, "start": cuts[k], "end": cuts[k + 1], "src": src, "repeat": repeat})
     return shots
 
@@ -161,6 +175,10 @@ def render_shot(shot: dict, frames: int, width: int, height: int, zoom: float, o
     if 0 < clip_len < seconds:  # a short clip (e.g. an animated still) plays slower instead of jumping back
         stretch = min(seconds / clip_len, 1.8)
         vf = f"setpts={stretch:.3f}*PTS," + vf
+    if animated_still(src):  # play once, slowed to fit, then hold the last frame: never jump back to the start
+        run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-filter_complex", vf + ",tpad=stop_mode=clone:stop=-1",
+             "-an", "-frames:v", str(frames), *X264, str(out)])
+        return
     run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-ss", f"{offset:.2f}", "-i", str(src),
          "-filter_complex", vf, "-an", "-frames:v", str(frames), *X264, str(out)])
 

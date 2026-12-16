@@ -91,3 +91,8 @@ Read it before /make. Add a line every time something goes wrong or a fix works.
   kept only when the shot note itself has people; two named cast get "only these two people". Don't let a note word
   like "carved figures" or "teacher's chair" count as people. Apply text replacements once (a double replace corrupted
   the world line). A metaphor shot (forest path) must still fit the segment's world, or set a world for that segment.
+- Dec 16, video 1 review: animated shots "jumping and glitching". Cause: a 4 s animated clip was cut into
+  several shots in its segment and each shot restarted the clip at another offset, so it jumped back.
+  Rule (render.py): an animated still plays once per segment, slowed up to 1.8x, then holds its last frame;
+  if the segment is longer than that, the clip is followed by the still with a camera move. Check: count
+  how often each .mp4 is used in plan_shots; every animated still should appear once.
