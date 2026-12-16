@@ -14,3 +14,4 @@ data/trends/*.csv
 data/stats/*.csv
 content/videos/*/thumbnails/
 content/videos/*/footage_zimage/
+content/videos/*/footage_zimage_*/
