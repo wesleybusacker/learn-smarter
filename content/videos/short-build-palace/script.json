@@ -22,7 +22,7 @@
     "method of loci",
     "memory techniques"
   ],
-  "status": "scripted",
+  "status": "rendered",
   "ai_realistic": true,
   "footage_source": "ai",
   "world": "Ancient Greece, about 500 BC: marble and limestone architecture, bronze oil lamps, clay cups, people in plain wool tunics and robes with sandals; no chairs, glasses, candles in candlesticks or modern objects",
@@ -142,5 +142,7 @@
   },
   "word_timing": "measured",
   "voice_match": 0.926,
-  "narration_seconds": 51.82
+  "narration_seconds": 51.82,
+  "final_seconds": 51.82,
+  "music_track": "epic-ancient.mp3"
 }
