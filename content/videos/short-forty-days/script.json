@@ -90,7 +90,7 @@
         "wide: a bright university corridor with a line of people seen from behind, soft focus"
       ],
       "start": 7.9,
-      "duration": 4.52
+      "duration": 4.9
     },
     {
       "text": "One group practised the memory palace for thirty minutes a day, for forty days.",
@@ -102,8 +102,8 @@
         },
         "detail: an hourglass beside a closed notebook on a wooden desk, morning light through a window"
       ],
-      "start": 12.42,
-      "duration": 5.16
+      "start": 12.8,
+      "duration": 5.36
     },
     {
       "text": "Before training, they remembered about twenty-six words from a list of seventy-two.",
@@ -123,8 +123,8 @@
           "title": "Words remembered, out of 72"
         }
       ],
-      "start": 17.58,
-      "duration": 4.86
+      "start": 18.16,
+      "duration": 4.58
     },
     {
       "text": "After forty days, they remembered about sixty-two. Close to the champions, who remembered nearly all of them.",
@@ -132,8 +132,8 @@
         "close-up: [researcher] looking at a laptop and smiling in surprise, the screen facing away from the camera, daylight",
         "detail: the door of a testing room left ajar, bright corridor light beyond"
       ],
-      "start": 22.44,
-      "duration": 6.96
+      "start": 22.74,
+      "duration": 6.46
     },
     {
       "text": "Four months later, with no more practice, they still remembered over twenty more words than when they started.",
@@ -145,8 +145,8 @@
         },
         "wide: autumn trees outside a university building, soft afternoon light"
       ],
-      "start": 29.4,
-      "duration": 6.44
+      "start": 29.2,
+      "duration": 7.04
     },
     {
       "text": "And their brain scans had changed. The connections in their memory networks had started to look more like the champions'.",
@@ -155,8 +155,8 @@
         "medium: [researcher] studying brain scan images on a large monitor in a dim room, blue light"
       ],
       "on_screen": "How it works: linked video",
-      "start": 35.84,
-      "duration": 9.72
+      "start": 36.24,
+      "duration": 9.66
     }
   ],
   "footage_credits": {
@@ -167,7 +167,7 @@
   },
   "word_timing": "measured",
   "voice_match": 0.908,
-  "narration_seconds": 45.56,
-  "final_seconds": 45.56,
+  "narration_seconds": 45.9,
+  "final_seconds": 45.9,
   "music_track": "epic-ancient.mp3"
 }

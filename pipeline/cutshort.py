@@ -72,10 +72,13 @@ def cut(slug: str) -> None:
         k0, k1 = words.index(chosen[0]), words.index(chosen[-1])
         prev_start = words[k0 - 1]["s"] if k0 > 0 else 0.0
         next_end = words[k1 + 1]["e"] if k1 + 1 < len(words) else len(audio) / rate
-        quiet = silences(audio, rate, chosen[-1]["e"] - 0.1, next_end)
-        b = quiet[0][0] + min(0.25, (quiet[0][1] - quiet[0][0]) / 2) if quiet else chosen[-1]["e"] + 0.15
-        quiet = silences(audio, rate, prev_start, chosen[0]["s"] + 0.1)
-        a = quiet[-1][1] - min(0.15, (quiet[-1][1] - quiet[-1][0]) / 2) if quiet else max(0.0, chosen[0]["s"] - 0.05)
+        # The longest pause near each edge is the sentence break (a short gap can sit inside "Step two").
+        quiet = silences(audio, rate, chosen[-1]["e"] - 0.3, next_end)
+        q = max(quiet, key=lambda r: r[1] - r[0]) if quiet else None
+        b = q[0] + min(0.25, (q[1] - q[0]) / 2) if q else chosen[-1]["e"] + 0.15
+        quiet = silences(audio, rate, prev_start, chosen[0]["s"] + 0.3)
+        q = max(quiet, key=lambda r: r[1] - r[0]) if quiet else None
+        a = q[1] - min(0.15, (q[1] - q[0]) / 2) if q else max(0.0, chosen[0]["s"] - 0.05)
         pieces.append(audio[int(a * rate):int(b * rate)])
         src = parent["segments"][i]
         text = " ".join(src["text"].split()[lo:hi]) if (lo or hi < len(seg_words)) else src["text"]

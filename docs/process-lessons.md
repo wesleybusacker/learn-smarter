@@ -97,5 +97,5 @@ Read it before /make. Add a line every time something goes wrong or a fix works.
   if the segment is longer than that, the clip is followed by the still with a camera move. Check: count
   how often each .mp4 is used in plan_shots; every animated still should appear once.
 - Dec 16, Shorts cut from a long narration: cutting on speech-to-text word edges clipped the last word of
-  sentences (Whisper ends words early). Rule (cutshort.py): cut inside the pause, up to 0.6 s after the last
-  word but before the next word starts. Check: the 40 ms before each cut should be near silence (< 0.01 RMS).
+  sentences (Whisper ends words early). Word edges can also be glued together. Rule (cutshort.py): cut in the longest real silence in the audio
+  near each edge. Check: transcribe each Short's narration with faster-whisper and compare to the script.
