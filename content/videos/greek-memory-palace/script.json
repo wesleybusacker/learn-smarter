@@ -33,7 +33,40 @@
     "Explains the why; good for viewers who've heard of the memory palace already."
   ],
   "description": "A roof fell on a Greek banquet 2,500 years ago, and the one survivor invented a memory method that brain scans now back up. This video tells the story, shows what a 2017 training study found, and walks you through building your own memory palace in ten minutes.",
-  "chapters": [],
+  "chapters": [
+    {
+      "time": "0:00",
+      "title": "The banquet"
+    },
+    {
+      "time": "1:57",
+      "title": "Why it mattered"
+    },
+    {
+      "time": "3:05",
+      "title": "What science found"
+    },
+    {
+      "time": "4:51",
+      "title": "Why it works"
+    },
+    {
+      "time": "5:26",
+      "title": "Build your own"
+    },
+    {
+      "time": "7:27",
+      "title": "Common mistakes"
+    },
+    {
+      "time": "8:10",
+      "title": "When to use it"
+    },
+    {
+      "time": "8:50",
+      "title": "The answer"
+    }
+  ],
   "tags": [
     "memory palace",
     "method of loci",
@@ -45,7 +78,7 @@
     "memory champion"
   ],
   "offer": "forgetting-curve-planner",
-  "status": "scripted",
+  "status": "rendered",
   "ai_realistic": true,
   "footage_source": "ai",
   "music": "epic-ancient",
@@ -100,77 +133,99 @@
         "low-angle: the roof of the marble banquet hall caving in, beams and stone blocks falling, dust bursting into the night"
       ],
       "world": "Ancient Greece, about 500 BC: marble and limestone architecture, bronze oil lamps, clay cups, people in plain wool tunics and robes with sandals; no chairs, glasses, candles in candlesticks or modern objects",
-      "chapter": "The banquet"
+      "chapter": "The banquet",
+      "start": 0.0,
+      "duration": 7.56
     },
     {
       "text": "The trick he used that night can help you remember almost anything. It started two and a half thousand years ago, in Thessaly in northern Greece, when a rich man named Scopas threw a feast.",
       "visual": [
         "extreme-wide: a hillside town in ancient Thessaly at dusk, a large marble house glowing with torchlight, mountains behind",
         "medium: [scopas] reclining at the head of a banquet table, raising a clay wine cup, lamplight on his face"
-      ]
+      ],
+      "start": 7.56,
+      "duration": 14.68
     },
     {
       "text": "He had hired the most famous poet of the age, Simonides, to sing a poem in his honour.",
       "visual": [
         "medium: [simonides] standing in the banquet hall reciting, one hand raised, guests listening from their couches",
         "close-up: [simonides] mid-recitation, eyes bright, warm oil-lamp light"
-      ]
+      ],
+      "start": 22.24,
+      "duration": 6.14
     },
     {
       "text": "Like many poems of the time, it praised the gods too. A long passage honoured the twin heroes Castor and Pollux.",
       "visual": [
         "detail: clay wine cups, bread and grapes on a low marble table, a hand reaching for a cup, warm lamplight",
         "commons: Dioscuri amphora horsemen"
-      ]
+      ],
+      "start": 28.38,
+      "duration": 8.52
     },
     {
       "text": "Scopas was not pleased. He told Simonides he would pay only half the fee. The poet could ask the twins for the rest.",
       "visual": [
         "close-up: [scopas] smirking as he speaks, holding a shallow painted clay kylix drinking cup, bronze oil lamp light",
         "close-up: [simonides] keeping his face still, a flicker of anger in his eyes"
-      ]
+      ],
+      "start": 36.9,
+      "duration": 9.78
     },
     {
       "text": "Then a message came. Two young men were waiting outside, asking for the poet.",
       "visual": [
         "medium: a servant in a plain tunic bending to whisper to [simonides] at the banquet",
         "wide: the dark open doorway of the hall seen from inside, night sky beyond"
-      ]
+      ],
+      "start": 46.68,
+      "duration": 6.6
     },
     {
       "text": "Simonides stepped out into the night. There was no one there.",
       "visual": [
         "wide: [simonides] alone outdoors in an empty moonlit stone courtyard at night, looking around, the only light is cold blue moonlight",
         "stock: moon night clouds"
-      ]
+      ],
+      "start": 53.28,
+      "duration": 5.72
     },
     {
       "text": "Behind him, the roof of the hall came down. Every guest inside was killed.",
       "visual": [
         "low-angle: the banquet hall collapsing in a cloud of dust, broken columns, moonlight",
         "over-shoulder: [simonides] seen from behind in a moonlit courtyard as a cloud of dust bursts out of the hall doorway"
-      ]
+      ],
+      "start": 59.0,
+      "duration": 7.58
     },
     {
       "text": "By morning the families had come to bury their dead. But the bodies were crushed beyond recognition.",
       "visual": [
         "wide: the rubble of the collapsed marble hall at dawn, dust hanging in the air, grieving families in wool robes among broken columns",
         "close-up: a Greek woman in a dark wool shawl with tears on her face, cold dawn light"
-      ]
+      ],
+      "start": 66.58,
+      "duration": 8.04
     },
     {
       "text": "Then Simonides closed his eyes. And in his mind, he walked back into the room.",
       "visual": [
         "close-up: [simonides] alone outdoors, eyes closed, dust drifting around him, warm low dawn sunlight on his face",
         "medium: a dreamlike golden vision of an ancient Greek banquet, guests reclining on wooden couches beside low tables with clay cups, bread and grapes, bronze oil lamps, soft glow, hazy edges"
-      ]
+      ],
+      "start": 74.62,
+      "duration": 6.44
     },
     {
       "text": "He saw where each guest had been reclining. Scopas at the head of the table. His brother beside him. One by one, he named them all.",
       "visual": [
         "aerial: a long low ancient Greek banquet table seen from directly above, guests in wool robes reclining on couches, clay cups, bread, grapes and bronze oil lamps, warm light",
         "extreme-wide: a vast field of fallen marble blocks at dawn, [simonides] a tiny figure in the distance pointing across it"
-      ]
+      ],
+      "start": 81.06,
+      "duration": 12.1
     },
     {
       "text": "That moment gave the world its oldest memory technique. Two and a half thousand years later, scientists scanned the brains of memory champions, and found something you wouldn't expect.",
@@ -178,7 +233,9 @@
         "silhouette: [simonides] alone outdoors on a pile of fallen stone blocks against a golden sunrise sky",
         "stock: ancient ruins columns"
       ],
-      "on_screen": "The memory palace"
+      "on_screen": "The memory palace",
+      "start": 93.16,
+      "duration": 13.78
     },
     {
       "text": "So how does it work? Can an ordinary person learn it? And should you? By the end, you will have built your first one.",
@@ -188,7 +245,9 @@
           "text": "How the memory palace works"
         },
         "wide: a quiet modern home hallway in soft morning light, a few ordinary objects glowing gently along the way"
-      ]
+      ],
+      "start": 106.94,
+      "duration": 10.9
     },
     {
       "text": "In the ancient world, memory was everything. Paper was rare, and a speaker could not read from notes.",
@@ -196,14 +255,18 @@
         "wide: an open-air Greek assembly on a stone hillside, a speaker addressing a crowd of men in wool robes, bright afternoon sun",
         "commons: Roman wax tablet stylus"
       ],
-      "chapter": "Why it mattered"
+      "chapter": "Why it mattered",
+      "start": 117.84,
+      "duration": 7.9
     },
     {
       "text": "Lawyers, politicians and poets spoke for hours from memory. Forgetting a point could lose a case, or a war.",
       "visual": [
         "medium: a Greek orator speaking passionately to a crowd, arm outstretched, sunlight",
         "detail: sandaled feet of a listening crowd on worn stone steps, bright sunlight"
-      ]
+      ],
+      "start": 125.74,
+      "duration": 9.22
     },
     {
       "text": "Over four hundred years after the banquet, the Roman statesman Cicero wrote the story down, and explained the method.",
@@ -211,7 +274,9 @@
         "medium: [cicero] seated at a marble table pressing a bronze stylus into a wooden wax tablet, a small bronze oil lamp with a single flame beside him, papyrus scrolls stacked nearby",
         "commons: Cicero bust Capitoline Museums"
       ],
-      "world": "Ancient Rome, about 55 BC: marble columns, papyrus scrolls and wax tablets, oil lamps, men in white wool togas; no bound books, glasses or modern objects"
+      "world": "Ancient Rome, about 55 BC: marble columns, papyrus scrolls and wax tablets, oil lamps, men in white wool togas; no bound books, glasses or modern objects",
+      "start": 134.96,
+      "duration": 10.0
     },
     {
       "text": "His advice had two parts. First, choose places you know well, in a fixed order.",
@@ -224,14 +289,18 @@
           ]
         },
         "wide: a Roman villa courtyard with a row of columns and doorways in late afternoon light"
-      ]
+      ],
+      "start": 144.96,
+      "duration": 7.3
     },
     {
       "text": "Second, turn each thing you want to remember into a vivid picture, and put it in one of those places.",
       "visual": [
         "medium: [cicero] walking slowly through a colonnade, bare forearms, hands clasped behind his back, looking at each column in turn, golden light",
         "detail: a bronze statue in a niche of a Roman villa, lit by a single oil lamp"
-      ]
+      ],
+      "start": 152.26,
+      "duration": 7.5
     },
     {
       "text": "The places keep the order. The pictures hold the facts. Cicero compared it to writing on a wax tablet.",
@@ -242,21 +311,27 @@
           "source": "Cicero, On the Orator (paraphrased)"
         },
         "detail: a hand pressing a pointed bronze stylus into the dark wax of a wooden writing tablet, soft lamplight"
-      ]
+      ],
+      "start": 159.76,
+      "duration": 8.68
     },
     {
       "text": "A century later, the Roman teacher Quintilian was still describing the same method to students of public speaking, house by house and room by room.",
       "visual": [
         "over-shoulder: an older Roman teacher in a white toga seen from behind, speaking to a few young men in a sunlit courtyard",
         "wide: the interior of a Roman house seen through a sequence of open doorways, atrium with a shallow rain pool, painted walls, soft daylight"
-      ]
+      ],
+      "start": 168.44,
+      "duration": 9.88
     },
     {
       "text": "For centuries, people trained their memories this way. But was it real, or just a good story?",
       "visual": [
         "wide: a Roman library hall with shelves of scrolls in pigeonholes, dust in shafts of light",
         "stock: candle flame dark"
-      ]
+      ],
+      "start": 178.32,
+      "duration": 7.56
     },
     {
       "text": "In 2003, a team in London scanned the brains of people who win memory championships.",
@@ -265,7 +340,9 @@
         "medium: a man in a grey jumper lying on the MRI scanner bed as a technician adjusts it"
       ],
       "world": "Present day, 2010s Europe: university buildings, people in ordinary modern clothes, natural light; no readable text on screens or walls",
-      "chapter": "What science found"
+      "chapter": "What science found",
+      "start": 185.88,
+      "duration": 6.7
     },
     {
       "text": "Their brains looked normal. Their intelligence was normal. What was different was how they remembered.",
@@ -275,7 +352,9 @@
           "text": "Normal brains. A different method."
         },
         "close-up: a calm young woman with her eyes closed inside an MRI scanner, soft blue light"
-      ]
+      ],
+      "start": 192.58,
+      "duration": 7.34
     },
     {
       "text": "Most of them were using a spatial strategy, walking through places in their mind. The same idea as Simonides.",
@@ -285,7 +364,9 @@
           "graphic": "title",
           "text": "The same idea as Simonides."
         }
-      ]
+      ],
+      "start": 199.92,
+      "duration": 8.4
     },
     {
       "text": "These champions are not born gifted. They train for months and years. The best can memorise around a hundred words in five minutes.",
@@ -296,21 +377,27 @@
           "label": "words in five minutes"
         },
         "detail: hands fanning a deck of playing cards face down, the patterned backs showing, on a competition table, shallow focus"
-      ]
+      ],
+      "start": 208.32,
+      "duration": 10.44
     },
     {
       "text": "One of the researchers in this story, Boris Konrad, had been one of the top ten memory athletes in the world himself.",
       "visual": [
         "wide: a memory championship hall with rows of empty tables, card decks and small timers on each, bright light",
         "medium: [researcher] standing by a window in a university office, side view, daylight"
-      ]
+      ],
+      "start": 218.76,
+      "duration": 7.78
     },
     {
       "text": "Then in 2017, a team led by Martin Dresler asked the real question. Can ordinary people learn it?",
       "visual": [
         "wide: an empty university testing room with laptops closed on the desks, natural daylight",
         "over-shoulder: [researcher] across a table from a volunteer, a laptop open between them, daylight"
-      ]
+      ],
+      "start": 226.54,
+      "duration": 8.78
     },
     {
       "text": "They took fifty-one people with average memories and split them into groups.",
@@ -321,7 +408,9 @@
           "label": "people with ordinary memories"
         },
         "wide: a bright university corridor with a line of people seen from behind, soft focus"
-      ]
+      ],
+      "start": 235.32,
+      "duration": 3.78
     },
     {
       "text": "One group practised the memory palace for thirty minutes a day, for forty days.",
@@ -332,7 +421,9 @@
           "label": "a day, for 40 days"
         },
         "detail: an hourglass beside a closed notebook on a wooden desk, morning light through a window"
-      ]
+      ],
+      "start": 239.1,
+      "duration": 5.92
     },
     {
       "text": "Before training, they remembered about twenty-six words from a list of seventy-two.",
@@ -351,14 +442,18 @@
           ],
           "title": "Words remembered, out of 72"
         }
-      ]
+      ],
+      "start": 245.02,
+      "duration": 4.68
     },
     {
       "text": "After forty days, they remembered about sixty-two. Close to the champions, who remembered nearly all of them.",
       "visual": [
         "close-up: [researcher] looking at a laptop and smiling in surprise, the screen facing away from the camera, daylight",
         "detail: the door of a testing room left ajar, bright corridor light beyond"
-      ]
+      ],
+      "start": 249.7,
+      "duration": 7.0
     },
     {
       "text": "Four months later, with no more practice, they still remembered over twenty more words than when they started.",
@@ -369,14 +464,18 @@
           "label": "words, four months later"
         },
         "wide: autumn trees outside a university building, soft afternoon light"
-      ]
+      ],
+      "start": 256.7,
+      "duration": 6.78
     },
     {
       "text": "And their brain scans had changed. The connections in their memory networks had started to look more like the champions'.",
       "visual": [
         "detail: a glowing network of brain connections, warm golden threads of light against darkness",
         "medium: [researcher] studying brain scan images on a large monitor in a dim room, blue light"
-      ]
+      ],
+      "start": 263.48,
+      "duration": 10.44
     },
     {
       "text": "Bigger reviews agree. A 2025 review of over eighty studies found a large benefit for remembering things in order.",
@@ -387,7 +486,9 @@
           "label": "studies reviewed in 2025"
         },
         "wide: a quiet university library with long wooden tables, evening lamps"
-      ]
+      ],
+      "start": 273.92,
+      "duration": 10.2
     },
     {
       "text": "But it also warned that many of those studies were small, so the exact size of the benefit is still uncertain.",
@@ -395,7 +496,9 @@
         "detail: a stack of research papers under a desk lamp with a pair of reading glasses on top, the pages blank",
         "stock: rain window night"
       ],
-      "on_screen": "Honest caveat"
+      "on_screen": "Honest caveat",
+      "start": 284.12,
+      "duration": 7.6
     },
     {
       "text": "Why would places help? Your brain is very good at remembering where things are. It's one of the things it does best.",
@@ -404,7 +507,9 @@
         "medium: a person in animal-skin clothing standing on a rock, shading their eyes with one hand as they scan the landscape, golden hour"
       ],
       "world": "Prehistoric times: open grassland at dusk, people in simple hide clothing; no modern objects",
-      "chapter": "Why it works"
+      "chapter": "Why it works",
+      "start": 291.72,
+      "duration": 9.28
     },
     {
       "text": "A part of the brain called the hippocampus helps with both memory and finding your way. Champions lean on it heavily.",
@@ -415,7 +520,9 @@
         },
         "detail: a glowing seahorse-shaped structure inside a softly lit translucent brain model, dark background"
       ],
-      "world": "Neutral: a plain dark studio background, soft light; no text"
+      "world": "Neutral: a plain dark studio background, soft light; no text",
+      "start": 301.0,
+      "duration": 9.36
     },
     {
       "text": "A list of random words is hard to hold. But a strange picture, sitting on your own front door step, is easy to see again.",
@@ -423,14 +530,18 @@
         "detail: a giant golden fish lying on a doorstep of a modern house, morning light, surreal",
         "close-up: a front door with an elephant's trunk curling out of the letterbox, playful, soft daylight"
       ],
-      "world": "Present day: a cosy modern apartment, warm lamp light, wooden floors; no readable text anywhere"
+      "world": "Present day: a cosy modern apartment, warm lamp light, wooden floors; no readable text anywhere",
+      "start": 310.36,
+      "duration": 9.58
     },
     {
       "text": "The route gives you the order for free. You just walk it, and the pictures are waiting.",
       "visual": [
         "over-shoulder: [student] walking down a hallway at home, lamp light, objects along the way",
         "medium: a wooden hallway in a cosy apartment with a lamp, a rug and a coat hook, soft hazy lamp light"
-      ]
+      ],
+      "start": 319.94,
+      "duration": 6.22
     },
     {
       "text": "Here's how to build your first one tonight. It takes about ten minutes.",
@@ -441,7 +552,9 @@
         },
         "wide: [student] sitting at a desk with a notebook in a cosy apartment, warm evening lamp light"
       ],
-      "chapter": "Build your own"
+      "chapter": "Build your own",
+      "start": 326.16,
+      "duration": 5.98
     },
     {
       "text": "Step one. Pick a place you know by heart, like your home. You need to be able to walk it with your eyes closed.",
@@ -457,35 +570,45 @@
           ]
         },
         "close-up: [student] with her eyes closed at her desk, a faint smile, warm lamp light"
-      ]
+      ],
+      "start": 332.14,
+      "duration": 8.6
     },
     {
       "text": "Step two. Plan a route through it with ten stops, always in the same order. Front door, hallway, sofa, kitchen sink, and so on.",
       "visual": [
         "aerial: a top-down view of a small apartment floor plan with glowing dots marking a path through the rooms, soft light",
         "over-shoulder: [student] at her front door looking down the hallway, evening light"
-      ]
+      ],
+      "start": 340.74,
+      "duration": 11.2
     },
     {
       "text": "Step three. Turn each item you need to remember into a picture. Make it big, strange, funny or moving. Boring pictures fade.",
       "visual": [
         "detail: a kitchen sink overflowing with bright red apples, warm light, surreal",
         "detail: a bowl of red apples on a desk beside a pen and a closed notebook, lamp light"
-      ]
+      ],
+      "start": 351.94,
+      "duration": 11.86
     },
     {
       "text": "Step four. Put one picture at each stop. Really see it there. Smell it, hear it, notice what it does.",
       "visual": [
         "medium: a sofa with a small grey rhino sitting on it in a cosy living room, lamp light, playful",
         "over-shoulder: [student] looking at her sofa, evening light"
-      ]
+      ],
+      "start": 363.8,
+      "duration": 9.2
     },
     {
       "text": "Step five. To remember, close your eyes and walk the route. Each stop hands you the next item.",
       "visual": [
         "silhouette: [student] a black silhouette standing still at the end of a dark hallway, a bright warm lamp directly behind them",
         "medium: a cosy apartment corridor with distinct furniture pieces under warm lamp light"
-      ]
+      ],
+      "start": 373.0,
+      "duration": 8.76
     },
     {
       "text": "Let's try one together. Say you need to remember five points for a talk: costs, timeline, team, risks and next steps.",
@@ -501,27 +624,35 @@
           ]
         },
         "medium: [student] at her desk looking at an open blank paper notebook, lamp light"
-      ]
+      ],
+      "start": 381.76,
+      "duration": 10.62
     },
     {
       "text": "At the front door, a pile of gold coins spills out when it opens. That's costs.",
       "visual": [
         "detail: a front door swinging open with a pile of gold coins spilling over the doormat, warm hallway light, surreal"
-      ]
+      ],
+      "start": 392.38,
+      "duration": 6.9
     },
     {
       "text": "In the hallway, a huge clock ticks on the floor, blocking your way. Timeline. On the sofa, your whole team is squashed together, waving. Team.",
       "visual": [
         "medium: a giant brass clock lying across a hallway floor, warm light, surreal",
         "medium: five friends squashed together on a small sofa, laughing and waving, cosy lamp light"
-      ]
+      ],
+      "start": 399.28,
+      "duration": 12.28
     },
     {
       "text": "At the kitchen sink, the tap sprays fire. Risks. And on the back door, a big green arrow points outside. Next steps.",
       "visual": [
         "detail: a kitchen tap spraying bright flames into a sink, dramatic warm light, surreal",
         "detail: a bright green cloth ribbon tied to the iron handle of a wooden back door, evening light"
-      ]
+      ],
+      "start": 411.56,
+      "duration": 10.2
     },
     {
       "text": "Now close your eyes and walk it. Front door, hallway, sofa, sink, back door. Did all five come back?",
@@ -538,7 +669,9 @@
           ]
         }
       ],
-      "on_screen": "Try it now"
+      "on_screen": "Try it now",
+      "start": 421.76,
+      "duration": 10.56
     },
     {
       "text": "Then walk it again tomorrow, and a few days later. Spaced reviews are what make it last for months, not hours.",
@@ -555,7 +688,9 @@
           "reviews": true
         },
         "wide: morning light through an apartment window, a cup of tea on the desk"
-      ]
+      ],
+      "start": 432.32,
+      "duration": 7.84
     },
     {
       "text": "I made a free planner that tells you exactly when to walk your palace again. The link is first in the description.",
@@ -563,7 +698,9 @@
         "detail: a closed dark leather planner on a wooden desk beside a pen and a cup of tea, morning light",
         "detail: a hand pressing a pen to an open blank notebook, warm light"
       ],
-      "on_screen": "Free planner: link in description"
+      "on_screen": "Free planner: link in description",
+      "start": 440.16,
+      "duration": 7.06
     },
     {
       "text": "Three mistakes trip up most beginners. The first is stops that blur together. Cicero said the places should be clear and spaced apart.",
@@ -578,14 +715,18 @@
         },
         "wide: [student] standing in a cluttered corner of her apartment looking unsure, lamp light"
       ],
-      "chapter": "Common mistakes"
+      "chapter": "Common mistakes",
+      "start": 447.22,
+      "duration": 8.94
     },
     {
       "text": "Five identical doors in a corridor will mix up. A door, a lamp, a bath and a bookshelf won't.",
       "visual": [
         "wide: a long corridor of identical white doors, flat cold light",
         "medium: a varied cosy room with a red door, a tall lamp and a bookshelf, warm light"
-      ]
+      ],
+      "start": 456.16,
+      "duration": 11.68
     },
     {
       "text": "The second is dull pictures. Cicero wrote that sight is the keenest of our senses, so make every image sharp and striking.",
@@ -596,13 +737,17 @@
           "source": "Cicero, On the Orator 2.357"
         },
         "detail: a bright purple umbrella standing fully open inside a white bathtub, vivid colour, soft light, surreal"
-      ]
+      ],
+      "start": 467.84,
+      "duration": 11.36
     },
     {
       "text": "The third is cramming. One idea per stop. If you need twenty items, use twenty stops, or build a second palace.",
       "visual": [
         "aerial: two small apartments seen from above side by side, every room lit by a warm lamp, soft light"
-      ]
+      ],
+      "start": 479.2,
+      "duration": 11.38
     },
     {
       "text": "Where does it work best? Ordered lists, the points of a speech, names, steps in a process, vocabulary.",
@@ -619,21 +764,27 @@
         },
         "medium: [student] standing calmly in a bright living room, speaking with one hand raised, warm light"
       ],
-      "chapter": "When to use it"
+      "chapter": "When to use it",
+      "start": 490.58,
+      "duration": 9.24
     },
     {
       "text": "Where doesn't it help? Understanding. A memory palace stores facts. It doesn't explain them. You still need to know why.",
       "visual": [
         "over-shoulder: [student] at her desk looking down at a blank notepad, warm desk lamp light",
         "detail: a pen resting on a closed blank journal beside a desk lamp, warm light"
-      ]
+      ],
+      "start": 499.82,
+      "duration": 11.8
     },
     {
       "text": "Even Quintilian said it suits names and things in order better than a speech word for word. Use it for the key points, not every line.",
       "visual": [
         "over-shoulder: an older Roman teacher in a white toga seen from behind, raising one finger to a few young students in a courtyard, soft light"
       ],
-      "world": "Ancient Rome, about 55 BC: marble columns, papyrus scrolls and wax tablets, oil lamps, men in white wool togas; no bound books, glasses or modern objects"
+      "world": "Ancient Rome, about 55 BC: marble columns, papyrus scrolls and wax tablets, oil lamps, men in white wool togas; no bound books, glasses or modern objects",
+      "start": 511.62,
+      "duration": 11.8
     },
     {
       "text": "Use it to hold what you understand, not to replace understanding it.",
@@ -642,7 +793,9 @@
           "graphic": "title",
           "text": "Store facts. Still learn the why."
         }
-      ]
+      ],
+      "start": 523.42,
+      "duration": 6.6
     },
     {
       "text": "Simonides didn't have a special brain. He had noticed where people were sitting, and he used it.",
@@ -651,28 +804,36 @@
         "close-up: [simonides] opening his eyes, warm sunlight"
       ],
       "world": "Ancient Greece, about 500 BC: marble and limestone architecture, bronze oil lamps, clay cups, people in plain wool tunics and robes with sandals; no chairs, glasses, candles in candlesticks or modern objects",
-      "chapter": "The answer"
+      "chapter": "The answer",
+      "start": 530.02,
+      "duration": 8.48
     },
     {
       "text": "Two thousand five hundred years later, the science says you can learn the same skill. In about forty days of practice.",
       "visual": [
         "silhouette: [simonides] a black silhouette seen from behind walking away along a hillside road toward a huge rising sun",
         "commons: Temple of Poseidon Sounion"
-      ]
+      ],
+      "start": 538.5,
+      "duration": 9.2
     },
     {
       "text": "So tonight, pick ten things you need to remember, and walk them through your home.",
       "visual": [
         "wide: [student] walking slowly through her apartment at night by lamp light, relaxed and at ease"
       ],
-      "world": "Present day: a cosy modern apartment, warm lamp light, wooden floors; no readable text anywhere"
+      "world": "Present day: a cosy modern apartment, warm lamp light, wooden floors; no readable text anywhere",
+      "start": 547.7,
+      "duration": 6.66
     },
     {
       "text": "Next, the exam that ruled China for thirteen hundred years, and the study habit it accidentally proved works better than rereading.",
       "visual": [
         "wide: thousands of tiny exam cells in long rows inside an ancient Chinese examination compound, misty morning light"
       ],
-      "world": "Imperial China, Ming dynasty: an examination compound with long rows of tiny open-fronted brick cells, candidates in plain robes, ink brushes and paper; no modern objects"
+      "world": "Imperial China, Ming dynasty: an examination compound with long rows of tiny open-fronted brick cells, candidates in plain robes, ink brushes and paper; no modern objects",
+      "start": 554.36,
+      "duration": 11.055
     }
   ],
   "title_choice_reason": "Picked from research (owner asked Claude to decide): 30-50 characters, main search keyword early, curiosity or warning frame, no ALL CAPS.",
@@ -682,5 +843,10 @@
     "seg_13_b": "Writing tablet and stylus - oldest record of a commercial transaction in the City of London.jpg by Mx. Granger (CC0), Wikimedia Commons",
     "seg_15_b": "M. Tullius Cicero, Capitoline Museum, Rome.jpg by Wilfredo Rodríguez (Wilfredor) (CC0), Wikimedia Commons",
     "seg_61_b": "Greece Cape Sounion BW 2017-10-09 10-12-43.jpg by Berthold Werner (CC BY-SA 3.0), Wikimedia Commons"
-  }
+  },
+  "word_timing": "measured",
+  "voice_match": 0.969,
+  "narration_seconds": 565.41,
+  "final_seconds": 565.41,
+  "music_track": "epic-ancient.mp3"
 }
