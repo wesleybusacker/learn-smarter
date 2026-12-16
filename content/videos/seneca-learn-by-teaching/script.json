@@ -210,7 +210,7 @@
           "graphic": "title",
           "text": "Docendo discimus"
         },
-        "detail: a weathered marble slab with worn, half-eroded carved leaves and lettering, bare stone, low raking sunlight"
+        "detail: a weathered marble slab carved only with acanthus leaves and a worn decorative border, plain smooth stone, low raking sunlight"
       ],
       "on_screen": "By teaching, we learn"
     },
@@ -412,7 +412,7 @@
     {
       "text": "Step four. Notice where you stop, wave your hands, or say 'basically'. Those are your gaps. Write them down.",
       "visual": [
-        "detail: a hand writing a short scribble on a yellow sticky note, the writing blurred, warm light",
+        "detail: a hand pressing a blank yellow sticky note onto the page of an open notebook, warm light",
         "detail: three sticky notes on a laptop lid, blank, warm light"
       ]
     },
@@ -471,7 +471,7 @@
     {
       "text": "No camera? Teach an empty chair, a pet, or a friend on a walk. Study groups work too, if everyone takes a turn teaching instead of just listening.",
       "visual": [
-        "medium: [learner] talking to an empty chair at the kitchen table, half laughing",
+        "medium: [learner] alone at the kitchen table, talking to an empty wooden chair across from her, half laughing",
         "wide: two friends walking in a park at dusk, one explaining with her hands"
       ]
     },
@@ -499,7 +499,7 @@
     {
       "text": "He was right about this one. The fastest way to really learn something is to try to give it away.",
       "visual": [
-        "silhouette: [seneca] and [lucilius] as two black silhouettes walking side by side under a colonnade, a blazing golden sunset directly behind them"
+        "silhouette: two toga-clad silhouettes, pure black, faces completely dark, walking side by side through an empty colonnade, a blazing golden sunset directly behind them"
       ]
     },
     {
