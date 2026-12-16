@@ -77,7 +77,7 @@
         "over-shoulder: [researcher] across a table from a volunteer, a laptop open between them, daylight"
       ],
       "start": 0.0,
-      "duration": 8.1
+      "duration": 7.9
     },
     {
       "text": "They took fifty-one people with average memories and split them into groups.",
@@ -89,7 +89,7 @@
         },
         "wide: a bright university corridor with a line of people seen from behind, soft focus"
       ],
-      "start": 8.1,
+      "start": 7.9,
       "duration": 4.52
     },
     {
@@ -102,8 +102,8 @@
         },
         "detail: an hourglass beside a closed notebook on a wooden desk, morning light through a window"
       ],
-      "start": 12.62,
-      "duration": 5.48
+      "start": 12.42,
+      "duration": 5.16
     },
     {
       "text": "Before training, they remembered about twenty-six words from a list of seventy-two.",
@@ -123,8 +123,8 @@
           "title": "Words remembered, out of 72"
         }
       ],
-      "start": 18.1,
-      "duration": 5.04
+      "start": 17.58,
+      "duration": 4.86
     },
     {
       "text": "After forty days, they remembered about sixty-two. Close to the champions, who remembered nearly all of them.",
@@ -132,8 +132,8 @@
         "close-up: [researcher] looking at a laptop and smiling in surprise, the screen facing away from the camera, daylight",
         "detail: the door of a testing room left ajar, bright corridor light beyond"
       ],
-      "start": 23.14,
-      "duration": 7.22
+      "start": 22.44,
+      "duration": 6.96
     },
     {
       "text": "Four months later, with no more practice, they still remembered over twenty more words than when they started.",
@@ -145,8 +145,8 @@
         },
         "wide: autumn trees outside a university building, soft afternoon light"
       ],
-      "start": 30.36,
-      "duration": 7.56
+      "start": 29.4,
+      "duration": 6.44
     },
     {
       "text": "And their brain scans had changed. The connections in their memory networks had started to look more like the champions'.",
@@ -155,8 +155,8 @@
         "medium: [researcher] studying brain scan images on a large monitor in a dim room, blue light"
       ],
       "on_screen": "How it works: linked video",
-      "start": 37.92,
-      "duration": 9.47
+      "start": 35.84,
+      "duration": 9.72
     }
   ],
   "footage_credits": {
@@ -166,8 +166,8 @@
     "seg_61_b": "Greece Cape Sounion BW 2017-10-09 10-12-43.jpg by Berthold Werner (CC BY-SA 3.0), Wikimedia Commons"
   },
   "word_timing": "measured",
-  "voice_match": 0.917,
-  "narration_seconds": 47.39,
-  "final_seconds": 47.39,
+  "voice_match": 0.908,
+  "narration_seconds": 45.56,
+  "final_seconds": 45.56,
   "music_track": "epic-ancient.mp3"
 }

@@ -25,6 +25,26 @@ from .tts import read_wav, write_wav
 GAP = 0.3  # seconds of silence between two cut pieces
 
 
+def silences(audio: np.ndarray, rate: int, t0: float, t1: float, win: float = 0.02,
+             level: float = 0.008, min_len: float = 0.08) -> list[tuple[float, float]]:
+    """Quiet stretches (start, end in seconds) between t0 and t1, at least min_len long."""
+    out, run = [], None
+    n = int(win * rate)
+    t = max(0.0, t0)
+    while t < min(t1, len(audio) / rate):
+        x = audio[int(t * rate):int(t * rate) + n]
+        if len(x) and float(np.sqrt(np.mean(x ** 2))) < level:
+            run = run or t
+        else:
+            if run is not None and t - run >= min_len:
+                out.append((run, t))
+            run = None
+        t += win
+    if run is not None and t - run >= min_len:
+        out.append((run, t))
+    return out
+
+
 def cut(slug: str) -> None:
     spec = load_spec(slug)
     parent_slug = spec["parent"]
@@ -47,11 +67,15 @@ def cut(slug: str) -> None:
             raise SystemExit(f"segment {i} has no words in that range")
         # Cut in the pauses around the piece, not on the measured word edges: speech-to-text ends words
         # early, and a tight cut clipped the last word of sentences (owner, Dec 2026).
+        # Word edges can also be glued together ("groups." ending where "One" starts), so the cut goes into
+        # the real silence found in the audio itself.
         k0, k1 = words.index(chosen[0]), words.index(chosen[-1])
-        prev_end = words[k0 - 1]["e"] if k0 > 0 else 0.0
-        next_start = words[k1 + 1]["s"] if k1 + 1 < len(words) else len(audio) / rate
-        a = max(prev_end + 0.03, chosen[0]["s"] - 0.25, 0.0)
-        b = min(next_start - 0.03, chosen[-1]["e"] + 0.6)
+        prev_start = words[k0 - 1]["s"] if k0 > 0 else 0.0
+        next_end = words[k1 + 1]["e"] if k1 + 1 < len(words) else len(audio) / rate
+        quiet = silences(audio, rate, chosen[-1]["e"] - 0.1, next_end)
+        b = quiet[0][0] + min(0.25, (quiet[0][1] - quiet[0][0]) / 2) if quiet else chosen[-1]["e"] + 0.15
+        quiet = silences(audio, rate, prev_start, chosen[0]["s"] + 0.1)
+        a = quiet[-1][1] - min(0.15, (quiet[-1][1] - quiet[-1][0]) / 2) if quiet else max(0.0, chosen[0]["s"] - 0.05)
         pieces.append(audio[int(a * rate):int(b * rate)])
         src = parent["segments"][i]
         text = " ".join(src["text"].split()[lo:hi]) if (lo or hi < len(seg_words)) else src["text"]
