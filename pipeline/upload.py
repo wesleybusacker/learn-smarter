@@ -39,8 +39,13 @@ def build_description(spec: dict, cfg: dict) -> str:
         parts.append("Research and sources:\n" + "\n".join(f"- {s.get('title', '')} {s.get('url', '')}".strip() for s in sources))
     if spec.get("affiliate_links"):
         parts.append("\n".join(spec["affiliate_links"]) + "\n" + cfg["description"]["affiliate_note"])
-    if spec.get("footage_credits"):
-        parts.append("Footage: Pixabay (" + "; ".join(spec["footage_credits"]) + ")")
+    credits = spec.get("footage_credits")
+    if isinstance(credits, dict) and credits:  # Wikimedia Commons pictures: name, author and licence each
+        parts.append("Historical images:\n" + "\n".join(f"- {c}" for c in dict.fromkeys(credits.values())))
+    elif credits:
+        parts.append("Footage: Pixabay (" + "; ".join(credits) + ")")
+    if spec.get("footage_source") == "ai" or spec.get("ai_realistic"):
+        parts.append("Scenes of the past are AI-generated illustrations, not real photographs.")
     parts.append(cfg["description"]["footer"].strip())
     if spec.get("format", "short") == "short":
         parts.append("#shorts")
