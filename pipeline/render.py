@@ -117,7 +117,10 @@ def still_motion(src: Path, width: int, height: int, frames: int, zoom: float, i
     if (w > h) == (width > height) or abs(w - h) < 0.05 * max(w, h):  # same shape or square: fill
         base = f"scale={big_w}:{big_h}:force_original_aspect_ratio=increase:flags=lanczos,crop={big_w}:{big_h}"
     else:  # other orientation: fit over a blurred copy of itself
-        base = (f"split[a][b];[a]scale={big_w}:{big_h}:force_original_aspect_ratio=increase,crop={big_w}:{big_h},"
+        # A wide picture in a vertical Short is cut to its 4:5 centre first, so it fills most of the phone
+        # screen instead of sitting as a thin strip between two blurred bands.
+        pre = "crop=ih*4/5:ih," if height > width and w > h else ""
+        base = (f"{pre}split[a][b];[a]scale={big_w}:{big_h}:force_original_aspect_ratio=increase,crop={big_w}:{big_h},"
                 f"gblur=sigma=60,eq=brightness=-0.1[bg];[b]scale={big_w}:{big_h}:force_original_aspect_ratio=decrease"
                 f":flags=lanczos[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2")
     z = max(zoom, 0.0) * 1.5 or 0.0001
@@ -164,7 +167,8 @@ def render_shot(shot: dict, frames: int, width: int, height: int, zoom: float, o
     if can_crop:
         vf = f"{cover},fps={FPS}{motion(width, height, seconds, zoom)},setsar=1"
     else:  # wrong orientation and not sharp enough to crop: blurred background fill
-        vf = (f"split[a][b];[a]{cover},gblur=sigma=40,eq=brightness=-0.12[bg];"
+        pre = "crop=ih*4/5:ih," if target_vertical and not src_vertical else ""  # see still_motion
+        vf = (f"{pre}split[a][b];[a]{cover},gblur=sigma=40,eq=brightness=-0.12[bg];"
               f"[b]scale={width}:{height}:force_original_aspect_ratio=decrease[fg];"
               f"[bg][fg]overlay=(W-w)/2:(H-h)/2,fps={FPS}{motion(width, height, seconds, zoom)},setsar=1")
     try:
