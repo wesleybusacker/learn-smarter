@@ -22,6 +22,6 @@ products:
     name: "The Exam Revision System"
     pitch: "the complete system: planner, active-recall question bank template and a 30-day revision plan"
     price_usd: 19
-    url: ""
+    url: "https://learnliketheancients.gumroad.com/l/exam-revision-system"
     tracking: true
     topics: ["exam prep", "active recall", "revision", "spaced repetition"]
