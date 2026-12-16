@@ -18,8 +18,8 @@ from .common import all_specs, config, load_spec, offer_link, products, save_spe
 DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 
 
-def offer_line(spec: dict) -> str:
-    p = products().get(spec.get("offer") or "")
+def offer_line(spec: dict, field: str = "offer") -> str:
+    p = products().get(spec.get(field) or "")
     if not p or not p.get("url"):
         return ""
     label = "Free" if p.get("kind") == "free" else "Get"
@@ -30,7 +30,8 @@ def build_description(spec: dict, cfg: dict) -> str:
     parts = []
     line = offer_line(spec)
     if line and spec.get("format") == "long":
-        parts.append(line)  # first line: it shows above "...more"
+        second = offer_line(spec, "offer_2")  # optional paid follow-up, on the line under the free offer
+        parts.append(line + ("\n" + second if second else ""))  # first lines: they show above "...more"
     parts.append(spec.get("description", "").strip())
     if spec.get("chapters"):
         parts.append("\n".join(f"{c['time']} {c['title']}" for c in spec["chapters"]))
