@@ -78,7 +78,7 @@
     "memory champion"
   ],
   "offer": "forgetting-curve-planner",
-  "status": "rendered",
+  "status": "approved",
   "ai_realistic": true,
   "footage_source": "ai",
   "music": "epic-ancient",
@@ -97,7 +97,8 @@
       "THE GREEK MEMORY TRICK",
       "2,500 YEARS OLD"
     ],
-    "text_side": "right"
+    "text_side": "right",
+    "chosen": "thumb_1.jpg"
   },
   "sources": [
     {
@@ -848,5 +849,6 @@
   "voice_match": 0.969,
   "narration_seconds": 565.41,
   "final_seconds": 565.41,
-  "music_track": "epic-ancient.mp3"
+  "music_track": "epic-ancient.mp3",
+  "review_notes": "Approved by owner 16 Dec 2026 after the clip-jump fix. Owner asked Claude to pick the thumbnail: thumb_1 'HE SAW THE DEAD'."
 }
