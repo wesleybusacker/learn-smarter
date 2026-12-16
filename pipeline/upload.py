@@ -22,8 +22,10 @@ def offer_line(spec: dict, field: str = "offer") -> str:
     p = products().get(spec.get(field) or "")
     if not p or not p.get("url"):
         return ""
-    label = "Free" if p.get("kind") == "free" else "Get"
-    return f"{label} {p['name']}: {offer_link(p, spec['slug'])}"
+    if p.get("kind") == "free":
+        return f"Free {p['name']}: {offer_link(p, spec['slug'])}"
+    price = f" (${p['price_usd']})" if p.get("price_usd") else ""
+    return f"{p['name']}{price}, the full system: {offer_link(p, spec['slug'])}"
 
 
 def build_description(spec: dict, cfg: dict) -> str:
