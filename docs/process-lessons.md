@@ -96,3 +96,6 @@ Read it before /make. Add a line every time something goes wrong or a fix works.
   Rule (render.py): an animated still plays once per segment, slowed up to 1.8x, then holds its last frame;
   if the segment is longer than that, the clip is followed by the still with a camera move. Check: count
   how often each .mp4 is used in plan_shots; every animated still should appear once.
+- Dec 16, Shorts cut from a long narration: cutting on speech-to-text word edges clipped the last word of
+  sentences (Whisper ends words early). Rule (cutshort.py): cut inside the pause, up to 0.6 s after the last
+  word but before the next word starts. Check: the 40 ms before each cut should be near silence (< 0.01 RMS).

@@ -45,8 +45,13 @@ def cut(slug: str) -> None:
         chosen = seg_words[lo:hi]
         if not chosen:
             raise SystemExit(f"segment {i} has no words in that range")
-        a = max(0.0, chosen[0]["s"] - 0.05)
-        b = chosen[-1]["e"] + 0.15
+        # Cut in the pauses around the piece, not on the measured word edges: speech-to-text ends words
+        # early, and a tight cut clipped the last word of sentences (owner, Dec 2026).
+        k0, k1 = words.index(chosen[0]), words.index(chosen[-1])
+        prev_end = words[k0 - 1]["e"] if k0 > 0 else 0.0
+        next_start = words[k1 + 1]["s"] if k1 + 1 < len(words) else len(audio) / rate
+        a = max(prev_end + 0.03, chosen[0]["s"] - 0.25, 0.0)
+        b = min(next_start - 0.03, chosen[-1]["e"] + 0.6)
         pieces.append(audio[int(a * rate):int(b * rate)])
         src = parent["segments"][i]
         text = " ".join(src["text"].split()[lo:hi]) if (lo or hi < len(seg_words)) else src["text"]
