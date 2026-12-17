@@ -78,7 +78,7 @@
     "testing effect"
   ],
   "offer": "forgetting-curve-planner",
-  "status": "rendered",
+  "status": "approved",
   "ai_realistic": true,
   "footage_source": "ai",
   "music": "suspense",
@@ -95,7 +95,8 @@
       "431,000 CHARACTERS",
       "STOP REREADING"
     ],
-    "text_side": "right"
+    "text_side": "right",
+    "chosen": "thumb_1.jpg"
   },
   "sources": [
     {
@@ -856,5 +857,6 @@
   "voice_match": 0.959,
   "narration_seconds": 510.7,
   "final_seconds": 510.7,
-  "music_track": "suspense.mp3"
+  "music_track": "suspense.mp3",
+  "review_notes": "Approved by owner 17 Dec 2026 (\"happy with video 2\"). Thumbnail delegated: ONLY 1% PASSED."
 }
