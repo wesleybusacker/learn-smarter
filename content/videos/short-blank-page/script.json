@@ -22,7 +22,7 @@
     "how to study",
     "retrieval practice"
   ],
-  "status": "scripted",
+  "status": "rendered",
   "world": "Imperial China, late Qing dynasty, 1800s: grey brick and dark wood buildings, people in plain cotton robes, men with long braided queues, oil lamps, ink and brushes; no modern objects, no readable writing",
   "cast": {
     "candidate": "a Chinese exam candidate in his mid-20s, thin face, tired dark eyes, a long black braided queue, a plain blue-grey cotton scholar's robe",
@@ -70,7 +70,9 @@
       "visual": [
         "detail: an open textbook with every line highlighted, pages fanning slightly under a desk lamp",
         "detail: a printed worksheet with each answer written right below its question, lamp light, the text blurred"
-      ]
+      ],
+      "start": 0.0,
+      "duration": 9.16
     },
     {
       "text": "Step one. Read your notes once, carefully. Once.",
@@ -85,28 +87,36 @@
           ]
         },
         "detail: a hand resting on an open notebook, reading slowly by lamp light, the writing blurred"
-      ]
+      ],
+      "start": 9.16,
+      "duration": 5.42
     },
     {
       "text": "Step two. Close them. On a blank page, write down everything you remember. Or say it out loud, as if explaining it to a friend.",
       "visual": [
         "detail: a closed notebook face down beside a blank sheet filling with handwriting, a pen moving fast, lamp light",
         "medium: [student] alone in his bedroom pacing, explaining something out loud to an empty chair, hands moving"
-      ]
+      ],
+      "start": 14.58,
+      "duration": 9.24
     },
     {
       "text": "It will feel hard. That's the point. The struggle is the part that builds the memory.",
       "visual": [
         "close-up: [student] pausing, pen in mouth, thinking hard, lamp light"
       ],
-      "on_screen": "Hard = working"
+      "on_screen": "Hard = working",
+      "start": 23.82,
+      "duration": 7.96
     },
     {
       "text": "Step three. Open your notes and check. Fix what you missed, in a different colour.",
       "visual": [
         "detail: a red pen adding notes in the margin of a handwritten page, lamp light",
         "detail: two pages side by side on a desk, a red pen ticking one and circling a gap on the other, lamp light"
-      ]
+      ],
+      "start": 31.78,
+      "duration": 7.08
     },
     {
       "text": "Step four. Do it again in a few days, before you've forgotten. Each round, you'll remember more and need to check less.",
@@ -124,7 +134,14 @@
         },
         "wide: morning light on the desk, a fresh blank page waiting"
       ],
-      "on_screen": "Worked example: linked video"
+      "on_screen": "Worked example: linked video",
+      "start": 38.86,
+      "duration": 8.48
     }
-  ]
+  ],
+  "word_timing": "measured",
+  "voice_match": 0.944,
+  "narration_seconds": 47.34,
+  "final_seconds": 47.34,
+  "music_track": "suspense.mp3"
 }

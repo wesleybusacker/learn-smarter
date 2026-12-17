@@ -22,7 +22,7 @@
     "exam",
     "history"
   ],
-  "status": "scripted",
+  "status": "rendered",
   "world": "Imperial China, late Qing dynasty, 1800s: grey brick and dark wood buildings, people in plain cotton robes, men with long braided queues, oil lamps, ink and brushes; no modern objects, no readable writing",
   "cast": {
     "candidate": "a Chinese exam candidate in his mid-20s, thin face, tired dark eyes, a long black braided queue, a plain blue-grey cotton scholar's robe",
@@ -79,28 +79,36 @@
       "visual": [
         "aerial: endless rows of tiny brick exam cells inside a vast walled compound at dawn, mist, thousands of candidates",
         "close-up: [candidate] in a cramped brick cell writing with a brush by oil-lamp light, sweat on his brow"
-      ]
+      ],
+      "start": 0.0,
+      "duration": 10.02
     },
     {
       "text": "Exam day arrived. Candidates were searched at the gate. Some had tried to smuggle in hidden notes.",
       "visual": [
         "wide: guards searching candidates at a stone gate, robes opened, crowds waiting, early morning",
         "detail: a tiny book smaller than a matchbox resting in an open palm, soft light"
-      ]
+      ],
+      "start": 10.02,
+      "duration": 7.16
     },
     {
       "text": "Some sewed miniature books into their shoes. Others wore shirts covered in tiny handwritten classics under their robes.",
       "visual": [
         "detail: a cotton undershirt covered in rows of tiny ink characters, soft light, the characters too small to read",
         "close-up: a guard pulling a tiny book out of a cloth shoe, lamplight"
-      ]
+      ],
+      "start": 17.18,
+      "duration": 8.32
     },
     {
       "text": "Then they were sealed into their cells. Two wooden boards. One for a desk, one for a seat and a bed.",
       "visual": [
         "medium: [candidate] squeezing into a narrow brick cell with two wooden boards, a small clay oil lamp and a glazed earthenware water jar",
         "low-angle: a long empty corridor of cells at dusk, lamps beginning to glow"
-      ]
+      ],
+      "start": 25.5,
+      "duration": 8.78
     },
     {
       "text": "The great exam hall in Nanjing grew to more than twenty thousand of these cells.",
@@ -111,14 +119,18 @@
           "label": "exam cells in Nanjing's hall"
         },
         "aerial: rows of exam cells stretching to the horizon at sunset, golden light"
-      ]
+      ],
+      "start": 34.28,
+      "duration": 6.9
     },
     {
       "text": "Each session lasted up to three days and two nights. There were three sessions.",
       "visual": [
         "close-up: [candidate] asleep slumped over his board in the cell, oil lamp burning low, night",
         "medium: [candidate] at dawn, tired, grinding ink on an ink stone"
-      ]
+      ],
+      "start": 41.18,
+      "duration": 6.24
     },
     {
       "text": "At the provincial level, roughly one in a hundred passed.",
@@ -138,7 +150,9 @@
           "title": "Provincial exam, roughly"
         },
         "wide: seen from behind, a crowd of candidates in robes pressing toward a long paper notice on a brick wall, morning"
-      ]
+      ],
+      "start": 47.42,
+      "duration": 4.46
     },
     {
       "text": "In Beijing in 1889, more than fourteen thousand men sat one exam. Only a little over three hundred passed.",
@@ -150,7 +164,14 @@
         },
         "wide: a vast crowd of candidates in robes outside a city gate, grey morning light"
       ],
-      "on_screen": "How they studied: linked video"
+      "on_screen": "How they studied: linked video",
+      "start": 51.88,
+      "duration": 10.76
     }
-  ]
+  ],
+  "word_timing": "measured",
+  "voice_match": 1.0,
+  "narration_seconds": 62.64,
+  "final_seconds": 62.64,
+  "music_track": "suspense.mp3"
 }
