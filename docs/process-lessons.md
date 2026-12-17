@@ -99,3 +99,4 @@ Read it before /make. Add a line every time something goes wrong or a fix works.
 - Dec 16, Shorts cut from a long narration: cutting on speech-to-text word edges clipped the last word of
   sentences (Whisper ends words early). Word edges can also be glued together. Rule (cutshort.py): cut in the longest real silence in the audio
   near each edge. Check: transcribe each Short's narration with faster-whisper and compare to the script.
+- 2026-12-17: YouTube uploads go through Zapier (approved app, no private lock) with files served from a private Kaggle dataset via 3-day signed links. A Short's Related video and thumbnails still need channel verification. See docs/upload-zapier.md.
