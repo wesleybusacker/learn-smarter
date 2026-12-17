@@ -1,0 +1,18 @@
+# Your offers. Every long video points to exactly one of these (its `offer` in script.json).
+# The owner makes the products; this file only tells the channel about them.
+#
+# kind: free  -> a free download that collects an email (the usual offer in a video)
+#       paid  -> a paid product (sold from your emails, your store, and some videos)
+# url:  the page viewers land on (Gumroad, Kit, Beehiiv...). Leave "" until it exists:
+#       the check step warns, and the upload step refuses to publish a video whose offer has no URL.
+# tracking: true adds ?utm_source=youtube&utm_medium=video&utm_campaign=<video slug> to the link,
+#       so the store or email tool can show which video brought each sign-up or sale.
+
+products:
+  - id: TODO-free-lead-magnet
+    kind: free
+    name: "TODO"
+    pitch: "TODO: one line the narrator can say naturally"
+    url: ""
+    tracking: true
+    topics: ["TODO"]

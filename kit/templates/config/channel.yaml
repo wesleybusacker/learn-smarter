@@ -1,0 +1,146 @@
+# Channel bible: Claude reads this before every task. Edit it to change the channel.
+
+channel:
+  # Fill this section in during setup (see SETUP.md, steps 1-3). Everything below `cadence` is
+  # the proven production setup from the first channel: keep it unless the niche needs a change.
+  name: "TODO"
+  handle: "@TODO"
+  playlists: {}                   # 2-4 playlists, created in YouTube Studio: key: "Playlist title"
+  tagline: "TODO"
+  niche: "TODO: one line"
+  promise: >
+    TODO: what every video gives the viewer, in two sentences.
+  audience: >
+    TODO: who watches (age 16+), what they want, where they live.
+  language: "en"
+  tone: "TODO: e.g. Clear, warm, practical. Show, don't hype."
+  series:                         # 3-4 recurring formats; vary them so the channel never feels templated
+    - name: "TODO"
+      format: long
+      idea: "TODO"
+    - name: "TODO (Shorts)"
+      format: short
+      idea: "One moment in under a minute, cut from a long video and pointing back to it."
+  forbidden_topics:               # adapt to the niche; keep the general ones
+    - diagnosing or treating any health condition, medication or supplements
+    - medical, financial, legal or political advice
+    - real people's private lives
+    - anything aimed at children under 13
+
+cadence:
+  long_per_week: 1
+  long_publish_day: "saturday"
+  shorts_per_week: 3              # cut from the week's long video
+  shorts_days: ["monday", "wednesday", "friday"]
+  publish_time_local: "18:00"     # 18:00 SAST = 11:00 New York
+  timezone: "Africa/Johannesburg"
+
+shorts:
+  width: 1080
+  height: 1920
+  target_seconds: [30, 60]        # advice, not a rule: Shorts may run up to 3 minutes
+  max_seconds: 180                # YouTube's hard limit for Shorts
+  words_per_second: 2.6
+
+long:
+  width: 1920
+  height: 1080
+  target_minutes: [8, 15]
+  words_per_second: 2.5
+
+voice:
+  engine: gemini                  # gemini (free tier) | kokoro (free, local) | elevenlabs (paid, best) | recorded (your own voice)
+  kokoro_model: "full"            # full (~310 MB, best) | small (~90 MB, faster, lower quality)
+  voice: "af_heart"               # kokoro voices to try: af_heart, af_bella, am_michael, bm_george, bf_emma
+  speed: 1.0
+  pause_between_segments: 0.25
+  elevenlabs_voice_id: "iP95p4xoKVk53GoZ742B"   # Chris (charming, down-to-earth). Others to try: Will bIHbv24MWmeRgasZH58o,
+                                  # Jessica cgSgspJ2msm6clMCkdW9, Alice Xb7hH8MSUJpSbSDYk0k2. Needs ELEVENLABS_API_KEY.
+  elevenlabs_model: "eleven_multilingual_v2"
+  gemini_model: "gemini-3.1-flash-tts-preview"   # the model sample 27 was made with; keep it so the voice matches
+  target_wpm: 150                 # owner (Dec 15): "a tiny bit slow, especially how he starts". A slow take is nudged up, max 6%, pitch kept
+  gemini_fallback_models: []      # no fallback: another model changes the voice. If the daily limit is hit, voice the video tomorrow
+  gemini_voice: "Charon"          # TODO: pick this channel's own narrator in setup step 4 (a different voice from the first channel)          # owner's pick (Dec 14, sample 27 "Charon, documentary")
+  gemini_style: "deep, rich-voiced older man, a seasoned storyteller and a professor who loves his subject, recalling a story he knows by heart: warm gravitas, quietly intrigued and engaged, a spark of excitement without overdoing it, steady pace that starts confidently from the very first line"
+  # Dec 15 owner notes on voice 27: keep it, small tweaks only: a bit deeper and older, more of a storyteller or
+  # passionate lecturer, a touch more intrigue, not slow at the start. Previous direction: "deep, rich-voiced
+  # history documentary narrator, authoritative but warm, steady measured pace, slight gravitas"
+  elevenlabs_settings:            # lower stability = more expressive; style adds emphasis; speed 0.7-1.2
+    stability: 0.4
+    similarity_boost: 0.75
+    style: 0.2
+    use_speaker_boost: true
+    speed: 1.0
+  max_pause: 0.45                 # trims longer silences between sentences (tighter tempo, costs nothing)
+  elevenlabs_chunk_chars: 2000    # the script is read in as few requests as possible so it flows like one take
+
+alignment:
+  # Measures when each word is spoken so captions match the voice exactly.
+  # Uses faster-whisper (free, runs on your computer). If it isn't installed,
+  # timing is estimated and captions may drift slightly.
+  enabled: true
+  whisper_model: "base.en"        # tiny.en is faster, small.en is more accurate
+
+captions:
+  font: "Montserrat ExtraBold"    # bundled in assets/fonts
+  size_short: 84
+  size_long: 58
+  words_per_chunk: 3
+  uppercase_short: true
+  primary_colour: "&H00FFFFFF"    # ASS colours are &HAABBGGRR (white)
+  highlight_colour: "&H0000D7FF"  # gold: the word being spoken right now
+  outline: 6
+
+ai_images:
+  # Cinematic AI stills (free with Cloudflare Workers AI). Used when footage.source is "ai".
+  model: "@cf/black-forest-labs/flux-2-klein-4b"   # native 16:9, ~60 images a day free. flux-1-schnell: ~170 a day but square (cropped). flux-2-klein-9b: best, ~6 a day
+  steps: 4
+  style: "cinematic film still, dramatic natural lighting, rich warm color grade, shallow depth of field, 35mm, photorealistic, no text, no watermark"
+
+animation:
+  # Real motion for AI stills: an open image-to-video model (LTX-Video) on Kaggle's free GPUs.
+  # Needs KAGGLE_USERNAME and KAGGLE_API_TOKEN. Off -> stills get the 3D camera move instead.
+  enabled: true
+  model: "Lightricks/LTX-Video"
+  seconds: 5
+  width: 768
+  height: 448
+  steps: 30
+
+footage:
+  source: ai                      # ai (cinematic AI stills, the channel default) | stock (Pixabay clips)
+  shot_seconds: 2.5               # target length of one shot; long sentences get several shots
+  min_height_short: 1080          # skip clips too small to look sharp on a phone
+  motion_zoom: 0.06               # slow push-in on every clip (0 = none)
+  parallax: true                  # stills move in 3D (near things slide past far ones), using a free depth model
+  crossfade: 0.5                  # seconds of dissolve between shots (0 = hard cuts)
+  film_look: true                 # light film grain and vignette
+
+music:
+  folder: "assets/music"          # drop royalty-free tracks here (YouTube Studio > Audio Library)
+  volume_db: -11                  # tracks are levelled to -16 LUFS first; -11 sits softly under the voice
+  duck: true                      # music dips automatically while the voice speaks
+
+audio:
+  loudness_lufs: -14              # YouTube's playback target
+
+sfx:
+  folder: "assets/sfx"            # optional: short whoosh/pop sounds played on cuts
+  volume_db: -18
+
+upload:
+  default_privacy: "private"      # always private first; scheduling sets publishAt
+  category_id: "27"               # 27 = Education. Others: 22 People & Blogs, 26 Howto & Style, 28 Science & Tech, 24 Entertainment
+  made_for_kids: false
+  default_tags: []                # TODO: 4-6 broad tags for the niche
+
+description:
+  footer: |
+    TODO: one line on the upload rhythm, e.g. "New video every Saturday."
+  affiliate_note: "Some links above are affiliate links: I may earn a small commission at no cost to you."
+
+trends:
+  youtube_keywords:               # TODO: 5-8 searches your viewers type
+    - "TODO"
+  max_channel_subscribers: 200000   # focus on small channels whose wins you can learn from
+  lookback_days: 30
