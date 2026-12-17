@@ -1,0 +1,130 @@
+{
+  "slug": "short-blank-page",
+  "format": "short",
+  "series": "60-Second Method",
+  "parent": "china-exam-testing",
+  "title": "The Blank Page Method (Study Smarter Tonight)",
+  "hook_options": [
+    "When you reread, your brain is fooling you.",
+    "Read your notes once. Then close them.",
+    "The study method that needs only a blank page."
+  ],
+  "title_options": [
+    "The Blank Page Method (Study Smarter Tonight)",
+    "Read Once, Close, Write: How to Actually Remember",
+    "Stop Rereading. Try This 4-Step Method"
+  ],
+  "description": "From the full video on China's imperial exams and the science of testing yourself.",
+  "tags": [
+    "active recall",
+    "blurting method",
+    "study tips",
+    "how to study",
+    "retrieval practice"
+  ],
+  "status": "scripted",
+  "world": "Imperial China, late Qing dynasty, 1800s: grey brick and dark wood buildings, people in plain cotton robes, men with long braided queues, oil lamps, ink and brushes; no modern objects, no readable writing",
+  "cast": {
+    "candidate": "a Chinese exam candidate in his mid-20s, thin face, tired dark eyes, a long black braided queue, a plain blue-grey cotton scholar's robe",
+    "boy": "a seven-year-old Chinese village boy with a shaved forehead and a short braided queue, round face, plain brown cotton robe",
+    "student": "a modern university student of about 20, East Asian, short messy black hair, a grey hoodie, silver wristwatch"
+  },
+  "music": "suspense",
+  "footage_source": "ai",
+  "ai_realistic": true,
+  "sources": [
+    {
+      "title": "Roediger & Karpicke (2006), Psychological Science: Test-enhanced learning (Washington University summary)",
+      "url": "https://source.washu.edu/2006/03/repeated-testtaking-better-for-retention-than-repeated-studying-research-shows/"
+    },
+    {
+      "title": "Dunlosky et al. (2013): Which study strategies make the grade? (Association for Psychological Science)",
+      "url": "https://www.psychologicalscience.org/news/releases/which-study-strategies-make-the-grade.html"
+    }
+  ],
+  "cut": [
+    {
+      "seg": 38,
+      "from_word": 1
+    },
+    {
+      "seg": 42
+    },
+    {
+      "seg": 43
+    },
+    {
+      "seg": 44
+    },
+    {
+      "seg": 45
+    },
+    {
+      "seg": 46,
+      "on_screen": "Worked example: linked video"
+    }
+  ],
+  "segments": [
+    {
+      "text": "When you reread, the answer is right in front of you. Your brain recognises it, and mistakes that for knowing it.",
+      "visual": [
+        "detail: an open textbook with every line highlighted, pages fanning slightly under a desk lamp",
+        "detail: a printed worksheet with each answer written right below its question, lamp light, the text blurred"
+      ]
+    },
+    {
+      "text": "Step one. Read your notes once, carefully. Once.",
+      "visual": [
+        {
+          "graphic": "steps",
+          "items": [
+            "Read once",
+            "Close it and write it all down",
+            "Check and fix the gaps",
+            "Test again in a few days"
+          ]
+        },
+        "detail: a hand resting on an open notebook, reading slowly by lamp light, the writing blurred"
+      ]
+    },
+    {
+      "text": "Step two. Close them. On a blank page, write down everything you remember. Or say it out loud, as if explaining it to a friend.",
+      "visual": [
+        "detail: a closed notebook face down beside a blank sheet filling with handwriting, a pen moving fast, lamp light",
+        "medium: [student] alone in his bedroom pacing, explaining something out loud to an empty chair, hands moving"
+      ]
+    },
+    {
+      "text": "It will feel hard. That's the point. The struggle is the part that builds the memory.",
+      "visual": [
+        "close-up: [student] pausing, pen in mouth, thinking hard, lamp light"
+      ],
+      "on_screen": "Hard = working"
+    },
+    {
+      "text": "Step three. Open your notes and check. Fix what you missed, in a different colour.",
+      "visual": [
+        "detail: a red pen adding notes in the margin of a handwritten page, lamp light",
+        "detail: two pages side by side on a desk, a red pen ticking one and circling a gap on the other, lamp light"
+      ]
+    },
+    {
+      "text": "Step four. Do it again in a few days, before you've forgotten. Each round, you'll remember more and need to check less.",
+      "visual": [
+        {
+          "graphic": "curve",
+          "title": "Each test resets the forgetting",
+          "marks": [
+            "Day 1",
+            "Day 3",
+            "Day 7",
+            "Day 14"
+          ],
+          "reviews": true
+        },
+        "wide: morning light on the desk, a fresh blank page waiting"
+      ],
+      "on_screen": "Worked example: linked video"
+    }
+  ]
+}
