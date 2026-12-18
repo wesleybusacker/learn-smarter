@@ -384,7 +384,8 @@ def render(slug: str) -> Path:
             frames += round(fade * FPS)  # the next shot dissolves in over this tail
         out = work / f"part_{k:03d}.mp4"
         shot["index"] = k
-        shot["parallax"] = use_parallax
+        src_name = Path(str(shot.get("src") or "")).stem
+        shot["parallax"] = use_parallax and src_name not in spec.get("no_parallax", [])  # e.g. a face that warps
         render_shot(shot, frames, width, height, float(foot_cfg.get("motion_zoom", 0.06)), out)
         parts.append(out)
     print(f"  {len(parts)} shots rendered")

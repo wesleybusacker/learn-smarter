@@ -135,5 +135,8 @@
   "voice_match": 0.957,
   "narration_seconds": 51.98,
   "final_seconds": 51.98,
-  "music_track": "inspiring.mp3"
+  "music_track": "inspiring.mp3",
+  "no_parallax": [
+    "seg_03_b"
+  ]
 }
