@@ -22,7 +22,7 @@
     "how to study",
     "active recall"
   ],
-  "status": "scripted",
+  "status": "rendered",
   "world": "Ancient Rome, about 62 to 65 AD: marble architecture, cypress and olive trees, papyrus scrolls and wax tablets, small open clay oil lamps with a single bare flame, men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects",
   "cast": {
     "seneca": "Seneca, a Roman philosopher in his mid-60s, balding with short grey hair at the sides, a short grey beard, a thin intelligent face with deep lines, a cream wool toga",
@@ -72,7 +72,9 @@
           "text": "Learn it by teaching it"
         },
         "medium: [learner] setting her phone on a small tripod at the kitchen table, warm light"
-      ]
+      ],
+      "start": 0.0,
+      "duration": 4.0
     },
     {
       "text": "Step one. Study with a student in mind. Before you start, decide who you'll explain it to. A friend, a younger sibling, or a camera.",
@@ -88,27 +90,35 @@
           ]
         },
         "over-shoulder: [learner] reading her notes with a pen in hand, the page blurred, warm light"
-      ]
+      ],
+      "start": 4.0,
+      "duration": 12.16
     },
     {
       "text": "Step two. Close your notes. This is the part that matters most. Teaching from a script barely helped.",
       "visual": [
         "detail: a hand closing a notebook and pushing it aside, warm light"
-      ]
+      ],
+      "start": 16.16,
+      "duration": 8.62
     },
     {
       "text": "Step three. Teach it out loud, from the beginning, in plain words. Pretend your listener knows nothing.",
       "visual": [
         "medium: [learner] explaining to her phone camera, gesturing, kitchen light",
         "close-up: [learner] mid-sentence, animated"
-      ]
+      ],
+      "start": 24.78,
+      "duration": 8.18
     },
     {
       "text": "Step four. Notice where you stop, wave your hands, or say 'basically'. Those are your gaps. Write them down.",
       "visual": [
         "detail: a hand pressing a blank yellow sticky note onto the page of an open notebook, warm light",
         "detail: three sticky notes on a laptop lid, blank, warm light"
-      ]
+      ],
+      "start": 32.96,
+      "duration": 9.7
     },
     {
       "text": "Step five. Go back to your notes, fix only those gaps, and teach it again. A few days later, teach it one more time.",
@@ -116,7 +126,14 @@
         "detail: yellow sticky notes pressed beside lines in an open notebook, morning light",
         "wide: morning light on the kitchen table, the phone on its tripod ready again"
       ],
-      "on_screen": "Worked example: linked video"
+      "on_screen": "Worked example: linked video",
+      "start": 42.66,
+      "duration": 9.32
     }
-  ]
+  ],
+  "word_timing": "measured",
+  "voice_match": 0.957,
+  "narration_seconds": 51.98,
+  "final_seconds": 51.98,
+  "music_track": "inspiring.mp3"
 }

@@ -22,7 +22,7 @@
     "how to study",
     "psychology"
   ],
-  "status": "scripted",
+  "status": "rendered",
   "world": "Ancient Rome, about 62 to 65 AD: marble architecture, cypress and olive trees, papyrus scrolls and wax tablets, small open clay oil lamps with a single bare flame, men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects",
   "cast": {
     "seneca": "Seneca, a Roman philosopher in his mid-60s, balding with short grey hair at the sides, a short grey beard, a thin intelligent face with deep lines, a cream wool toga",
@@ -69,7 +69,9 @@
       "visual": [
         "wide: a bright university seminar room with students at tables, daylight",
         "medium: a researcher handing out sheets of paper to students, daylight"
-      ]
+      ],
+      "start": 0.0,
+      "duration": 7.6
     },
     {
       "text": "They gave students a passage to learn. Half were told they'd take a test on it. The other half were told they'd have to teach it to another student.",
@@ -82,7 +84,9 @@
           ]
         },
         "medium: a student reading a page closely, pen in hand, daylight"
-      ]
+      ],
+      "start": 7.6,
+      "duration": 9.9
     },
     {
       "text": "Here's the twist. Nobody actually taught. Everyone took the same test.",
@@ -92,27 +96,40 @@
           "text": "Nobody actually taught"
         },
         "wide: a quiet room of students taking a written test, daylight"
-      ]
+      ],
+      "start": 17.5,
+      "duration": 6.4
     },
     {
       "text": "The students who expected to teach remembered more, and their memories were better organised. They held on to the main points.",
       "visual": [
         "close-up: a student writing steadily in a notebook, daylight",
         "detail: a notebook page with hand-drawn circles joined by lines, shallow depth of field, soft light"
-      ]
+      ],
+      "start": 23.9,
+      "duration": 9.32
     },
     {
       "text": "The effect was smaller when they ran it again, so it isn't huge. But the pattern held for the main points.",
       "visual": [
         "medium: a researcher comparing two stacks of test papers at a desk, daylight"
-      ]
+      ],
+      "start": 33.22,
+      "duration": 7.26
     },
     {
       "text": "Just expecting to teach changed how they studied. They looked for the key ideas and how they fit together, the way a teacher would.",
       "visual": [
         "medium: a student underlining a few key words and sketching arrows between them, daylight"
       ],
-      "on_screen": "How to do it: linked video"
+      "on_screen": "How to do it: linked video",
+      "start": 40.48,
+      "duration": 8.5
     }
-  ]
+  ],
+  "word_timing": "measured",
+  "voice_match": 0.992,
+  "narration_seconds": 48.98,
+  "final_seconds": 48.98,
+  "music_track": "inspiring.mp3"
 }
