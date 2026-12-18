@@ -101,3 +101,4 @@ Read it before /make. Add a line every time something goes wrong or a fix works.
   near each edge. Check: transcribe each Short's narration with faster-whisper and compare to the script.
 - 2026-12-17: YouTube uploads go through Zapier (approved app, no private lock) with files served from a private Kaggle dataset via 3-day signed links. A Short's Related video and thumbnails still need channel verification. See docs/upload-zapier.md.
 - 2026-12-17: Zapier throttled a 6th upload in one day ('throttled without retry'), twice, 15 min apart. Spread uploads: no more than about 4 a day; retry the next morning.
+- 2026-12-18: the AI thumbnail scene for video 3 came out modern (shirt, pen, desk lamp) despite the Roman world. Check the scene before sending; an approved still from footage/ with the subject shifted to one side works well.
