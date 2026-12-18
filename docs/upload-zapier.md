@@ -23,3 +23,8 @@ a Short's "Related video". Zapier `upload_video_thumbnail` works once the channe
 
 Cost: Zapier MCP calls are free until 5 Jan 2027, then 1 task each (free plan: 100 a month).
 A Short a day plus a weekly video is about 3 calls per video, so keep it lean: skip playlists for Shorts if tasks run short.
+
+Throttling (17-18 Dec 2026): after 5 successful uploads on 17 Dec, every further `upload_video` call returned
+"This action has been throttled without retry", including the next morning with a fresh link and changed text.
+Status updates (`_zap_raw_request`) still worked. If it persists, the owner uploads that file in Studio and we
+fill in the details there; check again before relying on Zapier for a week's batch.
