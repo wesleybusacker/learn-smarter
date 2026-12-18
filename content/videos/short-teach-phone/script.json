@@ -1,0 +1,122 @@
+{
+  "slug": "short-teach-phone",
+  "format": "short",
+  "series": "60-Second Method",
+  "parent": "seneca-learn-by-teaching",
+  "title": "Learn Anything by Teaching It (No Student Needed)",
+  "hook_options": [
+    "How to learn by teaching, even with nobody to teach.",
+    "Close your notes and teach it to your phone.",
+    "Five steps to learn anything by teaching it."
+  ],
+  "title_options": [
+    "Learn Anything by Teaching It (No Student Needed)",
+    "Teach It to Your Phone: 5 Steps",
+    "The 5-Step Teaching Method"
+  ],
+  "description": "From the full video on Seneca and the science of learning by teaching.",
+  "tags": [
+    "feynman technique",
+    "learning by teaching",
+    "study tips",
+    "how to study",
+    "active recall"
+  ],
+  "status": "scripted",
+  "world": "Ancient Rome, about 62 to 65 AD: marble architecture, cypress and olive trees, papyrus scrolls and wax tablets, small open clay oil lamps with a single bare flame, men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects",
+  "cast": {
+    "seneca": "Seneca, a Roman philosopher in his mid-60s, balding with short grey hair at the sides, a short grey beard, a thin intelligent face with deep lines, a cream wool toga",
+    "lucilius": "Lucilius, a Roman official in his late 40s with short dark hair greying at the temples, clean-shaven, broad shoulders, a white toga with a narrow purple stripe",
+    "learner": "a woman in her mid-30s retraining for a new career, light freckled skin, auburn hair tied back loosely, a mustard-yellow cardigan over a white t-shirt"
+  },
+  "music": "inspiring",
+  "footage_source": "ai",
+  "ai_realistic": true,
+  "sources": [
+    {
+      "title": "Fiorella (2023 chapter): learning by teaching, Fiorella & Mayer studies and Kobayashi meta-analysis",
+      "url": "https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-learning-by-teaching-fiorella.pdf"
+    },
+    {
+      "title": "Review of the retrieval practice hypothesis, including Koh, Lee & Lim (2018)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9130926/"
+    }
+  ],
+  "cut": [
+    {
+      "seg": 31
+    },
+    {
+      "seg": 32
+    },
+    {
+      "seg": 33
+    },
+    {
+      "seg": 34
+    },
+    {
+      "seg": 35
+    },
+    {
+      "seg": 36,
+      "on_screen": "Worked example: linked video"
+    }
+  ],
+  "segments": [
+    {
+      "text": "Here's how to use it, even if you have nobody to teach.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Learn it by teaching it"
+        },
+        "medium: [learner] setting her phone on a small tripod at the kitchen table, warm light"
+      ]
+    },
+    {
+      "text": "Step one. Study with a student in mind. Before you start, decide who you'll explain it to. A friend, a younger sibling, or a camera.",
+      "visual": [
+        {
+          "graphic": "steps",
+          "items": [
+            "Study as if you'll teach it",
+            "Close your notes",
+            "Teach it out loud",
+            "Mark where you got stuck",
+            "Fix the gaps, then teach again"
+          ]
+        },
+        "over-shoulder: [learner] reading her notes with a pen in hand, the page blurred, warm light"
+      ]
+    },
+    {
+      "text": "Step two. Close your notes. This is the part that matters most. Teaching from a script barely helped.",
+      "visual": [
+        "detail: a hand closing a notebook and pushing it aside, warm light"
+      ]
+    },
+    {
+      "text": "Step three. Teach it out loud, from the beginning, in plain words. Pretend your listener knows nothing.",
+      "visual": [
+        "medium: [learner] explaining to her phone camera, gesturing, kitchen light",
+        "close-up: [learner] mid-sentence, animated"
+      ]
+    },
+    {
+      "text": "Step four. Notice where you stop, wave your hands, or say 'basically'. Those are your gaps. Write them down.",
+      "visual": [
+        "detail: a hand pressing a blank yellow sticky note onto the page of an open notebook, warm light",
+        "detail: three sticky notes on a laptop lid, blank, warm light"
+      ]
+    },
+    {
+      "text": "Step five. Go back to your notes, fix only those gaps, and teach it again. A few days later, teach it one more time.",
+      "visual": [
+        "detail: yellow sticky notes pressed beside lines in an open notebook, morning light",
+        "wide: morning light on the kitchen table, the phone on its tripod ready again"
+      ],
+      "on_screen": "Worked example: linked video"
+    }
+  ]
+}

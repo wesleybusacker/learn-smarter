@@ -1,0 +1,125 @@
+{
+  "slug": "short-docendo",
+  "format": "short",
+  "series": "60-Second Method",
+  "parent": "seneca-learn-by-teaching",
+  "title": "A Roman Wrote This 2,000 Years Ago. Science Agrees",
+  "hook_options": [
+    "You understood it while reading. Then you couldn't explain it.",
+    "Two thousand years ago, a Roman gave strange advice.",
+    "Two Latin words that will change how you study."
+  ],
+  "title_options": [
+    "A Roman Wrote This 2,000 Years Ago. Science Agrees",
+    "By Teaching, We Learn",
+    "Seneca's Strangest Study Advice"
+  ],
+  "description": "From the full video on Seneca and the science of learning by teaching.",
+  "tags": [
+    "seneca",
+    "docendo discimus",
+    "stoicism",
+    "study tips",
+    "learning by teaching"
+  ],
+  "status": "scripted",
+  "world": "Ancient Rome, about 62 to 65 AD: marble architecture, cypress and olive trees, papyrus scrolls and wax tablets, small open clay oil lamps with a single bare flame, men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects",
+  "cast": {
+    "seneca": "Seneca, a Roman philosopher in his mid-60s, balding with short grey hair at the sides, a short grey beard, a thin intelligent face with deep lines, a cream wool toga",
+    "lucilius": "Lucilius, a Roman official in his late 40s with short dark hair greying at the temples, clean-shaven, broad shoulders, a white toga with a narrow purple stripe",
+    "learner": "a woman in her mid-30s retraining for a new career, light freckled skin, auburn hair tied back loosely, a mustard-yellow cardigan over a white t-shirt"
+  },
+  "music": "inspiring",
+  "footage_source": "ai",
+  "ai_realistic": true,
+  "sources": [
+    {
+      "title": "Seneca, Moral Letters to Lucilius 6 and 7.8 (Gummere translation, 1917)",
+      "url": "https://extra.shu.ac.uk/emls/iemls/stoics/seneca_epistles_book_1.html"
+    },
+    {
+      "title": "Moral Letters to Lucilius: dates, recipient, Seneca's retirement (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Moral_Epistles"
+    },
+    {
+      "title": "Docendo discimus: origin in Letters 7.8 (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Docendo_discimus"
+    }
+  ],
+  "cut": [
+    {
+      "seg": 0
+    },
+    {
+      "seg": 1
+    },
+    {
+      "seg": 9
+    },
+    {
+      "seg": 10
+    },
+    {
+      "seg": 11
+    },
+    {
+      "seg": 12,
+      "on_screen": "The science: linked video"
+    }
+  ],
+  "segments": [
+    {
+      "text": "You understood it while reading. Then someone asked you to explain it, and you couldn't.",
+      "visual": [
+        "medium: [learner] pausing mid-sentence at a kitchen table, a friend opposite her, an awkward look",
+        "detail: a hand gripping a pen over a page of notes on a kitchen table, evening lamp light"
+      ]
+    },
+    {
+      "text": "Two thousand years ago, a Roman gave strange advice. To learn something, teach it.",
+      "visual": [
+        "medium: [seneca] writing a letter by small open clay oil lamp with a single bare flame in a villa study at night, scrolls around him",
+        "detail: a sharpened reed dipped in black ink moving across papyrus, ink glistening, lamp light"
+      ]
+    },
+    {
+      "text": "In letter number seven, Seneca told Lucilius to be careful about the company he kept.",
+      "visual": [
+        "close-up: [lucilius] reading carefully, brow furrowed, sea breeze in his hair, sunlight"
+      ]
+    },
+    {
+      "text": "Spend time with people who make you better, he wrote. And welcome the people you can make better.",
+      "visual": [
+        {
+          "graphic": "quote",
+          "text": "Associate with those who will make a better man of you. Welcome those whom you yourself can improve.",
+          "source": "Seneca, Letters 7.8 (Gummere translation)"
+        },
+        "medium: [seneca] and [lucilius] talking as they walk side by side through a sunlit garden"
+      ]
+    },
+    {
+      "text": "Then he added one line that became famous. The process is mutual. For people learn while they teach.",
+      "visual": [
+        {
+          "graphic": "quote",
+          "text": "The process is mutual; for men learn while they teach.",
+          "source": "Seneca, Letters 7.8"
+        },
+        "close-up: [seneca] smiling slightly as he writes, lamp light"
+      ]
+    },
+    {
+      "text": "In Latin, it was later shortened to two words. Docendo discimus. By teaching, we learn.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Docendo discimus"
+        },
+        "detail: a weathered marble slab carved only with acanthus leaves and a worn decorative border, plain smooth stone, low raking sunlight"
+      ],
+      "on_screen": "The science: linked video"
+    }
+  ]
+}

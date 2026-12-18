@@ -22,7 +22,7 @@
     "how to study",
     "retrieval practice"
   ],
-  "status": "rendered",
+  "status": "scheduled",
   "world": "Imperial China, late Qing dynasty, 1800s: grey brick and dark wood buildings, people in plain cotton robes, men with long braided queues, oil lamps, ink and brushes; no modern objects, no readable writing",
   "cast": {
     "candidate": "a Chinese exam candidate in his mid-20s, thin face, tired dark eyes, a long black braided queue, a plain blue-grey cotton scholar's robe",
@@ -143,5 +143,7 @@
   "voice_match": 0.944,
   "narration_seconds": 47.34,
   "final_seconds": 47.34,
-  "music_track": "suspense.mp3"
+  "music_track": "suspense.mp3",
+  "youtube_id": "eEcPuhuCYH0",
+  "publish_at": "2026-12-25T16:00:00Z"
 }
