@@ -71,7 +71,7 @@
     "study tips"
   ],
   "offer": "forgetting-curve-planner",
-  "status": "rendered",
+  "status": "scheduled",
   "ai_realistic": true,
   "footage_source": "ai",
   "music": "inspiring",
@@ -88,7 +88,8 @@
       "NOBODY TAUGHT",
       "HIS ONE STUDY TIP"
     ],
-    "text_side": "right"
+    "text_side": "right",
+    "chosen": "thumb_3.jpg"
   },
   "sources": [
     {
@@ -650,5 +651,8 @@
   "voice_match": 0.986,
   "narration_seconds": 457.21,
   "final_seconds": 457.21,
-  "music_track": "inspiring.mp3"
+  "music_track": "inspiring.mp3",
+  "publish_at": "2026-12-26T16:00:00Z",
+  "review_notes": "Approved by owner 18 Dec 2026 (\"I like the video. It's good.\"). Thumbnail delegated: HIS ONE STUDY TIP.",
+  "youtube_id": "5ycxGzaInC4"
 }
