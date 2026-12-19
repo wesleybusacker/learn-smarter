@@ -1,0 +1,135 @@
+{
+  "slug": "short-expect-teach",
+  "format": "short",
+  "series": "60-Second Method",
+  "parent": "seneca-learn-by-teaching",
+  "title": "Students Who Expected to Teach Remembered More",
+  "hook_options": [
+    "In 2014, researchers tried a simple trick on students.",
+    "Nobody actually taught. They still remembered more.",
+    "Study as if you have to teach it."
+  ],
+  "title_options": [
+    "Students Who Expected to Teach Remembered More",
+    "The Study Trick That Needs No Student",
+    "Study Like a Teacher"
+  ],
+  "description": "From the full video on Seneca and the science of learning by teaching.",
+  "tags": [
+    "protege effect",
+    "learning by teaching",
+    "study tips",
+    "how to study",
+    "psychology"
+  ],
+  "status": "rendered",
+  "world": "Ancient Rome, about 62 to 65 AD: marble architecture, cypress and olive trees, papyrus scrolls and wax tablets, small open clay oil lamps with a single bare flame, men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects",
+  "cast": {
+    "seneca": "Seneca, a Roman philosopher in his mid-60s, balding with short grey hair at the sides, a short grey beard, a thin intelligent face with deep lines, a cream wool toga",
+    "lucilius": "Lucilius, a Roman official in his late 40s with short dark hair greying at the temples, clean-shaven, broad shoulders, a white toga with a narrow purple stripe",
+    "learner": "a woman in her mid-30s retraining for a new career, light freckled skin, auburn hair tied back loosely, a mustard-yellow cardigan over a white t-shirt"
+  },
+  "music": "inspiring",
+  "footage_source": "ai",
+  "ai_realistic": true,
+  "sources": [
+    {
+      "title": "Nestojko et al. (2014), Memory & Cognition: Expecting to teach enhances learning (Washington University)",
+      "url": "https://source.washu.edu/2014/07/expecting-to-teach-enhances-learning-recall/"
+    },
+    {
+      "title": "BPS Research Digest on Nestojko et al. (2014): 56 students",
+      "url": "https://www.bps.org.uk/research-digest/students-learn-better-when-they-think-theyre-going-have-teach-material"
+    }
+  ],
+  "cut": [
+    {
+      "seg": 16
+    },
+    {
+      "seg": 17
+    },
+    {
+      "seg": 18
+    },
+    {
+      "seg": 19
+    },
+    {
+      "seg": 20
+    },
+    {
+      "seg": 21,
+      "on_screen": "How to do it: linked video"
+    }
+  ],
+  "segments": [
+    {
+      "text": "In 2014, a team at Washington University in St. Louis tried a simple trick.",
+      "visual": [
+        "wide: a bright university seminar room with students at tables, daylight",
+        "medium: a researcher handing out sheets of paper to students, daylight"
+      ],
+      "start": 0.0,
+      "duration": 7.6
+    },
+    {
+      "text": "They gave students a passage to learn. Half were told they'd take a test on it. The other half were told they'd have to teach it to another student.",
+      "visual": [
+        {
+          "graphic": "steps",
+          "items": [
+            "Group A: expect a test",
+            "Group B: expect to teach"
+          ]
+        },
+        "medium: a student reading a page closely, pen in hand, daylight"
+      ],
+      "start": 7.6,
+      "duration": 9.9
+    },
+    {
+      "text": "Here's the twist. Nobody actually taught. Everyone took the same test.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Nobody actually taught"
+        },
+        "wide: a quiet room of students taking a written test, daylight"
+      ],
+      "start": 17.5,
+      "duration": 6.4
+    },
+    {
+      "text": "The students who expected to teach remembered more, and their memories were better organised. They held on to the main points.",
+      "visual": [
+        "close-up: a student writing steadily in a notebook, daylight",
+        "detail: a notebook page with hand-drawn circles joined by lines, shallow depth of field, soft light"
+      ],
+      "start": 23.9,
+      "duration": 9.32
+    },
+    {
+      "text": "The effect was smaller when they ran it again, so it isn't huge. But the pattern held for the main points.",
+      "visual": [
+        "medium: a researcher comparing two stacks of test papers at a desk, daylight"
+      ],
+      "start": 33.22,
+      "duration": 7.26
+    },
+    {
+      "text": "Just expecting to teach changed how they studied. They looked for the key ideas and how they fit together, the way a teacher would.",
+      "visual": [
+        "medium: a student underlining a few key words and sketching arrows between them, daylight"
+      ],
+      "on_screen": "How to do it: linked video",
+      "start": 40.48,
+      "duration": 8.5
+    }
+  ],
+  "word_timing": "measured",
+  "voice_match": 0.992,
+  "narration_seconds": 48.98,
+  "final_seconds": 48.98,
+  "music_track": "inspiring.mp3"
+}

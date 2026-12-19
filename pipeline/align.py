@@ -59,6 +59,7 @@ def match(words: list[tuple[int, str]], heard: list[tuple[str, float, float]], t
             starts[blk.a + k] = heard[blk.b + k][1]
             ends[blk.a + k] = heard[blk.b + k][2]
     matched = sum(s is not None for s in starts)
+    match.last_ratio = matched / max(len(words), 1)
     # Interpolate unmatched runs between known neighbours, weighted by word length.
     i = 0
     while i < len(words):
@@ -122,6 +123,7 @@ def align(slug: str) -> None:
     if heard:
         timed = match(words, heard, total)
         spec["word_timing"] = "measured"
+        spec["voice_match"] = round(match.last_ratio, 3)
     elif recorded:
         # Spread the whole recording over the script: rough, but keeps the pipeline usable.
         weights = [max(1, len(w)) + 2 for _, w in words]

@@ -141,7 +141,11 @@ def draw_number(img, L: Layout, g: dict, t: float, dur: float) -> None:
         target = float(num)
         cur = target * ease_out(t / 0.9)
         shown = (f"{cur:.0f}" if target.is_integer() else f"{cur:.1f}") + value[len(num):]
-    f = font(L.unit * 0.30 * (0.5 + 0.5 * min(p, 1.1)))
+    size = L.unit * 0.30
+    full = font(size).getlength(value)
+    if full > L.cw:  # "30 min" was cut off at the edges of a vertical Short: shrink to fit the width
+        size *= L.cw / full
+    f = font(size * (0.5 + 0.5 * min(p, 1.1)))
     cy = (L.y0 + L.y1) / 2 - L.unit * 0.12
     centered(d, shown, f, L.cx, cy - f.size / 2, GOLD)
     if g.get("label"):

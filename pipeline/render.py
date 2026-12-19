@@ -28,6 +28,9 @@ from .graphics import render_graphic
 FPS = 30
 IMAGE_EXT = (".png", ".jpg", ".jpeg")
 X264 = ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p"]
+# The upload file: capped near YouTube's recommended 1080p bitrate so film grain can't balloon the size.
+X264_FINAL = ["-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "12M", "-bufsize", "24M",
+              "-pix_fmt", "yuv420p"]
 
 
 # ---------- timing ----------
@@ -56,6 +59,11 @@ def segment_sources(seg: dict, i: int, footage: Path) -> list:
     return out
 
 
+def animated_still(f) -> bool:
+    """A short clip made from one of our stills (pipeline.animate keeps the still in footage/stills/)."""
+    return isinstance(f, Path) and f.suffix.lower() == ".mp4" and (f.parent / "stills" / f"{f.stem}.jpg").exists()
+
+
 def plan_shots(spec: dict, words: list[dict], footage: Path, shot_seconds: float) -> list[dict]:
     """Split every segment into shots, cutting on word starts. Returns shots with absolute start/end."""
     shots = []
@@ -63,6 +71,10 @@ def plan_shots(spec: dict, words: list[dict], footage: Path, shot_seconds: float
         start, end = float(seg["start"]), float(seg["start"]) + float(seg["duration"])
         files = segment_sources(seg, i, footage)
         n = max(len(files), math.ceil((end - start) / shot_seconds), 1)
+        if files and any(isinstance(f, Path) and (f.suffix.lower() in IMAGE_EXT or animated_still(f)) for f in files):
+            # stills, and stills animated into short clips: one shot each, no repeats (a 4 s clip cut into
+            # three shots jumped back to its start at every cut: "jumping and glitching", Dec 2026)
+            n = len(files)
         n = min(n, max(1, int((end - start) / 1.2)))  # never shorter than ~1.2 s a shot
         if any(isinstance(f, dict) for f in files):  # graphics need time to animate: one shot per item
             n = max(1, min(len(files), n))
@@ -77,6 +89,13 @@ def plan_shots(spec: dict, words: list[dict], footage: Path, shot_seconds: float
         for k in range(len(cuts) - 1):
             src = files[k % len(files)] if files else None
             repeat = k // len(files) if files else 0
+            if animated_still(src) and cuts[k + 1] - cuts[k] > 1.8 * media_duration(src) + 1:
+                # too long for the clip even slowed down: the clip, then the still with a camera move
+                mid = cuts[k] + 1.6 * media_duration(src)
+                shots.append({"seg": i, "start": cuts[k], "end": mid, "src": src, "repeat": repeat})
+                shots.append({"seg": i, "start": mid, "end": cuts[k + 1],
+                              "src": src.parent / "stills" / f"{src.stem}.jpg", "repeat": repeat})
+                continue
             shots.append({"seg": i, "start": cuts[k], "end": cuts[k + 1], "src": src, "repeat": repeat})
     return shots
 
@@ -88,6 +107,35 @@ def motion(width: int, height: int, seconds: float, zoom: float) -> str:
         return ""
     return (f",scale=w='trunc({width}*(1+{zoom}*t/{max(seconds, 0.5):.3f})/2)*2':h=-2:eval=frame,"
             f"crop={width}:{height}")
+
+
+def still_motion(src: Path, width: int, height: int, frames: int, zoom: float, index: int) -> str:
+    """Slow, smooth camera move over a still: push in, pull out or drift sideways, taking turns.
+    The still is enlarged 3x first so the move glides instead of stepping a pixel at a time."""
+    w, h = media_size(src)
+    big_w, big_h = width * 3, height * 3
+    if (w > h) == (width > height) or abs(w - h) < 0.05 * max(w, h):  # same shape or square: fill
+        base = f"scale={big_w}:{big_h}:force_original_aspect_ratio=increase:flags=lanczos,crop={big_w}:{big_h}"
+    else:  # other orientation: fit over a blurred copy of itself
+        # A wide picture in a vertical Short is cut to its 4:5 centre first, so it fills most of the phone
+        # screen instead of sitting as a thin strip between two blurred bands.
+        pre = "crop=ih*4/5:ih," if height > width and w > h else ""
+        base = (f"{pre}split[a][b];[a]scale={big_w}:{big_h}:force_original_aspect_ratio=increase,crop={big_w}:{big_h},"
+                f"gblur=sigma=60,eq=brightness=-0.1[bg];[b]scale={big_w}:{big_h}:force_original_aspect_ratio=decrease"
+                f":flags=lanczos[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2")
+    z = max(zoom, 0.0) * 1.5 or 0.0001
+    ease = f"(0.5-0.5*cos(PI*on/{max(frames - 1, 1)}))"   # starts and ends gently
+    kind = index % 4
+    if kind == 0:    # push in
+        zexpr, xexpr, yexpr = f"1+{z}*{ease}", "(iw-iw/zoom)/2", "(ih-ih/zoom)/2"
+    elif kind == 1:  # pull out
+        zexpr, xexpr, yexpr = f"1+{z}-{z}*{ease}", "(iw-iw/zoom)/2", "(ih-ih/zoom)/2"
+    elif kind == 2:  # drift right
+        zexpr, xexpr, yexpr = f"1+{z}", f"(iw-iw/zoom)*{ease}", "(ih-ih/zoom)/2"
+    else:            # drift left
+        zexpr, xexpr, yexpr = f"1+{z}", f"(iw-iw/zoom)*(1-{ease})", "(ih-ih/zoom)/2"
+    return (f"{base},zoompan=z='{zexpr}':x='{xexpr}':y='{yexpr}':d=1:s={big_w}x{big_h}:fps={FPS},"
+            f"scale={width}:{height}:flags=bicubic,setsar=1,format=yuv420p")
 
 
 def render_shot(shot: dict, frames: int, width: int, height: int, zoom: float, out: Path) -> None:
@@ -102,12 +150,14 @@ def render_shot(shot: dict, frames: int, width: int, height: int, zoom: float, o
              "-frames:v", str(frames), *X264, str(out)])
         return
     if src.suffix.lower() in IMAGE_EXT:
-        # Images: fit inside the frame over a blurred copy, with a slow zoom.
-        vf = (f"split[a][b];[a]{cover},gblur=sigma=40,eq=brightness=-0.1[bg];"
-              f"[b]scale={width}:{height}:force_original_aspect_ratio=decrease[fg];"
-              f"[bg][fg]overlay=(W-w)/2:(H-h)/2,fps={FPS}{motion(width, height, seconds, zoom)},setsar=1")
+        if shot.get("parallax"):
+            from . import parallax
+            if parallax.available():
+                parallax.render(src, out, width, height, frames, FPS, shot.get("index", 0) % 4, zoom, X264)
+                return
         run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-framerate", str(FPS), "-i", str(src),
-             "-filter_complex", vf, "-frames:v", str(frames), *X264, str(out)])
+             "-filter_complex", still_motion(src, width, height, frames, zoom, shot.get("index", 0)),
+             "-frames:v", str(frames), *X264, str(out)])
         return
 
     w, h = media_size(src)
@@ -117,7 +167,8 @@ def render_shot(shot: dict, frames: int, width: int, height: int, zoom: float, o
     if can_crop:
         vf = f"{cover},fps={FPS}{motion(width, height, seconds, zoom)},setsar=1"
     else:  # wrong orientation and not sharp enough to crop: blurred background fill
-        vf = (f"split[a][b];[a]{cover},gblur=sigma=40,eq=brightness=-0.12[bg];"
+        pre = "crop=ih*4/5:ih," if target_vertical and not src_vertical else ""  # see still_motion
+        vf = (f"{pre}split[a][b];[a]{cover},gblur=sigma=40,eq=brightness=-0.12[bg];"
               f"[b]scale={width}:{height}:force_original_aspect_ratio=decrease[fg];"
               f"[bg][fg]overlay=(W-w)/2:(H-h)/2,fps={FPS}{motion(width, height, seconds, zoom)},setsar=1")
     try:
@@ -125,6 +176,13 @@ def render_shot(shot: dict, frames: int, width: int, height: int, zoom: float, o
     except Exception:
         clip_len = 0
     offset = (shot["repeat"] * seconds * 1.3) % clip_len if clip_len > seconds + 1 else 0
+    if 0 < clip_len < seconds:  # a short clip (e.g. an animated still) plays slower instead of jumping back
+        stretch = min(seconds / clip_len, 1.8)
+        vf = f"setpts={stretch:.3f}*PTS," + vf
+    if animated_still(src):  # play once, slowed to fit, then hold the last frame: never jump back to the start
+        run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-filter_complex", vf + ",tpad=stop_mode=clone:stop=-1",
+             "-an", "-frames:v", str(frames), *X264, str(out)])
+        return
     run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-ss", f"{offset:.2f}", "-i", str(src),
          "-filter_complex", vf, "-an", "-frames:v", str(frames), *X264, str(out)])
 
@@ -172,11 +230,13 @@ def build_captions(spec: dict, words: list[dict], cfg: dict, width: int, height:
         f"Style: Top,{cap['font']},{int(size * 0.7)},{base},&H000000FF,&H00000000,&H99000000,0,0,0,0,100,100,0,0,3,16,0,8,80,80,{int(height * 0.1)},1",
         "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
-    for chunk in chunk_words(words, int(cap["words_per_chunk"])):
+    chunks = list(chunk_words(words, int(cap["words_per_chunk"])))
+    for ci, chunk in enumerate(chunks):
+        next_start = chunks[ci + 1][0]["s"] if ci + 1 < len(chunks) else float("inf")
         texts = [ass_escape(w["w"].upper() if upper else w["w"]) for w in chunk]
         for k, w in enumerate(chunk):
             start = w["s"]
-            end = chunk[k + 1]["s"] if k + 1 < len(chunk) else w["e"] + 0.15
+            end = chunk[k + 1]["s"] if k + 1 < len(chunk) else min(w["e"] + 0.15, next_start)
             parts = [f"{{\\c{hi}&}}{t}{{\\c{base}&}}" if j == k else t for j, t in enumerate(texts)]
             lines.append(f"Dialogue: 0,{ass_time(start)},{ass_time(end)},Cap,,0,0,0,,{' '.join(parts)}")
     for seg in spec["segments"]:
@@ -225,6 +285,78 @@ def audio_graph(cfg: dict, music: Path | None, sfx: Path | None, cut_times: list
 
 # ---------- main ----------
 
+def dissolve(parts: list[Path], shots: list[dict], fade: float, out: Path) -> None:
+    """Join the shots with soft dissolves. Each part (but the last) runs `fade` seconds long, and the
+    next shot fades in over that tail, so every shot still starts on the word it was cut on."""
+    batch = 40  # join in batches so very long videos don't build one enormous filter graph
+    pieces, k = [], 0
+    while k < len(parts):
+        group = list(range(k, min(k + batch, len(parts))))
+        piece = out.with_name(f"dissolve_{len(pieces):02d}.mp4")
+        last_group = group[-1] == len(parts) - 1
+        inputs, chain, label = [], [], "[0:v]"
+        for i in group:
+            inputs += ["-i", str(parts[i])]
+        t0 = shots[group[0]]["start"]
+        for j, i in enumerate(group[1:], start=1):
+            offset = shots[i]["start"] - t0
+            chain.append(f"{label}[{j}:v]xfade=transition=fade:duration={fade:.3f}:offset={offset:.3f}[x{j}]")
+            label = f"[x{j}]"
+        graph = ";".join(chain) if chain else "[0:v]null[x0]"
+        if not chain:
+            label = "[x0]"
+        run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", graph, "-map", label, *X264, str(piece)])
+        pieces.append((piece, group, last_group))
+        k = group[-1] + 1
+    if len(pieces) == 1:
+        pieces[0][0].replace(out)
+        return
+    # Batches meet with the same dissolve: each batch but the last ends `fade` seconds long.
+    inputs, chain, label = [], [], "[0:v]"
+    for j, (piece, group, _) in enumerate(pieces):
+        inputs += ["-i", str(piece)]
+        if j:
+            chain.append(f"{label}[{j}:v]xfade=transition=fade:duration={fade:.3f}:offset={shots[group[0]]['start']:.3f}[y{j}]")
+            label = f"[y{j}]"
+    run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", ";".join(chain), "-map", label, *X264, str(out)])
+    for piece, _, _ in pieces:
+        piece.unlink(missing_ok=True)
+
+
+def music_bed(spec: dict, tracks: list[Path], default: Path | None, total: float, work: Path) -> Path | None:
+    """Music that changes with the story: a segment with "music": "suspense" starts that track there,
+    and it plays until the next segment that names another. Tracks cross-fade over 2.5 seconds."""
+    by_name = {t.stem: t for t in tracks}
+    sections = []  # (start, track)
+    current = by_name.get(spec.get("music")) or default
+    for seg in spec["segments"]:
+        t = by_name.get(seg.get("music") or "")
+        if seg.get("music") and not t:
+            print(f"  music '{seg['music']}' not found in assets/music; keeping the current track")
+        if t and t != current or not sections:
+            current = t or current
+            if current:
+                sections.append((float(seg["start"]), current))
+    if len(sections) < 2:
+        return None
+    xf = 2.5
+    inputs, labels, chain = [], [], []
+    for k, (start, track) in enumerate(sections):
+        end = sections[k + 1][0] if k + 1 < len(sections) else total
+        dur = max(end - start, 1.0) + (xf if k + 1 < len(sections) else 1.0)
+        inputs += ["-stream_loop", "-1", "-t", f"{dur:.2f}", "-i", str(track)]
+        labels.append(f"[{k}:a]")
+    label = labels[0]
+    for k in range(1, len(labels)):
+        chain.append(f"{label}{labels[k]}acrossfade=d={xf}:c1=tri:c2=tri[m{k}]")
+        label = f"[m{k}]"
+    out = work / "music_bed.wav"
+    run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", ";".join(chain), "-map", label,
+         "-ar", "48000", "-ac", "2", str(out)])
+    print("  music: " + " -> ".join(f"{t.stem} at {s:.0f}s" for s, t in sections))
+    return out
+
+
 def render(slug: str) -> Path:
     cfg = config()
     spec = load_spec(slug)
@@ -243,10 +375,17 @@ def render(slug: str) -> Path:
     words = load_words(folder, spec, pause)
     shots = plan_shots(spec, words, folder / "footage", float(foot_cfg.get("shot_seconds", 2.5)))
 
+    fade = float(foot_cfg.get("crossfade", 0.0))
+    use_parallax = bool(foot_cfg.get("parallax", False))
     parts = []
     for k, shot in enumerate(shots):
         frames = max(1, round(shot["end"] * FPS) - round(shot["start"] * FPS))
+        if fade > 0 and k + 1 < len(shots):
+            frames += round(fade * FPS)  # the next shot dissolves in over this tail
         out = work / f"part_{k:03d}.mp4"
+        shot["index"] = k
+        src_name = Path(str(shot.get("src") or "")).stem
+        shot["parallax"] = use_parallax and src_name not in spec.get("no_parallax", [])  # e.g. a face that warps
         render_shot(shot, frames, width, height, float(foot_cfg.get("motion_zoom", 0.06)), out)
         parts.append(out)
     print(f"  {len(parts)} shots rendered")
@@ -254,7 +393,10 @@ def render(slug: str) -> Path:
     concat_list = work / "parts.txt"
     concat_list.write_text("".join(f"file '{p.name}'\n" for p in parts))
     video = work / "video.mp4"
-    run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(concat_list), "-c", "copy", str(video)])
+    if fade > 0 and len(parts) > 1:
+        dissolve(parts, shots, fade, video)
+    else:
+        run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(concat_list), "-c", "copy", str(video)])
 
     captions = work / "captions.ass"
     build_captions(spec, words, cfg, width, height, captions)
@@ -264,10 +406,14 @@ def render(slug: str) -> Path:
     final = folder / "final.mp4"
     fonts_rel = os.path.relpath(ROOT / "assets" / "fonts", work).replace("\\", "/")
     # Relative paths, run from the build folder: Windows drive letters (C:) break FFmpeg filter syntax.
-    vf = f"[0:v]ass={captions.name}:fontsdir={fonts_rel}[v]"
+    look = "noise=alls=4:allf=t,vignette=PI/5," if foot_cfg.get("film_look") else ""
+    vf = f"[0:v]{look}ass={captions.name}:fontsdir={fonts_rel}[v]"
 
     tracks = pick(ROOT / cfg["music"]["folder"])
-    music = random.choice(tracks) if tracks else None
+    wanted = [t for t in tracks if t.stem == spec.get("music")]
+    music = (wanted or [random.choice(tracks)])[0] if tracks else None
+    if tracks and any(seg.get("music") for seg in spec["segments"]):
+        music = music_bed(spec, tracks, music, total, work) or music
     sounds = pick(ROOT / cfg.get("sfx", {}).get("folder", "assets/sfx"))
     sfx = random.choice(sounds) if sounds else None
     cut_times = [float(s["start"]) for s in spec["segments"][1:]]
@@ -275,7 +421,7 @@ def render(slug: str) -> Path:
 
     cmd = ["ffmpeg", "-y", "-v", "error", "-i", str(video.resolve()), "-i", str(narration.resolve()), *extra_inputs,
            "-filter_complex", f"{vf};{af}", "-map", "[v]", "-map", "[a]", "-t", f"{total:.3f}",
-           *X264, "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart",
+           *X264_FINAL, "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart",
            str(final.resolve())]
     run(cmd, cwd=work)
 

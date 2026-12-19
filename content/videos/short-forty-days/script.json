@@ -1,0 +1,175 @@
+{
+  "slug": "short-forty-days",
+  "format": "short",
+  "series": "60-Second Method",
+  "parent": "greek-memory-palace",
+  "title": "Ordinary People Trained Their Memory for 40 Days",
+  "hook_options": [
+    "In 2017, scientists asked: can ordinary people learn this?",
+    "Twenty-six words became sixty-two. In forty days.",
+    "Memory champions aren't born. Here's the proof."
+  ],
+  "title_options": [
+    "Ordinary People Trained Their Memory for 40 Days",
+    "Can Anyone Become a Memory Champion?",
+    "26 Words to 62 in 40 Days"
+  ],
+  "description": "From the full video on the memory palace: the story, the science and how to build your own.",
+  "tags": [
+    "memory palace",
+    "memory training",
+    "study tips",
+    "neuroscience",
+    "method of loci"
+  ],
+  "status": "approved",
+  "ai_realistic": true,
+  "footage_source": "ai",
+  "world": "Ancient Greece, about 500 BC: marble and limestone architecture, bronze oil lamps, clay cups, people in plain wool tunics and robes with sandals; no chairs, glasses, candles in candlesticks or modern objects",
+  "cast": {
+    "simonides": "Simonides, a 60-year-old Greek poet with a long white beard, deep-set dark eyes, a weathered tanned face and a cream wool robe with a thin red border",
+    "scopas": "Scopas, a heavy-set wealthy Greek nobleman of about 50, short black curly beard, gold ring, rich purple wool robe",
+    "cicero": "Cicero, a lean Roman statesman of about 50 with short grey hair, clean-shaven, sharp intelligent eyes, a white wool toga with a broad purple stripe",
+    "researcher": "a neuroscientist in his late 30s with short brown hair, a trimmed beard, rimless glasses and a navy sweater over a collared shirt",
+    "student": "a university student in her early 20s with shoulder-length dark curly hair, warm brown skin, a dark green knit sweater and small gold earrings"
+  },
+  "music": "epic-ancient",
+  "sources": [
+    {
+      "title": "Dresler et al. (2017), Neuron: Mnemonic training reshapes brain networks (Radboud press release with figures)",
+      "url": "https://www.eurekalert.org/news-releases/750131"
+    },
+    {
+      "title": "Stanford Medicine (2017): Memorization tool bulks up brain's internal connections",
+      "url": "https://med.stanford.edu/news/all-news/2017/03/memorization-tool-bulks-up-brains-internal-connections.html"
+    }
+  ],
+  "cut": [
+    {
+      "seg": 26,
+      "from_word": 2
+    },
+    {
+      "seg": 27
+    },
+    {
+      "seg": 28
+    },
+    {
+      "seg": 29
+    },
+    {
+      "seg": 30
+    },
+    {
+      "seg": 31
+    },
+    {
+      "seg": 32,
+      "on_screen": "How it works: linked video"
+    }
+  ],
+  "segments": [
+    {
+      "text": "2017, a team led by Martin Dresler asked the real question. Can ordinary people learn it?",
+      "visual": [
+        "wide: an empty university testing room with laptops closed on the desks, natural daylight",
+        "over-shoulder: [researcher] across a table from a volunteer, a laptop open between them, daylight"
+      ],
+      "start": 0.0,
+      "duration": 7.9
+    },
+    {
+      "text": "They took fifty-one people with average memories and split them into groups.",
+      "visual": [
+        {
+          "graphic": "number",
+          "value": "51",
+          "label": "people with ordinary memories"
+        },
+        "wide: a bright university corridor with a line of people seen from behind, soft focus"
+      ],
+      "start": 7.9,
+      "duration": 4.9
+    },
+    {
+      "text": "One group practised the memory palace for thirty minutes a day, for forty days.",
+      "visual": [
+        {
+          "graphic": "number",
+          "value": "30 min",
+          "label": "a day, for 40 days"
+        },
+        "detail: an hourglass beside a closed notebook on a wooden desk, morning light through a window"
+      ],
+      "start": 12.8,
+      "duration": 5.36
+    },
+    {
+      "text": "Before training, they remembered about twenty-six words from a list of seventy-two.",
+      "visual": [
+        {
+          "graphic": "bars",
+          "items": [
+            [
+              "Before training",
+              26
+            ],
+            [
+              "After 40 days",
+              62
+            ]
+          ],
+          "title": "Words remembered, out of 72"
+        }
+      ],
+      "start": 18.16,
+      "duration": 4.58
+    },
+    {
+      "text": "After forty days, they remembered about sixty-two. Close to the champions, who remembered nearly all of them.",
+      "visual": [
+        "close-up: [researcher] looking at a laptop and smiling in surprise, the screen facing away from the camera, daylight",
+        "detail: the door of a testing room left ajar, bright corridor light beyond"
+      ],
+      "start": 22.74,
+      "duration": 6.46
+    },
+    {
+      "text": "Four months later, with no more practice, they still remembered over twenty more words than when they started.",
+      "visual": [
+        {
+          "graphic": "number",
+          "value": "+22",
+          "label": "words, four months later"
+        },
+        "wide: autumn trees outside a university building, soft afternoon light"
+      ],
+      "start": 29.2,
+      "duration": 7.04
+    },
+    {
+      "text": "And their brain scans had changed. The connections in their memory networks had started to look more like the champions'.",
+      "visual": [
+        "detail: a glowing network of brain connections, warm golden threads of light against darkness",
+        "medium: [researcher] studying brain scan images on a large monitor in a dim room, blue light"
+      ],
+      "on_screen": "How it works: linked video",
+      "start": 36.24,
+      "duration": 9.66
+    }
+  ],
+  "footage_credits": {
+    "seg_03_b": "L Attic black-figured amphora depicting the Dioscuri, Castor & Pollux; attributed to Exekias as painter potter by signature; from Vulci, Etruria, c. 540-530 BC (48465617167).jpg by Gary Todd from Xinzheng, China (Public domain), Wikimedia Commons",
+    "seg_13_b": "Writing tablet and stylus - oldest record of a commercial transaction in the City of London.jpg by Mx. Granger (CC0), Wikimedia Commons",
+    "seg_15_b": "M. Tullius Cicero, Capitoline Museum, Rome.jpg by Wilfredo Rodríguez (Wilfredor) (CC0), Wikimedia Commons",
+    "seg_61_b": "Greece Cape Sounion BW 2017-10-09 10-12-43.jpg by Berthold Werner (CC BY-SA 3.0), Wikimedia Commons"
+  },
+  "word_timing": "measured",
+  "voice_match": 0.908,
+  "narration_seconds": 45.9,
+  "final_seconds": 45.9,
+  "music_track": "epic-ancient.mp3",
+  "youtube_id": "T8HXxMWSmD0",
+  "held_reason": "Held 19 Dec 2026 by owner until channel verification; set back to private, unscheduled."
+}
