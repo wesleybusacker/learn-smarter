@@ -22,7 +22,7 @@
     "neuroscience",
     "method of loci"
   ],
-  "status": "scheduled",
+  "status": "approved",
   "ai_realistic": true,
   "footage_source": "ai",
   "world": "Ancient Greece, about 500 BC: marble and limestone architecture, bronze oil lamps, clay cups, people in plain wool tunics and robes with sandals; no chairs, glasses, candles in candlesticks or modern objects",
@@ -171,5 +171,5 @@
   "final_seconds": 45.9,
   "music_track": "epic-ancient.mp3",
   "youtube_id": "T8HXxMWSmD0",
-  "publish_at": "2026-12-22T16:00:00Z"
+  "held_reason": "Held 19 Dec 2026 by owner until channel verification; set back to private, unscheduled."
 }

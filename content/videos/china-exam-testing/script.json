@@ -78,7 +78,7 @@
     "testing effect"
   ],
   "offer": "forgetting-curve-planner",
-  "status": "scheduled",
+  "status": "approved",
   "ai_realistic": true,
   "footage_source": "ai",
   "music": "suspense",
@@ -860,5 +860,5 @@
   "music_track": "suspense.mp3",
   "review_notes": "Approved by owner 17 Dec 2026 (\"happy with video 2\"). Thumbnail delegated: ONLY 1% PASSED.",
   "youtube_id": "RPyNMSGzcus",
-  "publish_at": "2026-12-19T18:00:00+02:00"
+  "held_reason": "Held 19 Dec 2026 by owner until channel verification; set back to private, unscheduled."
 }
