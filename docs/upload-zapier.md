@@ -14,8 +14,8 @@ Only upload videos the owner approved (status `approved`). Uploads are private a
 4. If `ai_realistic`: Zapier YouTube `_zap_raw_request` PUT https://www.googleapis.com/youtube/v3/videos
    ?part=status with the full status body (privacyStatus, publishAt, selfDeclaredMadeForKids, license,
    embeddable, publicStatsViewable) plus `containsSyntheticMedia: true`. Leaving a field out resets it.
-5. Zapier `add_video_to_playlist`: Memory Techniques `PLBDcsYbI1Y3A`, How to Study `PLZqnzsHcQPDA`,
-   Great Minds `PLCWJgToyQk7o`.
+5. Zapier `add_video_to_playlist`: Memory Techniques `PLX7AYABm5I2E`, How to Study `PLdDOuoBLzW_w`,
+   Great Minds `PLOXR71xKt8ow`. (Old channel, now unused: PLBDcsYbI1Y3A, PLZqnzsHcQPDA, PLCWJgToyQk7o.)
 6. Record `youtube_id` and status `scheduled` in script.json; commit.
 
 Needs the channel's one-time verification (Studio only): custom thumbnails, clickable description links,
@@ -28,3 +28,7 @@ Throttling (17-18 Dec 2026): after 5 successful uploads on 17 Dec, every further
 "This action has been throttled without retry", including the next morning with a fresh link and changed text.
 Status updates (`_zap_raw_request`) still worked. If it persists, the owner uploads that file in Studio and we
 fill in the details there; check again before relying on Zapier for a week's batch.
+
+
+## Channel move (22 Dec 2026)
+The live channel is now UCz9Ahuyfn3Vfoe791i4SbiQ (phone verified). Pass Zapier connection_id `024a995a-5958-8157-b11a-efa787c1ee68` on EVERY YouTube call; the default connection 027ff314... is the old channel UC7InLMPgRepUGlY8dBFa0iA (videos left private, nothing deleted). Phone verification gives thumbnails; clickable links and a Short's related video need advanced features.
