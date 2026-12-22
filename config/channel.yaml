@@ -2,7 +2,7 @@
 
 channel:
   name: "Learn Like the Ancients"  # channel created Dec 14, 2026
-  handle: "@LearnLikeTheAncients"
+  handle: "@LearnLikeTheAncientsHQ"   # new channel UCz9Ahuyfn3Vfoe791i4SbiQ; take @LearnLikeTheAncients ~12 Jan
   playlists:   # created Dec 14 in Studio; add each new video to the one that fits
     memory: "Memory Techniques: How to Remember Anything"
     study: "How to Study: Ancient Methods, Modern Proof"
@@ -39,11 +39,12 @@ channel:
     - anything aimed at children under 13
 
 cadence:
-  long_per_week: 1
-  long_publish_day: "saturday"
-  shorts_per_week: 3              # cut from the week's long video
-  shorts_days: ["monday", "wednesday", "friday"]
-  publish_time_local: "18:00"     # 18:00 SAST = 11:00 New York
+  long_per_week: 2                # owner, 22 Dec: launch Sun 27 Dec, then Sundays and Tuesdays
+  long_publish_day: "sunday"      # second weekly slot: tuesday (set by hand per video)
+  long_publish_time_local: "17:00"  # 17:00 SAST = 10:00 New York, 15:00 London
+  shorts_per_week: 7              # one Short every evening
+  shorts_days: ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+  publish_time_local: "18:00"     # Shorts
   timezone: "Africa/Johannesburg"
 
 shorts:
