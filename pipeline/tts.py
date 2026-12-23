@@ -17,6 +17,7 @@ import base64
 import hashlib
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import urllib.error
@@ -283,6 +284,82 @@ def use_recording(slug: str) -> None:
     print("Recording ready. Run the align step to measure segment timings.")
 
 
+def _find_audio(obj):
+    """The base64 audio in a Gemini answer, wherever the API version puts it."""
+    if isinstance(obj, dict):
+        if isinstance(obj.get("data"), str) and len(obj["data"]) > 1000:
+            return obj["data"]
+        obj = list(obj.values())
+    if isinstance(obj, list):
+        for item in obj:
+            found = _find_audio(item)
+            if found:
+                return found
+    return None
+
+
+def _gemini_request(model: str, voice_name: str, style: str, text: str) -> tuple[str, dict]:
+    if not model.startswith("gemini-3.8"):
+        # Older models: the style rides in the prompt text.
+        return (f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", {
+            "contents": [{"parts": [{"text": f"Narrate this as a {style}:\n\n{text}"}]}],
+            "generationConfig": {
+                "responseModalities": ["AUDIO"],
+                "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}},
+            },
+        })
+    # Gemini 3.8 TTS reads the text field word for word, so the style goes in speech_metadata.
+    return ("https://generativelanguage.googleapis.com/v1beta/interactions", {
+        "model": model,
+        "input": [{"type": "user_input", "content": [{"type": "text", "text": text, "annotations": [
+            {"type": "speech_metadata", "style": style}]}]}],
+        "response_format": {"type": "audio"},
+        "generation_config": {"speech_config": [{"voice": voice_name}]},
+    })
+
+
+class NoAudio(Exception):
+    """The voice model answered, but with no audio (usually a false safety stop)."""
+
+
+def _gemini_take(models: list, voice_name: str, style: str, text: str, key: str, cache: Path) -> bytes:
+    """One part of the narration, from the first model that answers; cached so a rerun costs nothing."""
+    errors = []
+    for model in models:
+        url, body = _gemini_request(model, voice_name, style, text)
+        digest = hashlib.sha256(json.dumps([model, body], sort_keys=True).encode()).hexdigest()[:16]
+        cached = cache / f"{digest}.pcm"
+        if cached.exists():
+            return cached.read_bytes()
+        for attempt in range(3):
+            req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
+                                         headers={"Content-Type": "application/json", "x-goog-api-key": key})
+            try:
+                with urllib.request.urlopen(req, timeout=600) as r:
+                    data = json.loads(r.read())
+            except urllib.error.HTTPError as exc:
+                errors.append(f"{model}: {exc.code} {exc.read().decode()[:200]}")
+                if exc.code in (429, 404, 503):  # daily limit, retired model or overloaded: try the next one
+                    break
+                raise SystemExit(f"Gemini TTS failed: {errors[-1]}")
+            audio = _find_audio(data)
+            if audio is None:
+                reason = (data.get("candidates") or [{}])[0].get("finishReason", "")
+                errors.append(f"{model}: answered without audio {reason}")
+                if reason == "SAFETY":
+                    raise NoAudio(errors[-1])
+                continue
+            pcm = base64.b64decode(audio)
+            if pcm[:4] == b"RIFF":  # a WAV file: keep only the samples
+                import io
+                with wave.open(io.BytesIO(pcm)) as w:
+                    pcm = w.readframes(w.getnframes())
+            cached.write_bytes(pcm)
+            return pcm
+    raise SystemExit("Gemini TTS failed on every model (free daily limits reset at midnight Pacific time):\n  "
+                     + "\n  ".join(errors))
+
+
 def gemini_synthesize(slug: str, cfg: dict) -> None:
     """Free Gemini text-to-speech: the whole script in one take, read with a style direction.
 
@@ -296,36 +373,62 @@ def gemini_synthesize(slug: str, cfg: dict) -> None:
     out_dir = video_dir(slug) / "audio"
     out_dir.mkdir(parents=True, exist_ok=True)
     text = "\n\n".join(seg["text"].strip() for seg in spec["segments"])
-    style = cfg.get("gemini_style", "Read this like a calm, captivating documentary narrator.")
-    body = {
-        "contents": [{"parts": [{"text": f"{style}\n\n{text}"}]}],
-        "generationConfig": {
-            "responseModalities": ["AUDIO"],
-            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": cfg.get("gemini_voice", "Charon")}}},
-        },
-    }
+    style = cfg.get("gemini_style", "warm, relaxed documentary narrator, calm and natural, steady pace")
+    models = [cfg.get("gemini_model", "gemini-3.8-flash-tts")] + list(cfg.get("gemini_fallback_models", []))
+    voice_name = cfg.get("gemini_voice", "Algenib")
     cache = out_dir / "gemini_cache"
     cache.mkdir(exist_ok=True)
-    model = cfg.get("gemini_model", "gemini-2.5-flash-preview-tts")
-    digest = hashlib.sha256(json.dumps([model, body], sort_keys=True).encode()).hexdigest()[:16]
-    cached = cache / f"{digest}.pcm"
-    if cached.exists():
-        pcm = cached.read_bytes()
-        print("  reused the cached Gemini take (no request made)")
-    else:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-        req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
-                                     headers={"Content-Type": "application/json", "x-goog-api-key": key})
+    # One request can't hold a whole long script: an 8-minute take came back with no audio (Dec 2026).
+    # Read it in parts of about 300 words, split between segments, with the same voice and direction.
+    max_words = int(cfg.get("gemini_chunk_words", 300))
+    parts, cur = [], []
+    for seg in spec["segments"]:
+        if cur and sum(len(t.split()) for t in cur) + len(seg["text"].split()) > max_words:
+            parts.append(cur)
+            cur = []
+        cur.append(seg["text"].strip())
+    if cur:
+        parts.append(cur)
+    gap = np.zeros(int(24000 * 0.45), dtype="<i2").tobytes()  # the pause between two parts
+    def voice_part(part: list) -> bytes:
+        # The voice model sometimes stops a part with a false "SAFETY" flag (Dec 2026, a history script about
+        # a collapsed roof). Then read it in two halves, down to one segment, so a single line can be found.
         try:
-            with urllib.request.urlopen(req, timeout=600) as r:
-                data = json.loads(r.read())
-        except urllib.error.HTTPError as exc:
-            raise SystemExit(f"Gemini TTS failed ({exc.code}): {exc.read().decode()[:400]}")
-        part = data["candidates"][0]["content"]["parts"][0]["inlineData"]
-        pcm = base64.b64decode(part["data"])
-        cached.write_bytes(pcm)
+            return _gemini_take(models, voice_name, style, "\n\n".join(part), key, cache)
+        except NoAudio:
+            if len(part) == 1:
+                raise SystemExit(f"The voice model refuses this line; reword it in script.json:\n  {part[0]}")
+            half = len(part) // 2
+            print(f"  no audio for {len(part)} segments: reading them in two halves")
+            return voice_part(part[:half]) + gap + voice_part(part[half:])
+
+    def halves(part: list) -> bytes:
+        # Parts over about 160 words are read as two halves: long takes often stop with a false safety flag,
+        # and every retry spends one of only 10 free requests a day.
+        if len(part) > 1 and sum(len(t.split()) for t in part) > 160:
+            h = len(part) // 2
+            return voice_part(part[:h]) + gap + voice_part(part[h:])
+        return voice_part(part)
+
+    takes = []
+    for n, part in enumerate(parts, 1):
+        takes.append(halves(part))
+        print(f"  part {n} of {len(parts)} voiced")
+    pcm = gap.join(takes)
     samples = np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768.0
     write_wav(out_dir / "narration.wav", samples, 24000)
+    # Pace: a clearly slow take is nudged up a little (max 6%, pitch kept), never enough to sound sped up.
+    wpm = len(text.split()) / (len(samples) / 24000) * 60
+    target = float(cfg.get("target_wpm", 0) or 0)
+    if target and wpm < target * 0.97:
+        tempo = min(target / wpm, 1.06)
+        tmp = out_dir / "narration_slow.wav"
+        (out_dir / "narration.wav").replace(tmp)
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(tmp), "-af", f"atempo={tempo:.3f}", str(out_dir / "narration.wav")],
+                       check=True)
+        tmp.unlink()
+        samples = samples[: int(len(samples) / tempo)]  # for the length printed below
+        print(f"  sped up {wpm:.0f} -> {wpm * tempo:.0f} words a minute")
     for seg in spec["segments"]:  # real timings come from the align step
         seg.pop("start", None)
         seg.pop("duration", None)

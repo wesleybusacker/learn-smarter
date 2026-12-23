@@ -1,0 +1,783 @@
+{
+  "slug": "socrates-ask-why",
+  "format": "long",
+  "series": "Ancient Method, Modern Proof",
+  "parent": null,
+  "title": "Stop Memorizing. Ask Why Instead",
+  "hook_options": [
+    "You read it three times. It all looked familiar. Then the exam asked why.",
+    "A boy who had never studied geometry solved a geometry problem in one afternoon. Nobody told him the answer.",
+    "Socrates never gave anyone an answer. That's exactly why his students remembered.",
+    "One question can do more for your memory than three rereads. It's the word why.",
+    "Being handed the answer feels like learning. Twenty-four centuries ago, Socrates showed why it isn't."
+  ],
+  "hook_reasons": [
+    "Names the viewer's own exam moment; strong for search viewers.",
+    "Pure story curiosity; best if the thumbnail shows the boy and the square.",
+    "Paradox that fits the series; short.",
+    "Clear promise and payoff; very practical.",
+    "Counter-intuitive; pairs with video 3's 'explain it' idea."
+  ],
+  "title_options": [
+    "Stop Memorizing. Ask Why Instead",
+    "The Socratic Method: How to Study by Asking Why",
+    "How Socrates Taught Geometry Without Giving One Answer",
+    "Why Asking 'Why' Makes You Remember Everything",
+    "The 2,400-Year-Old Study Trick Science Just Confirmed"
+  ],
+  "title_reasons": [
+    "Short, direct warning frame with the search words 'memorizing' and 'ask why'.",
+    "Matches what people search ('socratic method study').",
+    "Story-first curiosity; strong with a history thumbnail.",
+    "Big promise; a little overstated, so second choice for honesty.",
+    "History plus science framing like videos 1 to 3; 'just' is a stretch (studies span 1988 to 2018)."
+  ],
+  "description": "Socrates taught a boy with no schooling to solve a geometry problem using nothing but questions. Psychologists later found why that works: asking yourself why a fact is true, and explaining it, helps it stick. This video tells the story from Plato's Meno, walks through the studies, and gives you a five-step way to study by asking why.",
+  "chapters": [
+    {
+      "time": "0:00",
+      "title": "The problem"
+    },
+    {
+      "time": "1:16",
+      "title": "The boy and the square"
+    },
+    {
+      "time": "3:17",
+      "title": "What science found"
+    },
+    {
+      "time": "5:07",
+      "title": "The catch"
+    },
+    {
+      "time": "5:37",
+      "title": "Study like Socrates"
+    },
+    {
+      "time": "7:31",
+      "title": "Your next step"
+    }
+  ],
+  "tags": [
+    "socratic method",
+    "elaborative interrogation",
+    "self explanation",
+    "how to study",
+    "study tips",
+    "socrates",
+    "plato meno",
+    "active recall",
+    "memory techniques",
+    "learning science",
+    "ancient wisdom",
+    "study smarter"
+  ],
+  "offer": "forgetting-curve-planner",
+  "status": "approved",
+  "ai_realistic": true,
+  "footage_source": "ai",
+  "music": "inspiring",
+  "world": "Ancient Athens, about 402 BC: whitewashed stone and mudbrick houses, a courtyard with a fig tree, stone colonnades, dusty ground, clay oil lamps, papyrus scrolls; men in plain wool cloaks and tunics, sandals or barefoot; no bound books, no glasses, no modern objects",
+  "cast": {
+    "socrates": "Socrates, an Athenian philosopher about 67, balding with a wide snub nose, round bulging eyes, a full untidy grey beard, a plain worn grey-brown wool cloak, barefoot",
+    "meno": "Meno, a wealthy young nobleman about 20, handsome, dark curled hair, a fine dyed blue wool cloak pinned with a gold brooch",
+    "boy": "a thin boy about 13 from a Greek household, short dark hair, a plain rough undyed wool tunic, barefoot",
+    "student": "a university student about 20, short dark curly hair, olive skin, a dark green hoodie"
+  },
+  "thumbnail": {
+    "scene": "close-up: [socrates] crouching beside [boy], pointing a stick at a square drawn in the dust, bright sun",
+    "text_options": [
+      "HE NEVER GAVE ANSWERS",
+      "ONE WORD: WHY",
+      "NO ONE TAUGHT HIM"
+    ],
+    "text_side": "left"
+  },
+  "sources": [
+    {
+      "title": "Plato, Meno 82b-85b (Jowett translation): Socrates questions the boy about doubling the square",
+      "url": "https://www.maths.tcd.ie/~dwilkins/Courses/ET7246/LocalResources2018/Plato_MenoExtract_Translated_Jowett.html"
+    },
+    {
+      "title": "Stanford Encyclopedia of Philosophy: Socrates (469-399 BCE, wrote nothing, trial and execution in 399)",
+      "url": "https://plato.stanford.edu/entries/socrates/"
+    },
+    {
+      "title": "Pressley, McDaniel, Turnure, Wood & Ahmad (1988), Journal of Educational Psychology 80(3): Elaborative interrogation facilitates acquisition of confusing facts",
+      "url": "https://profiles.wustl.edu/en/publications/elaborative-interrogation-facilitates-acquisition-of-confusing-fa/"
+    },
+    {
+      "title": "Chi, de Leeuw, Chiu & LaVancher (1994), Cognitive Science 18: Eliciting self-explanations improves understanding",
+      "url": "https://serc.carleton.edu/resources/36607.html"
+    },
+    {
+      "title": "Bisra, Liu, Nesbit, Salimi & Winne (2018), Educational Psychology Review: Inducing self-explanation, a meta-analysis",
+      "url": "https://doi.org/10.1007/s10648-018-9434-x"
+    },
+    {
+      "title": "BPS Research Digest: self-explanation a powerful learning technique, meta-analysis of 64 studies",
+      "url": "https://www.bps.org.uk/research-digest/self-explanation-powerful-learning-technique-according-meta-analysis-64-studies"
+    },
+    {
+      "title": "Dunlosky et al. (2013), Psychological Science in the Public Interest: Improving students' learning with effective learning techniques",
+      "url": "https://www.psychologicalscience.org/journals/pspi/1529100612453266/"
+    },
+    {
+      "title": "NHLBI: How the heart works, how blood flows through the heart",
+      "url": "https://www.nhlbi.nih.gov/health/heart/blood-flow"
+    }
+  ],
+  "segments": [
+    {
+      "text": "You read it three times. It all looked familiar. Then the exam asked why.",
+      "visual": [
+        "wide: [student] alone at a desk in a quiet exam hall, rows of empty desks, a paper in front of him, cold daylight",
+        "detail: a pen hovering over an empty answer box on an exam paper, a hand frozen",
+        "close-up: [student] staring at the paper, jaw tight, cold light"
+      ],
+      "chapter": "The problem",
+      "world": "Present day: a small student flat and a university library, desk lamps, laptops, paper notebooks, people in ordinary modern clothes; no ancient clothing",
+      "start": 0.0,
+      "duration": 7.58
+    },
+    {
+      "text": "Two and a half thousand years ago, a man in Athens had a fix for that. He never told anyone the answer.",
+      "visual": [
+        "wide: a sunlit Athenian marketplace with stone colonnades, men in wool cloaks talking in small groups, morning light",
+        "close-up: [socrates] raising one eyebrow as he listens, warm morning light"
+      ],
+      "world": "Ancient Athens, about 402 BC: whitewashed stone and mudbrick houses, a courtyard with a fig tree, stone colonnades, dusty ground, clay oil lamps, papyrus scrolls; men in plain wool cloaks and tunics, sandals or barefoot; no bound books, no glasses, no modern objects",
+      "start": 7.58,
+      "duration": 8.62
+    },
+    {
+      "text": "He only asked questions. And modern experiments show why that works so well, and how you can do it on your own, tonight.",
+      "visual": [
+        "medium: [socrates] in mid-question, one hand open, in the shade of a stone colonnade",
+        {
+          "graphic": "title",
+          "text": "Don't read it again. Ask why."
+        }
+      ],
+      "world": "Ancient Athens, about 402 BC: whitewashed stone and mudbrick houses, a courtyard with a fig tree, stone colonnades, dusty ground, clay oil lamps, papyrus scrolls; men in plain wool cloaks and tunics, sandals or barefoot; no bound books, no glasses, no modern objects",
+      "start": 16.2,
+      "duration": 10.64
+    },
+    {
+      "text": "The man was Socrates. He never wrote a word himself. We know him mostly through his student, Plato.",
+      "visual": [
+        "wide: [socrates] walking barefoot alone through a stone colonnade, long shadows, late afternoon",
+        "detail: a papyrus scroll partly unrolled on a stone table, faded Greek letters in brown ink, a clay oil lamp beside it"
+      ],
+      "world": "Ancient Athens, about 402 BC: whitewashed stone and mudbrick houses, a courtyard with a fig tree, stone colonnades, dusty ground, clay oil lamps, papyrus scrolls; men in plain wool cloaks and tunics, sandals or barefoot; no bound books, no glasses, no modern objects",
+      "start": 26.84,
+      "duration": 8.34
+    },
+    {
+      "text": "He spent his days in the streets and markets of Athens, stopping people to ask what they really knew. Plenty of Athenians found it annoying.",
+      "visual": [
+        "wide: [socrates] talking with a bearded Athenian merchant in a wool tunic beside a market stall of clay pots, bright sun",
+        "close-up: a well-dressed Athenian merchant looking irritated, arms crossed, market stall behind him"
+      ],
+      "world": "Ancient Athens, about 402 BC: whitewashed stone and mudbrick houses, a courtyard with a fig tree, stone colonnades, dusty ground, clay oil lamps, papyrus scrolls; men in plain wool cloaks and tunics, sandals or barefoot; no bound books, no glasses, no modern objects",
+      "start": 35.18,
+      "duration": 9.48
+    },
+    {
+      "text": "Plato wrote a conversation called Meno, named after a rich young visitor who arrives with a big question.",
+      "visual": [
+        "medium: [meno] arriving through a courtyard gate, his blue cloak catching the sun, a fig tree behind him",
+        "medium: [socrates] and [meno] greeting each other in a sunlit courtyard"
+      ],
+      "world": "Ancient Athens, about 402 BC: whitewashed stone and mudbrick houses, a courtyard with a fig tree, stone colonnades, dusty ground, clay oil lamps, papyrus scrolls; men in plain wool cloaks and tunics, sandals or barefoot; no bound books, no glasses, no modern objects",
+      "start": 44.66,
+      "duration": 7.8
+    },
+    {
+      "text": "Can goodness be taught? And under it, a harder puzzle. How can you ever learn something you don't already know?",
+      "visual": [
+        "close-up: [meno] frowning as he asks a question, one hand raised, bright courtyard light",
+        {
+          "graphic": "title",
+          "text": "How do we learn anything new?"
+        }
+      ],
+      "world": "Ancient Athens, about 402 BC: whitewashed stone and mudbrick houses, a courtyard with a fig tree, stone colonnades, dusty ground, clay oil lamps, papyrus scrolls; men in plain wool cloaks and tunics, sandals or barefoot; no bound books, no glasses, no modern objects",
+      "start": 52.46,
+      "duration": 9.06
+    },
+    {
+      "text": "Socrates says, let me show you. He calls over a boy from Meno's household.",
+      "visual": [
+        "medium: [socrates] beckoning with one hand, smiling, courtyard in the background",
+        "wide: [boy] walking across the dusty courtyard towards two men, shy, looking down"
+      ],
+      "world": "Ancient Athens, about 402 BC: whitewashed stone and mudbrick houses, a courtyard with a fig tree, stone colonnades, dusty ground, clay oil lamps, papyrus scrolls; men in plain wool cloaks and tunics, sandals or barefoot; no bound books, no glasses, no modern objects",
+      "start": 61.52,
+      "duration": 5.9
+    },
+    {
+      "text": "The boy is enslaved. He has never studied geometry. Socrates checks only one thing, that he speaks Greek.",
+      "visual": [
+        "close-up: [boy] glancing up nervously, sunlight on his face",
+        "medium: [socrates] crouching down to the boy's eye level, kind expression"
+      ],
+      "world": "Ancient Athens, about 402 BC: whitewashed stone and mudbrick houses, a courtyard with a fig tree, stone colonnades, dusty ground, clay oil lamps, papyrus scrolls; men in plain wool cloaks and tunics, sandals or barefoot; no bound books, no glasses, no modern objects",
+      "start": 67.42,
+      "duration": 8.8
+    },
+    {
+      "text": "With a stick, he draws a square in the dust. Each side is two feet long.",
+      "visual": [
+        "detail: a square scratched into pale sandy ground, a thin wooden stick lying beside it, bright sun, sharp shadows, no people",
+        {
+          "graphic": "squares",
+          "side": 2,
+          "label": "Each side: two feet"
+        }
+      ],
+      "chapter": "The boy and the square",
+      "world": "Ancient Athens, about 402 BC: whitewashed stone and mudbrick houses, a courtyard with a fig tree, stone colonnades, dusty ground, clay oil lamps, papyrus scrolls; men in plain wool cloaks and tunics, sandals or barefoot; no bound books, no glasses, no modern objects",
+      "start": 76.22,
+      "duration": 7.78
+    },
+    {
+      "text": "How big is it? The boy works it out. Two times two. Four square feet.",
+      "visual": [
+        "close-up: [boy] counting on his fingers, concentrating, sunlight",
+        {
+          "graphic": "squares",
+          "side": 2,
+          "label": "Two times two: area four"
+        }
+      ],
+      "world": "Ancient Athens, about 402 BC: whitewashed stone and mudbrick houses, a courtyard with a fig tree, stone colonnades, dusty ground, clay oil lamps, papyrus scrolls; men in plain wool cloaks and tunics, sandals or barefoot; no bound books, no glasses, no modern objects",
+      "start": 84.0,
+      "duration": 7.36
+    },
+    {
+      "text": "Now, says Socrates, show me a square twice as big. Eight square feet. How long is its side?",
+      "visual": [
+        "medium: [socrates] standing, pointing a long wooden stick down at lines scratched in the sandy courtyard ground",
+        {
+          "graphic": "number",
+          "value": "8",
+          "label": "square feet: twice as big"
+        }
+      ],
+      "world": "Ancient Athens, about 402 BC: whitewashed stone and mudbrick houses, a courtyard with a fig tree, stone colonnades, dusty ground, clay oil lamps, papyrus scrolls; men in plain wool cloaks and tunics, sandals or barefoot; no bound books, no glasses, no modern objects",
+      "start": 91.36,
+      "duration": 9.28
+    },
+    {
+      "text": "The boy answers straight away. Double the side. Four feet.",
+      "visual": [
+        "close-up: [boy] answering confidently, a small proud smile"
+      ],
+      "world": "Ancient Athens, about 402 BC: whitewashed stone and mudbrick houses, a courtyard with a fig tree, stone colonnades, dusty ground, clay oil lamps, papyrus scrolls; men in plain wool cloaks and tunics, sandals or barefoot; no bound books, no glasses, no modern objects",
+      "start": 100.64,
+      "duration": 5.68
+    },
+    {
+      "text": "Socrates doesn't correct him. He just asks him to check.",
+      "visual": [
+        "close-up: [socrates] smiling patiently, saying nothing, warm light"
+      ],
+      "world": "Ancient Athens, about 402 BC: whitewashed stone and mudbrick houses, a courtyard with a fig tree, stone colonnades, dusty ground, clay oil lamps, papyrus scrolls; men in plain wool cloaks and tunics, sandals or barefoot; no bound books, no glasses, no modern objects",
+      "start": 106.32,
+      "duration": 4.24
+    },
+    {
+      "text": "They draw it. A square with four-foot sides holds sixteen square feet. Not twice as big. Four times as big.",
+      "visual": [
+        "detail: a stick extending lines in the dust into a much larger square, sharp afternoon shadows",
+        {
+          "graphic": "squares",
+          "side": 4,
+          "label": "Double the side: area sixteen"
+        }
+      ],
+      "world": "Ancient Athens, about 402 BC: whitewashed stone and mudbrick houses, a courtyard with a fig tree, stone colonnades, dusty ground, clay oil lamps, papyrus scrolls; men in plain wool cloaks and tunics, sandals or barefoot; no bound books, no glasses, no modern objects",
+      "start": 110.56,
+      "duration": 10.34
+    },
+    {
+      "text": "So the boy tries again. Somewhere between two and four. Three feet?",
+      "visual": [
+        "medium: [boy] crouching on bare sandy ground, staring at lines scratched in the dirt, chewing his lip",
+        "detail: a boy's bare fingertip tracing a line in pale sand, bright sun, no tools"
+      ],
+      "world": "Ancient Athens, about 402 BC: whitewashed stone and mudbrick houses, a courtyard with a fig tree, stone colonnades, dusty ground, clay oil lamps, papyrus scrolls; men in plain wool cloaks and tunics, sandals or barefoot; no bound books, no glasses, no modern objects",
+      "start": 120.9,
+      "duration": 6.14
+    },
+    {
+      "text": "Three times three is nine. Too big again.",
+      "visual": [
+        {
+          "graphic": "squares",
+          "side": 3,
+          "label": "Three times three: area nine"
+        }
+      ],
+      "world": "Ancient Athens, about 402 BC: whitewashed stone and mudbrick houses, a courtyard with a fig tree, stone colonnades, dusty ground, clay oil lamps, papyrus scrolls; men in plain wool cloaks and tunics, sandals or barefoot; no bound books, no glasses, no modern objects",
+      "start": 127.04,
+      "duration": 4.56
+    },
+    {
+      "text": "And now the boy is stuck. In Plato's text, he admits he simply doesn't know.",
+      "visual": [
+        "close-up: [boy] looking down at the dust, confused, shoulders dropped",
+        "medium: [meno] watching with folded arms, a sceptical half smile"
+      ],
+      "world": "Ancient Athens, about 402 BC: whitewashed stone and mudbrick houses, a courtyard with a fig tree, stone colonnades, dusty ground, clay oil lamps, papyrus scrolls; men in plain wool cloaks and tunics, sandals or barefoot; no bound books, no glasses, no modern objects",
+      "start": 131.6,
+      "duration": 7.42
+    },
+    {
+      "text": "Most teachers would rush in with the answer here. Socrates turns to Meno and says this is progress.",
+      "visual": [
+        "medium: [socrates] turning towards [meno], gesturing back at the boy, courtyard light"
+      ],
+      "world": "Ancient Athens, about 402 BC: whitewashed stone and mudbrick houses, a courtyard with a fig tree, stone colonnades, dusty ground, clay oil lamps, papyrus scrolls; men in plain wool cloaks and tunics, sandals or barefoot; no bound books, no glasses, no modern objects",
+      "start": 139.02,
+      "duration": 9.26
+    },
+    {
+      "text": "Before, the boy thought he knew. Now he knows he doesn't. And for the first time, he actually wants to find out.",
+      "visual": [
+        {
+          "graphic": "quote",
+          "text": "Is he not better off in knowing his ignorance?",
+          "source": "Socrates, in Plato's Meno (Jowett translation)"
+        },
+        "close-up: [boy] looking up at Socrates, curious now, eyes bright"
+      ],
+      "world": "Ancient Athens, about 402 BC: whitewashed stone and mudbrick houses, a courtyard with a fig tree, stone colonnades, dusty ground, clay oil lamps, papyrus scrolls; men in plain wool cloaks and tunics, sandals or barefoot; no bound books, no glasses, no modern objects",
+      "start": 148.28,
+      "duration": 9.6
+    },
+    {
+      "text": "So Socrates keeps asking. He fills the big square with four small ones, and draws a line from corner to corner across each.",
+      "visual": [
+        "detail: a stick drawing straight diagonal lines across squares in the dust, bright sun",
+        "medium: [socrates] and [boy] crouched side by side over lines scratched in the sandy ground, heads close"
+      ],
+      "world": "Ancient Athens, about 402 BC: whitewashed stone and mudbrick houses, a courtyard with a fig tree, stone colonnades, dusty ground, clay oil lamps, papyrus scrolls; men in plain wool cloaks and tunics, sandals or barefoot; no bound books, no glasses, no modern objects",
+      "start": 157.88,
+      "duration": 9.68
+    },
+    {
+      "text": "How big is the shape inside those lines? The boy counts. Half of each small square, four times over. Eight.",
+      "visual": [
+        {
+          "graphic": "squares",
+          "diagonal": true,
+          "label": "The square on the diagonals: area eight"
+        },
+        "close-up: [boy] breaking into a wide smile, sunlight on his face"
+      ],
+      "world": "Ancient Athens, about 402 BC: whitewashed stone and mudbrick houses, a courtyard with a fig tree, stone colonnades, dusty ground, clay oil lamps, papyrus scrolls; men in plain wool cloaks and tunics, sandals or barefoot; no bound books, no glasses, no modern objects",
+      "start": 167.56,
+      "duration": 10.78
+    },
+    {
+      "text": "The answer was the diagonal. And Socrates claims he never told the boy a single thing. He only asked.",
+      "visual": [
+        "wide: [socrates] and [boy] crouched over lines scratched in the sandy ground of a sunlit courtyard, [meno] standing behind them",
+        "close-up: [socrates] with a knowing look, evening light"
+      ],
+      "world": "Ancient Athens, about 402 BC: whitewashed stone and mudbrick houses, a courtyard with a fig tree, stone colonnades, dusty ground, clay oil lamps, papyrus scrolls; men in plain wool cloaks and tunics, sandals or barefoot; no bound books, no glasses, no modern objects",
+      "start": 178.34,
+      "duration": 9.52
+    },
+    {
+      "text": "To be fair, his questions led the boy along. And Plato thought the boy was remembering things from a past life. Science doesn't back that part.",
+      "visual": [
+        "medium: [meno] raising an eyebrow, arms folded, courtyard in shade",
+        "detail: a papyrus scroll partly unrolled on a stone bench, lamp light"
+      ],
+      "world": "Ancient Athens, about 402 BC: whitewashed stone and mudbrick houses, a courtyard with a fig tree, stone colonnades, dusty ground, clay oil lamps, papyrus scrolls; men in plain wool cloaks and tunics, sandals or barefoot; no bound books, no glasses, no modern objects",
+      "start": 187.86,
+      "duration": 9.86
+    },
+    {
+      "text": "But one part of the story has held up very well. Answers you build yourself, by working out why, stick far better than answers you're handed.",
+      "visual": [
+        "medium: [student] at a desk in a small room, writing a question mark in the margin of his notes, lamp light",
+        {
+          "graphic": "title",
+          "text": "Build the answer. Don't just receive it."
+        }
+      ],
+      "chapter": "What science found",
+      "world": "Present day: a small student flat and a university library, desk lamps, laptops, paper notebooks, people in ordinary modern clothes; no ancient clothing",
+      "start": 197.72,
+      "duration": 10.84
+    },
+    {
+      "text": "Here's the evidence. In a set of experiments published in 1988, adults studied lists of facts.",
+      "visual": [
+        "wide: a 1980s psychology lab room with a few adults working alone at wooden desks on printed sheets",
+        "detail: a printed sheet of short typed sentences on a wooden desk, a pencil beside it"
+      ],
+      "world": "A university psychology lab in the late 1980s: beige walls, wooden desks, printed paper sheets, people in 1980s clothes; no computers on desks, no phones",
+      "start": 208.56,
+      "duration": 8.98
+    },
+    {
+      "text": "Some were told to read each fact carefully and make sure they understood it. That's what most of us do when we study.",
+      "visual": [
+        "over-shoulder: an adult reading a typed sheet, finger following the lines, fluorescent light"
+      ],
+      "world": "A university psychology lab in the late 1980s: beige walls, wooden desks, printed paper sheets, people in 1980s clothes; no computers on desks, no phones",
+      "start": 217.54,
+      "duration": 7.42
+    },
+    {
+      "text": "Others had to answer one question about each fact. Why would that make sense?",
+      "visual": [
+        "detail: a pencil writing the word why next to a typed sentence",
+        {
+          "graphic": "title",
+          "text": "Why would that make sense?"
+        }
+      ],
+      "world": "A university psychology lab in the late 1980s: beige walls, wooden desks, printed paper sheets, people in 1980s clothes; no computers on desks, no phones",
+      "start": 224.96,
+      "duration": 6.52
+    },
+    {
+      "text": "On the memory test, the why group did much better. Researchers call this elaborative interrogation. It just means asking why.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Asking why: much better memory",
+          "sub": "Pressley and colleagues, 1988"
+        },
+        {
+          "graphic": "title",
+          "text": "Elaborative interrogation",
+          "sub": "a fancy name for asking why"
+        }
+      ],
+      "world": "A university psychology lab in the late 1980s: beige walls, wooden desks, printed paper sheets, people in 1980s clothes; no computers on desks, no phones",
+      "start": 231.48,
+      "duration": 11.2
+    },
+    {
+      "text": "Why does it work? A why question makes you connect the new fact to things you already know. And connected memories are easier to find later.",
+      "visual": [
+        "close-up: [student] pausing, looking up from his notes as an idea lands, lamp light",
+        "detail: a hand drawing arrows between words on a notebook page"
+      ],
+      "world": "Present day: a small student flat and a university library, desk lamps, laptops, paper notebooks, people in ordinary modern clothes; no ancient clothing",
+      "start": 242.68,
+      "duration": 11.14
+    },
+    {
+      "text": "A second study, in 1994, went further. Eighth-grade students read a tough text about how blood moves through the heart and body.",
+      "visual": [
+        "detail: an open 1990s school textbook showing a simple diagram of the human heart",
+        "wide: a 1990s school science classroom seen from the back of the room, rows of wooden desks, open textbooks, an overhead projector at the front, no faces visible"
+      ],
+      "world": "A school science classroom in the early 1990s: wooden desks, printed textbooks with diagrams, overhead projector; no phones, no laptops",
+      "start": 253.82,
+      "duration": 9.86
+    },
+    {
+      "text": "One group read it twice. The other group read it once, but after every line, they explained to themselves what it meant.",
+      "visual": [
+        "detail: a finger moving line by line down a textbook page",
+        "over-shoulder: a teenager talking quietly to herself over a textbook, seen from behind"
+      ],
+      "world": "A school science classroom in the early 1990s: wooden desks, printed textbooks with diagrams, overhead projector; no phones, no laptops",
+      "start": 263.68,
+      "duration": 9.24
+    },
+    {
+      "text": "The explainers understood more. And every student who explained a lot ended up with a correct picture of how blood flows. Many of the others didn't.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Explaining beat rereading",
+          "sub": "Chi and colleagues, 1994"
+        },
+        "detail: a hand-drawn diagram of the heart with arrows in a school notebook"
+      ],
+      "world": "A school science classroom in the early 1990s: wooden desks, printed textbooks with diagrams, overhead projector; no phones, no laptops",
+      "start": 272.92,
+      "duration": 12.24
+    },
+    {
+      "text": "In 2018, a team pulled together sixty-four studies, with nearly six thousand learners.",
+      "visual": [
+        {
+          "graphic": "number",
+          "value": "64",
+          "label": "studies, nearly 6,000 learners"
+        },
+        "wide: a modern university library reading room, long tables, warm lamps"
+      ],
+      "world": "Present day: a small student flat and a university library, desk lamps, laptops, paper notebooks, people in ordinary modern clothes; no ancient clothing",
+      "start": 285.16,
+      "duration": 7.88
+    },
+    {
+      "text": "Explaining to yourself gave a clear boost. The researchers compared its size to some of the best-known teaching methods.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Explain it to yourself",
+          "sub": "Bisra and colleagues, 2018"
+        },
+        "medium: [student] at a library table, whispering an explanation to himself, eyes closed"
+      ],
+      "world": "Present day: a small student flat and a university library, desk lamps, laptops, paper notebooks, people in ordinary modern clothes; no ancient clothing",
+      "start": 293.04,
+      "duration": 7.32
+    },
+    {
+      "text": "And it even beat being handed the explanation by a teacher. Just like the boy in the dust.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Your explanation beats theirs"
+        },
+        "detail: a notebook page with a hand-drawn square split by its diagonals, pencil lines, lamp light"
+      ],
+      "world": "Present day: a small student flat and a university library, desk lamps, laptops, paper notebooks, people in ordinary modern clothes; no ancient clothing",
+      "start": 300.36,
+      "duration": 7.24
+    },
+    {
+      "text": "One honest catch. A big 2013 review rated these methods as useful, but not magic.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Useful, not magic",
+          "sub": "Dunlosky and colleagues, 2013"
+        }
+      ],
+      "chapter": "The catch",
+      "world": "Present day: a small student flat and a university library, desk lamps, laptops, paper notebooks, people in ordinary modern clothes; no ancient clothing",
+      "start": 307.6,
+      "duration": 7.34
+    },
+    {
+      "text": "They work best when you already know a bit about the topic, so you have something to reason with.",
+      "visual": [
+        "over-shoulder: [student] flipping back through earlier pages of his own notes, desk lamp"
+      ],
+      "world": "Present day: a small student flat and a university library, desk lamps, laptops, paper notebooks, people in ordinary modern clothes; no ancient clothing",
+      "start": 314.94,
+      "duration": 5.22
+    },
+    {
+      "text": "So asking why doesn't replace the first read. It's what you do after it, instead of reading again.",
+      "visual": [
+        "detail: a closed textbook pushed aside, a blank notebook page pulled closer, lamp light"
+      ],
+      "world": "Present day: a small student flat and a university library, desk lamps, laptops, paper notebooks, people in ordinary modern clothes; no ancient clothing",
+      "start": 320.16,
+      "duration": 7.52
+    },
+    {
+      "text": "It will also feel slower than rereading. That's normal. You're doing the thinking that rereading lets you skip.",
+      "visual": [
+        "close-up: [student] rubbing his forehead, then writing again, lamp light"
+      ],
+      "world": "Present day: a small student flat and a university library, desk lamps, laptops, paper notebooks, people in ordinary modern clothes; no ancient clothing",
+      "start": 327.68,
+      "duration": 9.44
+    },
+    {
+      "text": "Here's how to study like Socrates, step by step.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Study like Socrates"
+        }
+      ],
+      "chapter": "Study like Socrates",
+      "world": "Present day: a small student flat and a university library, desk lamps, laptops, paper notebooks, people in ordinary modern clothes; no ancient clothing",
+      "start": 337.12,
+      "duration": 5.16
+    },
+    {
+      "text": "Step one. Take one fact from your notes. Say, the human heart has four chambers.",
+      "visual": [
+        "detail: a finger resting under a handwritten line in a notebook, lamp light",
+        {
+          "graphic": "title",
+          "text": "The heart has four chambers."
+        }
+      ],
+      "world": "Present day: a small student flat and a university library, desk lamps, laptops, paper notebooks, people in ordinary modern clothes; no ancient clothing",
+      "start": 342.28,
+      "duration": 7.5
+    },
+    {
+      "text": "Step two. Ask the question Socrates would ask. Why? Why four, and not two?",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Why four, and not two?"
+        },
+        "close-up: [student] tapping his pen on his chin, thinking"
+      ],
+      "world": "Present day: a small student flat and a university library, desk lamps, laptops, paper notebooks, people in ordinary modern clothes; no ancient clothing",
+      "start": 349.78,
+      "duration": 7.72
+    },
+    {
+      "text": "Step three. Answer it out loud or on paper, before you look anything up. A rough guess is fine.",
+      "visual": [
+        "over-shoulder: [student] writing a short answer under the question in his notebook",
+        "medium: [student] talking to himself at his desk, hands moving as he explains"
+      ],
+      "world": "Present day: a small student flat and a university library, desk lamps, laptops, paper notebooks, people in ordinary modern clothes; no ancient clothing",
+      "start": 357.5,
+      "duration": 8.2
+    },
+    {
+      "text": "One rule. Because the textbook says so doesn't count. Your answer has to explain how it could work.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "'The book says so' doesn't count"
+        }
+      ],
+      "world": "Present day: a small student flat and a university library, desk lamps, laptops, paper notebooks, people in ordinary modern clothes; no ancient clothing",
+      "start": 365.7,
+      "duration": 8.44
+    },
+    {
+      "text": "Step four. Now check. One side of the heart sends blood to the lungs to pick up oxygen. The other side sends it around the body. Four chambers keep the two flows apart.",
+      "visual": [
+        "detail: a textbook diagram of the heart with red and blue arrows",
+        "over-shoulder: [student] comparing his written answer with the textbook, nodding"
+      ],
+      "world": "Present day: a small student flat and a university library, desk lamps, laptops, paper notebooks, people in ordinary modern clothes; no ancient clothing",
+      "start": 374.14,
+      "duration": 12.18
+    },
+    {
+      "text": "If you were right, it sticks, because you built the link yourself. If you were stuck, you just found a gap. Like the boy, that's where the learning starts.",
+      "visual": [
+        "close-up: [student] circling one word in his notes, focused",
+        "detail: one word circled twice in pencil on a page of handwritten notes, lamp light"
+      ],
+      "world": "Present day: a small student flat and a university library, desk lamps, laptops, paper notebooks, people in ordinary modern clothes; no ancient clothing",
+      "start": 386.32,
+      "duration": 11.02
+    },
+    {
+      "text": "Step five. Ask the next why. What would happen if the two flows mixed? Every new why ties the fact to more of what you know.",
+      "visual": [
+        "detail: a chain of handwritten question marks and arrows on a notebook page"
+      ],
+      "world": "Present day: a small student flat and a university library, desk lamps, laptops, paper notebooks, people in ordinary modern clothes; no ancient clothing",
+      "start": 397.34,
+      "duration": 11.72
+    },
+    {
+      "text": "You can even play both parts. Ask the question as Socrates, then answer it as the boy.",
+      "visual": [
+        "medium: [student] pacing his small room, explaining out loud to no one, notebook in hand"
+      ],
+      "world": "Present day: a small student flat and a university library, desk lamps, laptops, paper notebooks, people in ordinary modern clothes; no ancient clothing",
+      "start": 409.06,
+      "duration": 7.58
+    },
+    {
+      "text": "It works in any subject. Why does doubling a square's side make it four times bigger? Because the width and the height both double.",
+      "visual": [
+        {
+          "graphic": "squares",
+          "side": 4,
+          "label": "Width doubles, height doubles: four times"
+        }
+      ],
+      "world": "Present day: a small student flat and a university library, desk lamps, laptops, paper notebooks, people in ordinary modern clothes; no ancient clothing",
+      "start": 416.64,
+      "duration": 10.7
+    },
+    {
+      "text": "So here are the five steps. Pick a fact. Ask why. Answer before you look. Check and find the gap. Ask the next why.",
+      "visual": [
+        {
+          "graphic": "steps",
+          "title": "The Socratic study method",
+          "items": [
+            "Pick one fact",
+            "Ask why",
+            "Answer before you look",
+            "Check, and find the gap",
+            "Ask the next why"
+          ]
+        }
+      ],
+      "world": "Present day: a small student flat and a university library, desk lamps, laptops, paper notebooks, people in ordinary modern clothes; no ancient clothing",
+      "start": 427.34,
+      "duration": 11.32
+    },
+    {
+      "text": "Then put those facts on your review days, so you answer them again before you forget. I made a free planner that tells you what to review each day. The link is first in the description.",
+      "visual": [
+        "detail: a printed weekly study planner on a desk, a pen ticking a box",
+        "over-shoulder: [student] writing tomorrow's review list into a planner, lamp light"
+      ],
+      "world": "Present day: a small student flat and a university library, desk lamps, laptops, paper notebooks, people in ordinary modern clothes; no ancient clothing",
+      "start": 438.66,
+      "duration": 13.0
+    },
+    {
+      "text": "Socrates was tried in Athens and executed in three ninety-nine BC. His way of teaching has outlived him by twenty-four centuries.",
+      "visual": [
+        "silhouette: a lone bearded figure in a cloak, pure black, face completely dark, standing in a stone doorway, a blazing sunset directly behind",
+        "wide: an empty Athenian courtyard at dusk, a geometric drawing still in the dust"
+      ],
+      "chapter": "Your next step",
+      "world": "Ancient Athens, about 402 BC: whitewashed stone and mudbrick houses, a courtyard with a fig tree, stone colonnades, dusty ground, clay oil lamps, papyrus scrolls; men in plain wool cloaks and tunics, sandals or barefoot; no bound books, no glasses, no modern objects",
+      "start": 451.66,
+      "duration": 11.46
+    },
+    {
+      "text": "He never handed out answers. He made people find them. That's why they stuck.",
+      "visual": [
+        "close-up: [socrates] looking straight ahead, calm, late golden light"
+      ],
+      "world": "Ancient Athens, about 402 BC: whitewashed stone and mudbrick houses, a courtyard with a fig tree, stone colonnades, dusty ground, clay oil lamps, papyrus scrolls; men in plain wool cloaks and tunics, sandals or barefoot; no bound books, no glasses, no modern objects",
+      "start": 463.12,
+      "duration": 6.24
+    },
+    {
+      "text": "Tonight, pick five facts from your notes and ask why about each one. Answer before you look.",
+      "visual": [
+        "medium: [student] closing his textbook and opening a blank notebook page, desk lamp, night window"
+      ],
+      "world": "Present day: a small student flat and a university library, desk lamps, laptops, paper notebooks, people in ordinary modern clothes; no ancient clothing",
+      "start": 469.36,
+      "duration": 7.82
+    },
+    {
+      "text": "And if you still reread your notes before exams, the video on China's ancient exams shows you what to do instead.",
+      "visual": [
+        "wide: [student] stretching back in his chair, notebook full of questions, city lights outside the window"
+      ],
+      "world": "Present day: a small student flat and a university library, desk lamps, laptops, paper notebooks, people in ordinary modern clothes; no ancient clothing",
+      "start": 477.18,
+      "duration": 7.222
+    }
+  ],
+  "word_timing": "measured",
+  "voice_match": 0.986,
+  "narration_seconds": 484.4,
+  "final_seconds": 484.4,
+  "music_track": "inspiring.mp3",
+  "thumbnail_text": "HE NEVER GAVE ANSWERS",
+  "review_notes": "Approved by owner 23 Dec 2026 (video and thumbnail \"HE NEVER GAVE ANSWERS\").",
+  "publish_at": "2026-12-29T15:00:00Z"
+}

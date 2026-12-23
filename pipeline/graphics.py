@@ -10,6 +10,7 @@ A segment's `visual` list can mix stock searches (strings) with graphics (object
                         "unit": "%", "show_values": false}
   {"graphic": "steps",  "title": "Try it tonight", "items": ["Close your notes", "Write what you remember"]}
   {"graphic": "quote",  "text": "Recall feels hard. That's why it works.", "source": "optional credit"}
+  {"graphic": "squares", "side": 3, "label": "3 x 3 = 9"}   (or "diagonal": true: the square on the diagonal)
 
 Only draw numbers your sources support: `bars` hides the values unless `show_values` is true, and
 `curve` draws the general shape, not data, unless you pass `points` ([[x, y], ...], y from 0-100).
@@ -141,7 +142,11 @@ def draw_number(img, L: Layout, g: dict, t: float, dur: float) -> None:
         target = float(num)
         cur = target * ease_out(t / 0.9)
         shown = (f"{cur:.0f}" if target.is_integer() else f"{cur:.1f}") + value[len(num):]
-    f = font(L.unit * 0.30 * (0.5 + 0.5 * min(p, 1.1)))
+    size = L.unit * 0.30
+    full = font(size).getlength(value)
+    if full > L.cw:  # "30 min" was cut off at the edges of a vertical Short: shrink to fit the width
+        size *= L.cw / full
+    f = font(size * (0.5 + 0.5 * min(p, 1.1)))
     cy = (L.y0 + L.y1) / 2 - L.unit * 0.12
     centered(d, shown, f, L.cx, cy - f.size / 2, GOLD)
     if g.get("label"):
@@ -284,8 +289,56 @@ def draw_quote(img, L: Layout, g: dict, t: float, dur: float) -> None:
             d.text((L.x0 + L.unit * 0.05, y + lh * len(lines) + fs.size * (1 + 1.25 * j)), line, font=fs, fill=MUTED)
 
 
+def draw_squares(img, L: Layout, g: dict, t: float, dur: float) -> None:
+    """A square drawn on a grid, for geometry steps (Meno): side n fills n*n cells one by one.
+    With "diagonal": true, a 4x4 grid made of four 2x2 squares, and the tilted square on their
+    diagonals (area 8) is drawn in gold."""
+    d = ImageDraw.Draw(img, "RGBA")
+    label = g.get("label", "")
+    fl = font(L.unit * 0.055)
+    label_h = (fl.size * 1.6) if label else 0
+    diag = bool(g.get("diagonal"))
+    n = 4 if diag else int(g.get("side", 2))
+    grid = 4  # always draw on a 4x4 board so the sizes compare between shots
+    box = min(L.cw, (L.y1 - L.y0) - label_h) * 0.92
+    cell = box / grid
+    x0 = L.cx - box / 2
+    y0 = L.y0 + ((L.y1 - L.y0) - label_h - box) / 2
+    faint = (60, 76, 112, 255)
+    for i in range(grid + 1):  # the faint board
+        d.line((x0 + i * cell, y0, x0 + i * cell, y0 + box), fill=faint, width=2)
+        d.line((x0, y0 + i * cell, x0 + box, y0 + i * cell), fill=faint, width=2)
+    w = max(3, int(L.unit * 0.008))
+    if not diag:
+        cells = [(r, c) for r in range(n) for c in range(n)]
+        step = min(0.25, (dur * 0.55) / max(1, len(cells)))
+        for k, (r, c) in enumerate(cells):
+            a = ease_out((t - 0.2 - step * k) / 0.25)
+            if a > 0:
+                d.rectangle((x0 + c * cell + 3, y0 + r * cell + 3, x0 + (c + 1) * cell - 3, y0 + (r + 1) * cell - 3),
+                            fill=(255, 200, 40, int(110 * a)))
+        p = ease_out(t / 0.4)
+        d.rectangle((x0, y0, x0 + n * cell * p, y0 + n * cell * p), outline=WHITE, width=w)
+    else:
+        for (r, c) in [(0, 0), (0, 2), (2, 0), (2, 2)]:
+            d.rectangle((x0 + c * cell, y0 + r * cell, x0 + (c + 2) * cell, y0 + (r + 2) * cell), outline=WHITE, width=w)
+        pts = [(x0 + 2 * cell, y0), (x0 + 4 * cell, y0 + 2 * cell), (x0 + 2 * cell, y0 + 4 * cell), (x0, y0 + 2 * cell)]
+        a = ease_out((t - 0.5) / 0.6)
+        if a > 0:
+            d.polygon(pts, fill=(255, 200, 40, int(120 * a)))
+        drawn = ease_out((t - 0.3) / 1.0) * 4
+        for k in range(4):
+            seg = min(max(drawn - k, 0), 1)
+            if seg > 0:
+                (ax, ay), (bx, by) = pts[k], pts[(k + 1) % 4]
+                d.line((ax, ay, ax + (bx - ax) * seg, ay + (by - ay) * seg), fill=GOLD, width=w + 2)
+    if label:
+        a = ease_out((t - 0.5) / 0.4)
+        centered(d, label, fl, L.cx, y0 + box + fl.size * 0.6, WHITE, a)
+
+
 DRAWERS = {"title": draw_title, "number": draw_number, "curve": draw_curve, "bars": draw_bars,
-           "steps": draw_steps, "quote": draw_quote}
+           "steps": draw_steps, "quote": draw_quote, "squares": draw_squares}
 
 
 def render_graphic(g: dict, frames: int, width: int, height: int, out: Path, x264: list[str]) -> None:

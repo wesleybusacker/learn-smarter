@@ -46,7 +46,7 @@
         "student studying notes desk"
       ],
       "start": 0.0,
-      "duration": 3.763
+      "duration": 5.36
     },
     {
       "text": "In the eighteen eighties, Hermann Ebbinghaus memorised lists of nonsense syllables, and timed how fast they slipped away.",
@@ -58,8 +58,8 @@
           "sub": "timed his own forgetting, 1880s"
         }
       ],
-      "start": 3.763,
-      "duration": 7.825
+      "start": 5.36,
+      "duration": 7.26
     },
     {
       "text": "The steepest drop came in the first hour. By the next day, relearning a list took him about two thirds of the original effort.",
@@ -81,8 +81,8 @@
           "label": "of the original effort to relearn, one day later"
         }
       ],
-      "start": 11.588,
-      "duration": 8.702
+      "start": 12.62,
+      "duration": 7.02
     },
     {
       "text": "In twenty fifteen, researchers in Amsterdam repeated his experiment, and got almost the same curve.",
@@ -94,8 +94,8 @@
         },
         "amsterdam canal houses"
       ],
-      "start": 20.29,
-      "duration": 6.301
+      "start": 19.64,
+      "duration": 5.82
     },
     {
       "text": "So what actually helps? Testing yourself.",
@@ -105,8 +105,8 @@
           "text": "Test yourself."
         }
       ],
-      "start": 26.591,
-      "duration": 3.283
+      "start": 25.46,
+      "duration": 3.56
     },
     {
       "text": "In a classic study, students who practised recalling a passage remembered far more a week later than students who simply reread it.",
@@ -128,8 +128,8 @@
           "show_values": false
         }
       ],
-      "start": 29.874,
-      "duration": 10.318
+      "start": 29.02,
+      "duration": 7.66
     },
     {
       "text": "Rereading feels productive. Recalling feels hard. But that effort is what made it last.",
@@ -140,8 +140,8 @@
           "text": "Rereading feels productive. Recalling feels hard. The effort is what makes it last."
         }
       ],
-      "start": 40.192,
-      "duration": 7.709
+      "start": 36.68,
+      "duration": 6.9
     },
     {
       "text": "Tonight, close your notes, write down everything you remember, then check what you missed.",
@@ -156,12 +156,11 @@
           ]
         }
       ],
-      "start": 47.901,
-      "duration": 6.117
+      "start": 43.58,
+      "duration": 4.821
     }
   ],
-  "narration_seconds": 54.02,
-  "word_timing": "voice",
+  "narration_seconds": 48.4,
   "footage_credits": [
     "Pixabay #214500 by Earth_to_Infinity",
     "Pixabay #24540 by CLEARSTREAMFILM",
@@ -175,6 +174,9 @@
     "Pixabay #215407 by Earth_to_Infinity",
     "Pixabay #70216 by Josh_Malic"
   ],
-  "final_seconds": 54.02,
-  "music_track": null
+  "final_seconds": 48.4,
+  "music_track": "inspiring.mp3",
+  "footage_source": "stock",
+  "voice_match": 0.944,
+  "word_timing": "measured"
 }

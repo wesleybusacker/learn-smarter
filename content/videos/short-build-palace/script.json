@@ -1,0 +1,153 @@
+{
+  "slug": "short-build-palace",
+  "format": "short",
+  "series": "60-Second Method",
+  "parent": "greek-memory-palace",
+  "title": "Build a Memory Palace in 5 Steps",
+  "hook_options": [
+    "Here's how to build your first memory palace tonight.",
+    "Ten minutes. Five steps. A memory that lasts.",
+    "Your home is the best memory tool you own."
+  ],
+  "title_options": [
+    "Build a Memory Palace in 5 Steps",
+    "The 2,500-Year-Old Memory Trick in 60 Seconds",
+    "Remember Anything With Your Own Home"
+  ],
+  "description": "From the full video on the memory palace: the story, the science and how to build your own.",
+  "tags": [
+    "memory palace",
+    "how to memorize",
+    "study tips",
+    "method of loci",
+    "memory techniques"
+  ],
+  "status": "scheduled",
+  "ai_realistic": true,
+  "footage_source": "ai",
+  "world": "Ancient Greece, about 500 BC: marble and limestone architecture, bronze oil lamps, clay cups, people in plain wool tunics and robes with sandals; no chairs, glasses, candles in candlesticks or modern objects",
+  "cast": {
+    "simonides": "Simonides, a 60-year-old Greek poet with a long white beard, deep-set dark eyes, a weathered tanned face and a cream wool robe with a thin red border",
+    "scopas": "Scopas, a heavy-set wealthy Greek nobleman of about 50, short black curly beard, gold ring, rich purple wool robe",
+    "cicero": "Cicero, a lean Roman statesman of about 50 with short grey hair, clean-shaven, sharp intelligent eyes, a white wool toga with a broad purple stripe",
+    "researcher": "a neuroscientist in his late 30s with short brown hair, a trimmed beard, rimless glasses and a navy sweater over a collared shirt",
+    "student": "a university student in her early 20s with shoulder-length dark curly hair, warm brown skin, a dark green knit sweater and small gold earrings"
+  },
+  "music": "epic-ancient",
+  "sources": [
+    {
+      "title": "Cicero, De Oratore 2.86.351-354: the story of Simonides and the method (translation)",
+      "url": "https://www.laits.utexas.edu/memoria/Cicero.html"
+    },
+    {
+      "title": "Ondřej (2025), British Journal of Psychology: The method of loci in psychological research, a systematic review and meta-analysis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12514325/"
+    }
+  ],
+  "cut": [
+    {
+      "seg": 39
+    },
+    {
+      "seg": 40
+    },
+    {
+      "seg": 41
+    },
+    {
+      "seg": 42
+    },
+    {
+      "seg": 43
+    },
+    {
+      "seg": 44,
+      "on_screen": "Worked example: linked video"
+    }
+  ],
+  "segments": [
+    {
+      "text": "Here's how to build your first one tonight. It takes about ten minutes.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Build your memory palace"
+        },
+        "wide: [student] sitting at a desk with a notebook in a cosy apartment, warm evening lamp light"
+      ],
+      "start": 0.0,
+      "duration": 5.76
+    },
+    {
+      "text": "Step one. Pick a place you know by heart, like your home. You need to be able to walk it with your eyes closed.",
+      "visual": [
+        {
+          "graphic": "steps",
+          "items": [
+            "Pick a place you know by heart",
+            "Plan a route with 10 stops",
+            "Make each item a strange picture",
+            "Put one picture at each stop",
+            "Walk the route to remember"
+          ]
+        },
+        "close-up: [student] with her eyes closed at her desk, a faint smile, warm lamp light"
+      ],
+      "start": 5.76,
+      "duration": 8.7
+    },
+    {
+      "text": "Step two. Plan a route through it with ten stops, always in the same order. Front door, hallway, sofa, kitchen sink, and so on.",
+      "visual": [
+        "aerial: a top-down view of a small apartment floor plan with glowing dots marking a path through the rooms, soft light",
+        "over-shoulder: [student] at her front door looking down the hallway, evening light"
+      ],
+      "start": 14.46,
+      "duration": 10.4
+    },
+    {
+      "text": "Step three. Turn each item you need to remember into a picture. Make it big, strange, funny or moving. Boring pictures fade.",
+      "visual": [
+        "detail: a kitchen sink overflowing with bright red apples, warm light, surreal",
+        "detail: a bowl of red apples on a desk beside a pen and a closed notebook, lamp light"
+      ],
+      "start": 24.86,
+      "duration": 12.26
+    },
+    {
+      "text": "Step four. Put one picture at each stop. Really see it there. Smell it, hear it, notice what it does.",
+      "visual": [
+        "medium: a sofa with a small grey rhino sitting on it in a cosy living room, lamp light, playful",
+        "over-shoulder: [student] looking at her sofa, evening light"
+      ],
+      "start": 37.12,
+      "duration": 9.38
+    },
+    {
+      "text": "Step five. To remember, close your eyes and walk the route. Each stop hands you the next item.",
+      "visual": [
+        "silhouette: [student] a black silhouette standing still at the end of a dark hallway, a bright warm lamp directly behind them",
+        "medium: a cosy apartment corridor with distinct furniture pieces under warm lamp light"
+      ],
+      "on_screen": "Worked example: linked video",
+      "start": 46.5,
+      "duration": 7.52
+    }
+  ],
+  "footage_credits": {
+    "seg_03_b": "L Attic black-figured amphora depicting the Dioscuri, Castor & Pollux; attributed to Exekias as painter potter by signature; from Vulci, Etruria, c. 540-530 BC (48465617167).jpg by Gary Todd from Xinzheng, China (Public domain), Wikimedia Commons",
+    "seg_13_b": "Writing tablet and stylus - oldest record of a commercial transaction in the City of London.jpg by Mx. Granger (CC0), Wikimedia Commons",
+    "seg_15_b": "M. Tullius Cicero, Capitoline Museum, Rome.jpg by Wilfredo Rodríguez (Wilfredor) (CC0), Wikimedia Commons",
+    "seg_61_b": "Greece Cape Sounion BW 2017-10-09 10-12-43.jpg by Berthold Werner (CC BY-SA 3.0), Wikimedia Commons"
+  },
+  "word_timing": "measured",
+  "voice_match": 0.835,
+  "narration_seconds": 54.02,
+  "final_seconds": 54.02,
+  "music_track": "epic-ancient.mp3",
+  "youtube_id": "9CXF6CopUAk",
+  "held_reason": "Held 19 Dec 2026 by owner until channel verification; set back to private, unscheduled.",
+  "old_youtube_id": "11VVUNdG8Qc",
+  "publish_at": "2026-12-25T16:00:00Z",
+  "channel_id": "UCz9Ahuyfn3Vfoe791i4SbiQ"
+}

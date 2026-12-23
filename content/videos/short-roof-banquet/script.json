@@ -1,0 +1,153 @@
+{
+  "slug": "short-roof-banquet",
+  "format": "short",
+  "series": "60-Second Method",
+  "parent": "greek-memory-palace",
+  "title": "He Named Every Victim From Memory",
+  "hook_options": [
+    "A roof collapsed on a crowded banquet. One poet could name every body.",
+    "The whole hall fell. One man remembered where everyone sat.",
+    "How do you identify a crowd crushed beyond recognition?"
+  ],
+  "title_options": [
+    "He Named Every Victim From Memory",
+    "The Banquet That Invented a Memory Trick",
+    "2,500 Years Ago a Roof Fell. One Man Remembered."
+  ],
+  "description": "From the full video on the memory palace: the story, the science and how to build your own.",
+  "tags": [
+    "memory palace",
+    "simonides",
+    "ancient greece",
+    "memory",
+    "history"
+  ],
+  "status": "published",
+  "ai_realistic": true,
+  "footage_source": "ai",
+  "world": "Ancient Greece, about 500 BC: marble and limestone architecture, bronze oil lamps, clay cups, people in plain wool tunics and robes with sandals; no chairs, glasses, candles in candlesticks or modern objects",
+  "cast": {
+    "simonides": "Simonides, a 60-year-old Greek poet with a long white beard, deep-set dark eyes, a weathered tanned face and a cream wool robe with a thin red border",
+    "scopas": "Scopas, a heavy-set wealthy Greek nobleman of about 50, short black curly beard, gold ring, rich purple wool robe",
+    "cicero": "Cicero, a lean Roman statesman of about 50 with short grey hair, clean-shaven, sharp intelligent eyes, a white wool toga with a broad purple stripe",
+    "researcher": "a neuroscientist in his late 30s with short brown hair, a trimmed beard, rimless glasses and a navy sweater over a collared shirt",
+    "student": "a university student in her early 20s with shoulder-length dark curly hair, warm brown skin, a dark green knit sweater and small gold earrings"
+  },
+  "music": "epic-ancient",
+  "sources": [
+    {
+      "title": "Cicero, De Oratore 2.86.351-354: the story of Simonides and the method (translation)",
+      "url": "https://www.laits.utexas.edu/memoria/Cicero.html"
+    },
+    {
+      "title": "Quintilian, Institutio Oratoria 11.2 (on memory and the method of places)",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/11B*.html"
+    }
+  ],
+  "cut": [
+    {
+      "seg": 0
+    },
+    {
+      "seg": 5
+    },
+    {
+      "seg": 6
+    },
+    {
+      "seg": 7
+    },
+    {
+      "seg": 8
+    },
+    {
+      "seg": 9
+    },
+    {
+      "seg": 10,
+      "on_screen": "Full story: linked video"
+    }
+  ],
+  "segments": [
+    {
+      "text": "A roof collapsed on a crowded banquet. One poet could name every body.",
+      "visual": [
+        "wide: a torch-lit marble banquet hall at night seen from the far end, long low tables, small distant figures reclining, warm haze",
+        "low-angle: the roof of the marble banquet hall caving in, beams and stone blocks falling, dust bursting into the night"
+      ],
+      "start": 0.0,
+      "duration": 7.62
+    },
+    {
+      "text": "Then a message came. Two young men were waiting outside, asking for the poet.",
+      "visual": [
+        "medium: a servant in a plain tunic bending to whisper to [simonides] at the banquet",
+        "wide: the dark open doorway of the hall seen from inside, night sky beyond"
+      ],
+      "start": 7.62,
+      "duration": 6.14
+    },
+    {
+      "text": "Simonides stepped out into the night. There was no one there.",
+      "visual": [
+        "wide: [simonides] alone outdoors in an empty moonlit stone courtyard at night, looking around, the only light is cold blue moonlight",
+        "stock: moon night clouds"
+      ],
+      "start": 13.76,
+      "duration": 5.54
+    },
+    {
+      "text": "Behind him, the roof of the hall came down. Every guest inside was killed.",
+      "visual": [
+        "low-angle: the banquet hall collapsing in a cloud of dust, broken columns, moonlight",
+        "over-shoulder: [simonides] seen from behind in a moonlit courtyard as a cloud of dust bursts out of the hall doorway"
+      ],
+      "start": 19.3,
+      "duration": 7.4
+    },
+    {
+      "text": "By morning the families had come to bury their dead. But the bodies were crushed beyond recognition.",
+      "visual": [
+        "wide: the rubble of the collapsed marble hall at dawn, dust hanging in the air, grieving families in wool robes among broken columns",
+        "close-up: a Greek woman in a dark wool shawl with tears on her face, cold dawn light"
+      ],
+      "start": 26.7,
+      "duration": 7.5
+    },
+    {
+      "text": "Then Simonides closed his eyes. And in his mind, he walked back into the room.",
+      "visual": [
+        "close-up: [simonides] alone outdoors, eyes closed, dust drifting around him, warm low dawn sunlight on his face",
+        "medium: a dreamlike golden vision of an ancient Greek banquet, guests reclining on wooden couches beside low tables with clay cups, bread and grapes, bronze oil lamps, soft glow, hazy edges"
+      ],
+      "start": 34.2,
+      "duration": 7.68
+    },
+    {
+      "text": "He saw where each guest had been reclining. Scopas at the head of the table. His brother beside him. One by one, he named them all.",
+      "visual": [
+        "aerial: a long low ancient Greek banquet table seen from directly above, guests in wool robes reclining on couches, clay cups, bread, grapes and bronze oil lamps, warm light",
+        "extreme-wide: a vast field of fallen marble blocks at dawn, [simonides] a tiny figure in the distance pointing across it"
+      ],
+      "on_screen": "Full story: linked video",
+      "start": 41.88,
+      "duration": 10.0
+    }
+  ],
+  "footage_credits": {
+    "seg_03_b": "L Attic black-figured amphora depicting the Dioscuri, Castor & Pollux; attributed to Exekias as painter potter by signature; from Vulci, Etruria, c. 540-530 BC (48465617167).jpg by Gary Todd from Xinzheng, China (Public domain), Wikimedia Commons",
+    "seg_13_b": "Writing tablet and stylus - oldest record of a commercial transaction in the City of London.jpg by Mx. Granger (CC0), Wikimedia Commons",
+    "seg_15_b": "M. Tullius Cicero, Capitoline Museum, Rome.jpg by Wilfredo Rodríguez (Wilfredor) (CC0), Wikimedia Commons",
+    "seg_61_b": "Greece Cape Sounion BW 2017-10-09 10-12-43.jpg by Berthold Werner (CC BY-SA 3.0), Wikimedia Commons"
+  },
+  "word_timing": "measured",
+  "voice_match": 0.973,
+  "narration_seconds": 51.88,
+  "final_seconds": 51.88,
+  "music_track": "epic-ancient.mp3",
+  "youtube_id": "E2ra-9qy5xw",
+  "held_reason": "Held 19 Dec 2026 by owner until channel verification; set back to private, unscheduled.",
+  "old_youtube_id": "Thh17LvQ8IA",
+  "publish_at": "2026-12-23T15:30:00Z",
+  "channel_id": "UCz9Ahuyfn3Vfoe791i4SbiQ"
+}

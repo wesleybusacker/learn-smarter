@@ -1,0 +1,661 @@
+{
+  "slug": "seneca-learn-by-teaching",
+  "format": "long",
+  "series": "Ancient Method, Modern Proof",
+  "parent": null,
+  "title": "The Fastest Way to Learn Anything Is to Teach It",
+  "hook_options": [
+    "You understood it while reading. Then someone asked you to explain it, and you couldn't.",
+    "Two thousand years ago, a Roman gave strange advice. To learn something, teach it.",
+    "Students who only thought they'd have to teach remembered more. Nobody even taught.",
+    "If you can't explain it, you don't know it yet. Here's how to fix that.",
+    "The emperor's adviser had one study tip. Science tested it two thousand years later.",
+    "Reading a lesson aloud barely helped. Teaching it from memory did. Here's why."
+  ],
+  "hook_reasons": [
+    "Story plus paradox; sets up the whole video.",
+    "Surprising twist from the 2014 study; strong curiosity gap.",
+    "Names the viewer's own frustration; good for search.",
+    "Power and history; pairs with a Seneca thumbnail.",
+    "Counter-intuitive comparison from the 2018 study."
+  ],
+  "title_options": [
+    "While We Teach, We Learn: Seneca's Study Secret",
+    "The Fastest Way to Learn Anything Is to Teach It",
+    "Why Explaining Something Makes You Remember It",
+    "A Roman Philosopher's Study Trick, Tested by Science",
+    "Learn Anything by Teaching It (Even With No Students)"
+  ],
+  "title_reasons": [
+    "Quote plus name; strong series fit.",
+    "Bold promise; very searchable.",
+    "Answers a common question; evergreen search.",
+    "History plus science framing; clear format.",
+    "Practical; removes the obvious objection."
+  ],
+  "description": "Seneca told a friend that people learn while they teach. Modern studies agree, with a twist: most of the benefit comes from explaining from memory. This video tells the story of his letters, walks through the experiments, and shows a five-step way to learn by teaching even if you have no one to teach.",
+  "chapters": [
+    {
+      "time": "0:00",
+      "title": "The letter"
+    },
+    {
+      "time": "1:55",
+      "title": "The puzzle"
+    },
+    {
+      "time": "2:18",
+      "title": "The experiments"
+    },
+    {
+      "time": "4:30",
+      "title": "How to do it"
+    },
+    {
+      "time": "6:11",
+      "title": "Make it work"
+    },
+    {
+      "time": "6:59",
+      "title": "The answer"
+    }
+  ],
+  "tags": [
+    "learning by teaching",
+    "protege effect",
+    "feynman technique",
+    "how to study",
+    "seneca",
+    "stoicism",
+    "active recall",
+    "study tips"
+  ],
+  "offer": "forgetting-curve-planner",
+  "status": "scheduled",
+  "ai_realistic": true,
+  "footage_source": "ai",
+  "music": "inspiring",
+  "world": "Ancient Rome, about 62 to 65 AD: marble architecture, cypress and olive trees, papyrus scrolls and wax tablets, small open clay oil lamps with a single bare flame, men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects",
+  "cast": {
+    "seneca": "Seneca, a Roman philosopher in his mid-60s, balding with short grey hair at the sides, a short grey beard, a thin intelligent face with deep lines, a cream wool toga",
+    "lucilius": "Lucilius, a Roman official in his late 40s with short dark hair greying at the temples, clean-shaven, broad shoulders, a white toga with a narrow purple stripe",
+    "learner": "a woman in her mid-30s retraining for a new career, light freckled skin, auburn hair tied back loosely, a mustard-yellow cardigan over a white t-shirt"
+  },
+  "thumbnail": {
+    "scene": "close-up: [seneca] writing by a single oil lamp at night, his face half in shadow, warm light",
+    "text_options": [
+      "TEACH TO LEARN",
+      "NOBODY TAUGHT",
+      "HIS ONE STUDY TIP"
+    ],
+    "text_side": "right",
+    "chosen": "thumb_3.jpg"
+  },
+  "sources": [
+    {
+      "title": "Seneca, Moral Letters to Lucilius 6 and 7.8 (Gummere translation, 1917)",
+      "url": "https://extra.shu.ac.uk/emls/iemls/stoics/seneca_epistles_book_1.html"
+    },
+    {
+      "title": "Moral Letters to Lucilius: dates, recipient, Seneca's retirement (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Moral_Epistles"
+    },
+    {
+      "title": "Docendo discimus: origin in Letters 7.8 (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Docendo_discimus"
+    },
+    {
+      "title": "Nestojko et al. (2014), Memory & Cognition: Expecting to teach enhances learning (Washington University)",
+      "url": "https://source.washu.edu/2014/07/expecting-to-teach-enhances-learning-recall/"
+    },
+    {
+      "title": "BPS Research Digest on Nestojko et al. (2014): 56 students",
+      "url": "https://www.bps.org.uk/research-digest/students-learn-better-when-they-think-theyre-going-have-teach-material"
+    },
+    {
+      "title": "Fiorella (2023 chapter): learning by teaching, Fiorella & Mayer studies and Kobayashi meta-analysis",
+      "url": "https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-learning-by-teaching-fiorella.pdf"
+    },
+    {
+      "title": "Review of the retrieval practice hypothesis, including Koh, Lee & Lim (2018)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9130926/"
+    }
+  ],
+  "segments": [
+    {
+      "text": "You understood it while reading. Then someone asked you to explain it, and you couldn't.",
+      "visual": [
+        "medium: [learner] pausing mid-sentence at a kitchen table, a friend opposite her, an awkward look",
+        "detail: a hand gripping a pen over a page of notes on a kitchen table, evening lamp light"
+      ],
+      "world": "Present day: a small apartment in the evening, a kitchen table, people in ordinary modern clothes, warm lamp light; no readable text",
+      "start": 0.0,
+      "duration": 7.78
+    },
+    {
+      "text": "Two thousand years ago, a Roman gave strange advice. To learn something, teach it.",
+      "visual": [
+        "medium: [seneca] writing a letter by small open clay oil lamp with a single bare flame in a villa study at night, scrolls around him",
+        "detail: a sharpened reed dipped in black ink moving across papyrus, ink glistening, lamp light"
+      ],
+      "world": "Ancient Rome, about 62 to 65 AD: marble architecture, cypress and olive trees, papyrus scrolls and wax tablets, small open clay oil lamps with a single bare flame, men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects",
+      "chapter": "The letter",
+      "start": 7.78,
+      "duration": 8.54
+    },
+    {
+      "text": "Modern experiments say he was right. In one, students remembered more without teaching anyone at all. And you don't even need a student.",
+      "visual": [
+        "close-up: [seneca] looking up from his letter with a faint smile, lamp light",
+        {
+          "graphic": "title",
+          "text": "Teach it to learn it"
+        }
+      ],
+      "start": 16.32,
+      "duration": 9.56
+    },
+    {
+      "text": "The man was Seneca. Philosopher, playwright, tutor to the young emperor Nero, then one of his most powerful advisers.",
+      "visual": [
+        "wide: a grand Roman palace hall with marble columns, courtiers in togas, golden afternoon light",
+        "close-up: [seneca] watching quietly from the edge of the hall, thoughtful, warm light"
+      ],
+      "start": 25.88,
+      "duration": 11.48
+    },
+    {
+      "text": "Around the year sixty-two, he stepped back from public life. And he started writing letters to a friend.",
+      "visual": [
+        "wide: [seneca] walking alone in a villa garden among cypress trees at dusk",
+        "medium: [seneca] pressing his signet ring into soft red wax to seal a rolled letter, lamp light"
+      ],
+      "start": 37.36,
+      "duration": 8.8
+    },
+    {
+      "text": "His friend was Lucilius, a Roman official far away in Sicily.",
+      "visual": [
+        "wide: a sunlit Roman residence on a Sicilian coast, a stone terrace above the sea, olive trees",
+        "medium: [lucilius] on a terrace by the sea unrolling a letter, bright morning light"
+      ],
+      "world": "Roman Sicily, about 63 AD: a sunlit coast, stone buildings, olive trees, men in Roman tunics and togas; no modern objects",
+      "start": 46.16,
+      "duration": 5.26
+    },
+    {
+      "text": "Those letters still survive. They're about how to live well, how to deal with fear, and how to grow wiser.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Letters to Lucilius"
+        },
+        "detail: a pile of rolled papyrus letters tied with cord on a stone table, warm light"
+      ],
+      "start": 51.42,
+      "duration": 9.38
+    },
+    {
+      "text": "In one of the first, he explained why he wanted to share everything he learned. If wisdom were given to him on the condition that he keep it to himself, he wrote, he would refuse it.",
+      "visual": [
+        {
+          "graphic": "quote",
+          "text": "If wisdom were given me under the express condition that it must be kept hidden and not uttered, I should refuse it.",
+          "source": "Seneca, Letters 6 (Gummere translation)"
+        },
+        "close-up: [seneca] pausing over his letter, lamp light on his face"
+      ],
+      "world": "Ancient Rome, about 62 to 65 AD: marble architecture, cypress and olive trees, papyrus scrolls and wax tablets, small open clay oil lamps with a single bare flame, men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects",
+      "start": 60.8,
+      "duration": 13.36
+    },
+    {
+      "text": "For Seneca, learning wasn't something you kept. It was something you passed on.",
+      "visual": [
+        "medium: [seneca] handing a scroll to a young messenger at the villa gate, dawn light"
+      ],
+      "start": 74.16,
+      "duration": 7.21
+    },
+    {
+      "text": "In letter number seven, Seneca told Lucilius to be careful about the company he kept.",
+      "visual": [
+        "close-up: [lucilius] reading carefully, brow furrowed, sea breeze in his hair, sunlight"
+      ],
+      "world": "Roman Sicily, about 63 AD: a sunlit coast, stone buildings, olive trees, men in Roman tunics and togas; no modern objects",
+      "start": 81.37,
+      "duration": 7.07
+    },
+    {
+      "text": "Spend time with people who make you better, he wrote. And welcome the people you can make better.",
+      "visual": [
+        {
+          "graphic": "quote",
+          "text": "Associate with those who will make a better man of you. Welcome those whom you yourself can improve.",
+          "source": "Seneca, Letters 7.8 (Gummere translation)"
+        },
+        "medium: [seneca] and [lucilius] talking as they walk side by side through a sunlit garden"
+      ],
+      "world": "Ancient Rome, about 62 to 65 AD: marble architecture, cypress and olive trees, papyrus scrolls and wax tablets, small open clay oil lamps with a single bare flame, men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects",
+      "start": 88.44,
+      "duration": 7.52
+    },
+    {
+      "text": "Then he added one line that became famous. The process is mutual. For people learn while they teach.",
+      "visual": [
+        {
+          "graphic": "quote",
+          "text": "The process is mutual; for men learn while they teach.",
+          "source": "Seneca, Letters 7.8"
+        },
+        "close-up: [seneca] smiling slightly as he writes, lamp light"
+      ],
+      "start": 95.96,
+      "duration": 9.84
+    },
+    {
+      "text": "In Latin, it was later shortened to two words. Docendo discimus. By teaching, we learn.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Docendo discimus"
+        },
+        "detail: a weathered marble slab carved only with acanthus leaves and a worn decorative border, plain smooth stone, low raking sunlight"
+      ],
+      "on_screen": "By teaching, we learn",
+      "start": 105.8,
+      "duration": 9.34
+    },
+    {
+      "text": "It sounds backwards. Teachers are supposed to already know. So how would teaching make you learn?",
+      "visual": [
+        "over-shoulder: [learner] at a kitchen table late at night, a laptop screen glowing in front of her, the text blurred",
+        "detail: a wooden classroom desk at the front of the room with a neat stack of marked papers and a red pen, the chair behind it empty, soft morning light"
+      ],
+      "world": "Present day: a small apartment in the evening, warm lamp light, people in ordinary modern clothes; no readable text",
+      "chapter": "The puzzle",
+      "start": 115.14,
+      "duration": 8.22
+    },
+    {
+      "text": "Think back to that moment at the start. It made sense while you read it. But the words wouldn't come.",
+      "visual": [
+        "close-up: [learner] sitting at a kitchen table, mouth half open mid-sentence, then looking down, evening lamp light",
+        "detail: an open notebook beside a cold cup of tea, a pen lying across the page, warm lamp light"
+      ],
+      "start": 123.36,
+      "duration": 7.6
+    },
+    {
+      "text": "That gap is exactly where Seneca's idea starts to work. And science has now tested it.",
+      "visual": [
+        "close-up: [learner] taking a breath and starting again, determined, warm light"
+      ],
+      "start": 130.96,
+      "duration": 7.9
+    },
+    {
+      "text": "In 2014, a team at Washington University in St. Louis tried a simple trick.",
+      "visual": [
+        "wide: a bright university seminar room with students at tables, daylight",
+        "medium: a researcher handing out sheets of paper to students, daylight"
+      ],
+      "world": "Present day: a university campus, students in casual clothes, natural daylight; no readable text",
+      "chapter": "The experiments",
+      "start": 138.86,
+      "duration": 7.46
+    },
+    {
+      "text": "They gave students a passage to learn. Half were told they'd take a test on it. The other half were told they'd have to teach it to another student.",
+      "visual": [
+        {
+          "graphic": "steps",
+          "items": [
+            "Group A: expect a test",
+            "Group B: expect to teach"
+          ]
+        },
+        "medium: a student reading a page closely, pen in hand, daylight"
+      ],
+      "start": 146.32,
+      "duration": 10.1
+    },
+    {
+      "text": "Here's the twist. Nobody actually taught. Everyone took the same test.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Nobody actually taught"
+        },
+        "wide: a quiet room of students taking a written test, daylight"
+      ],
+      "start": 156.42,
+      "duration": 6.4
+    },
+    {
+      "text": "The students who expected to teach remembered more, and their memories were better organised. They held on to the main points.",
+      "visual": [
+        "close-up: a student writing steadily in a notebook, daylight",
+        "detail: a notebook page with hand-drawn circles joined by lines, shallow depth of field, soft light"
+      ],
+      "start": 162.82,
+      "duration": 9.28
+    },
+    {
+      "text": "The effect was smaller when they ran it again, so it isn't huge. But the pattern held for the main points.",
+      "visual": [
+        "medium: a researcher comparing two stacks of test papers at a desk, daylight"
+      ],
+      "start": 172.1,
+      "duration": 7.02
+    },
+    {
+      "text": "Just expecting to teach changed how they studied. They looked for the key ideas and how they fit together, the way a teacher would.",
+      "visual": [
+        "medium: a student underlining a few key words and sketching arrows between them, daylight"
+      ],
+      "start": 179.12,
+      "duration": 8.98
+    },
+    {
+      "text": "Other researchers went further. Logan Fiorella and Richard Mayer had students actually teach, by recording a short lesson on video for someone who'd never seen the topic.",
+      "visual": [
+        "medium: a student explaining to a small video camera on a tripod, gesturing, daylight",
+        "close-up: the camera's red recording light, soft focus"
+      ],
+      "start": 188.1,
+      "duration": 11.0
+    },
+    {
+      "text": "A week later, the students who had taught on camera did best on the test.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "One week later: teachers did best"
+        },
+        "close-up: a student smiling as she finishes a test, daylight"
+      ],
+      "start": 199.1,
+      "duration": 6.02
+    },
+    {
+      "text": "So what is it about teaching? In 2018, another team tried to find out.",
+      "visual": [
+        "wide: a modern university campus at dusk, tropical trees, glass buildings",
+        "medium: a researcher setting up a camera in a small room"
+      ],
+      "start": 205.12,
+      "duration": 6.68
+    },
+    {
+      "text": "Some students taught on camera from memory. Others read a ready-made teaching script aloud. Others just wrote down what they remembered.",
+      "visual": [
+        {
+          "graphic": "steps",
+          "items": [
+            "Teach from memory",
+            "Read a script aloud",
+            "Write down what you remember"
+          ]
+        }
+      ],
+      "start": 211.8,
+      "duration": 9.36
+    },
+    {
+      "text": "Reading the script barely helped. But teaching from memory and simply recalling it both worked well, and about equally.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "From memory > from a script"
+        },
+        "close-up: a student reading from a sheet to a camera, looking bored, daylight"
+      ],
+      "start": 221.16,
+      "duration": 9.0
+    },
+    {
+      "text": "Their conclusion was that much of the power of teaching comes from pulling the ideas out of your own head.",
+      "visual": [
+        "detail: a single desk lamp glowing over an open blank notebook in a dark room, the warm light spreading across the page",
+        "close-up: a student with her eyes closed, recalling, daylight"
+      ],
+      "start": 230.16,
+      "duration": 7.66
+    },
+    {
+      "text": "Not every researcher agrees that's the whole story. Explaining may help in other ways too, and the studies are still small.",
+      "visual": [
+        "medium: two researchers debating in front of a whiteboard with abstract shapes, daylight"
+      ],
+      "on_screen": "Still debated",
+      "start": 237.82,
+      "duration": 8.27
+    },
+    {
+      "text": "But a 2019 review of many studies found a clear pattern. Preparing to teach helped a little. Preparing and then actually teaching helped more.",
+      "visual": [
+        {
+          "graphic": "steps",
+          "items": [
+            "Prepare to teach: a small boost",
+            "Prepare and actually teach: a bigger boost"
+          ]
+        },
+        "wide: a library reading room in afternoon light"
+      ],
+      "start": 246.09,
+      "duration": 12.33
+    },
+    {
+      "text": "Seneca was on to something. It isn't magic. When you teach, you have to remember it, organise it and fill the gaps. That's what builds it.",
+      "visual": [
+        "medium: [seneca] walking with [lucilius] under a colonnade, explaining with his hands, golden light"
+      ],
+      "world": "Ancient Rome, about 62 to 65 AD: marble architecture, cypress and olive trees, papyrus scrolls and wax tablets, small open clay oil lamps with a single bare flame, men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects",
+      "start": 258.42,
+      "duration": 12.16
+    },
+    {
+      "text": "Here's how to use it, even if you have nobody to teach.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Learn it by teaching it"
+        },
+        "medium: [learner] setting her phone on a small tripod at the kitchen table, warm light"
+      ],
+      "world": "Present day: a small apartment in the evening, warm lamp light, people in ordinary modern clothes; no readable text",
+      "chapter": "How to do it",
+      "start": 270.58,
+      "duration": 3.94
+    },
+    {
+      "text": "Step one. Study with a student in mind. Before you start, decide who you'll explain it to. A friend, a younger sibling, or a camera.",
+      "visual": [
+        {
+          "graphic": "steps",
+          "items": [
+            "Study as if you'll teach it",
+            "Close your notes",
+            "Teach it out loud",
+            "Mark where you got stuck",
+            "Fix the gaps, then teach again"
+          ]
+        },
+        "over-shoulder: [learner] reading her notes with a pen in hand, the page blurred, warm light"
+      ],
+      "start": 274.52,
+      "duration": 12.58
+    },
+    {
+      "text": "Step two. Close your notes. This is the part that matters most. Teaching from a script barely helped.",
+      "visual": [
+        "detail: a hand closing a notebook and pushing it aside, warm light"
+      ],
+      "start": 287.1,
+      "duration": 8.96
+    },
+    {
+      "text": "Step three. Teach it out loud, from the beginning, in plain words. Pretend your listener knows nothing.",
+      "visual": [
+        "medium: [learner] explaining to her phone camera, gesturing, kitchen light",
+        "close-up: [learner] mid-sentence, animated"
+      ],
+      "start": 296.06,
+      "duration": 8.5
+    },
+    {
+      "text": "Step four. Notice where you stop, wave your hands, or say 'basically'. Those are your gaps. Write them down.",
+      "visual": [
+        "detail: a hand pressing a blank yellow sticky note onto the page of an open notebook, warm light",
+        "detail: three sticky notes on a laptop lid, blank, warm light"
+      ],
+      "start": 304.56,
+      "duration": 10.2
+    },
+    {
+      "text": "Step five. Go back to your notes, fix only those gaps, and teach it again. A few days later, teach it one more time.",
+      "visual": [
+        "detail: yellow sticky notes pressed beside lines in an open notebook, morning light",
+        "wide: morning light on the kitchen table, the phone on its tripod ready again"
+      ],
+      "start": 314.76,
+      "duration": 10.24
+    },
+    {
+      "text": "Let's try it. Say you're learning how photosynthesis works for a biology exam. You read the chapter once, then press record.",
+      "visual": [
+        "detail: a finger tapping the red record button on a smartphone screen, the phone mounted on a small tripod, warm kitchen light"
+      ],
+      "start": 325.0,
+      "duration": 9.98
+    },
+    {
+      "text": "You explain that plants make food from sunlight, fine. You get to what happens to the water and the carbon dioxide, and you stall. That's the gap.",
+      "visual": [
+        "close-up: [learner] stopping mid-explanation, looking up, thinking"
+      ],
+      "start": 334.98,
+      "duration": 11.48
+    },
+    {
+      "text": "You reread just that part. You draw a quick sketch: sunlight in, water and carbon dioxide in, sugar and oxygen out.",
+      "visual": [
+        "detail: a hand drawing a simple leaf with arrows going in and out on paper, kitchen light"
+      ],
+      "start": 346.46,
+      "duration": 9.42
+    },
+    {
+      "text": "Then you teach it again, from the start. This time it flows. And now, it's yours.",
+      "visual": [
+        "close-up: [learner] explaining smoothly, smiling, kitchen light"
+      ],
+      "start": 355.88,
+      "duration": 8.32
+    },
+    {
+      "text": "To keep it going, I made a free planner that tells you when to teach each topic again. Link's first in the description.",
+      "visual": [
+        "detail: a printed weekly planner on a kitchen table beside a mug and a pen, morning light",
+        "detail: a pen ticking a box on a printed weekly planner, morning light"
+      ],
+      "on_screen": "Free planner: link in description",
+      "start": 364.2,
+      "duration": 7.5
+    },
+    {
+      "text": "A few tips from the research. Keep it low-stakes. Being nervous about teaching can get in the way of learning.",
+      "visual": [
+        "medium: [learner] laughing at herself after a mistake on camera, relaxed, warm light"
+      ],
+      "chapter": "Make it work",
+      "start": 371.7,
+      "duration": 6.94
+    },
+    {
+      "text": "Teach it simply, as if to a curious twelve-year-old. Plain words force you to understand it, not just repeat the textbook.",
+      "visual": [
+        "over-shoulder: [learner] explaining with her hands to a phone on a small tripod, warm light"
+      ],
+      "start": 378.64,
+      "duration": 8.6
+    },
+    {
+      "text": "No camera? Teach an empty chair, a pet, or a friend on a walk. Study groups work too, if everyone takes a turn teaching instead of just listening.",
+      "visual": [
+        "medium: [learner] alone at the kitchen table, talking to an empty wooden chair across from her, half laughing",
+        "wide: two friends walking in a park at dusk, one explaining with her hands"
+      ],
+      "start": 387.24,
+      "duration": 12.34
+    },
+    {
+      "text": "Draw while you explain if you can. Simple sketches and outlines help turn an explanation into real understanding.",
+      "visual": [
+        "detail: a hand sketching a simple diagram of boxes and arrows on paper while talking, warm light"
+      ],
+      "start": 399.58,
+      "duration": 9.3
+    },
+    {
+      "text": "And make sure what you're teaching is right. Teaching locks in what you say, mistakes included. Check your gaps against a good source.",
+      "visual": [
+        "detail: a finger running along a line of a textbook, the print blurred, lamp light"
+      ],
+      "start": 408.88,
+      "duration": 10.96
+    },
+    {
+      "text": "Seneca's letters were meant for one friend. Two thousand years later, they're still teaching people around the world.",
+      "visual": [
+        "wide: [seneca] on a villa terrace at sunset, looking out over the hills",
+        "close-up: [lucilius] smiling as he rolls up a letter, golden light"
+      ],
+      "world": "Ancient Rome, about 62 to 65 AD: marble architecture, cypress and olive trees, papyrus scrolls and wax tablets, small open clay oil lamps with a single bare flame, men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects",
+      "chapter": "The answer",
+      "start": 419.84,
+      "duration": 9.42
+    },
+    {
+      "text": "He was right about this one. The fastest way to really learn something is to try to give it away.",
+      "visual": [
+        "silhouette: two toga-clad silhouettes, pure black, faces completely dark, walking side by side through an empty colonnade, a blazing golden sunset directly behind them"
+      ],
+      "start": 429.26,
+      "duration": 7.3
+    },
+    {
+      "text": "Pick one topic you studied this week, close your notes, and teach it to your phone for three minutes. Then watch it back and find your gaps.",
+      "visual": [
+        "over-shoulder: [learner] holding her phone, watching her own recording play on its screen, a small smile, kitchen light"
+      ],
+      "world": "Present day: a small apartment in the evening, warm lamp light, people in ordinary modern clothes; no readable text",
+      "start": 436.56,
+      "duration": 11.14
+    },
+    {
+      "text": "And if you want to learn how to ask the questions that make you think, the man who never gave answers, Socrates, is next.",
+      "visual": [
+        "wide: an old Greek philosopher in a plain robe talking with young men in a sunlit Athenian marketplace"
+      ],
+      "world": "Ancient Athens, about 400 BC: stone architecture, men in plain wool robes and sandals; no modern objects",
+      "start": 447.7,
+      "duration": 9.515
+    }
+  ],
+  "title_choice_reason": "Picked from research (owner asked Claude to decide): 30-50 characters, main search keyword early, curiosity or warning frame, no ALL CAPS.",
+  "hook_chosen": "You understood it while reading. Then someone asked you to explain it, and you couldn't.",
+  "word_timing": "measured",
+  "voice_match": 0.986,
+  "narration_seconds": 457.21,
+  "final_seconds": 457.21,
+  "music_track": "inspiring.mp3",
+  "review_notes": "Approved by owner 18 Dec 2026 (\"I like the video. It's good.\"). Thumbnail delegated: HIS ONE STUDY TIP.",
+  "youtube_id": "u4Sz4jfd_qE",
+  "held_reason": "Held 19 Dec 2026 by owner until channel verification; set back to private, unscheduled.",
+  "old_youtube_id": "5ycxGzaInC4",
+  "publish_at": "2026-12-27T15:00:00Z",
+  "channel_id": "UCz9Ahuyfn3Vfoe791i4SbiQ"
+}

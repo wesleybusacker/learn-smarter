@@ -1,9 +1,8 @@
 ---
-description: Upload approved videos as private and schedule them
+description: Upload approved videos as private, schedule them, and prove they're ready
 ---
-For each video with status `approved` (oldest first), run `python -m pipeline.upload <slug>` (add `--at "YYYY-MM-DD HH:MM"` if the owner gave a time). $ARGUMENTS
+Read docs/go-live.md and docs/upload-zapier.md first. For each video with status `approved` (oldest first): upload it private through the Zapier route, or have the owner drag the file into Studio when that route is blocked, and schedule it for the slot in script.json's `publish_at` (or the time the owner gave). $ARGUMENTS
 
-Report for each: title, YouTube link, scheduled local time. Then give the owner the manual steps the API can't do:
-- Long video: pin a comment with the offer link (the text is printed by the upload step), add end screens, and check the chapters.
-- Short: set "Related video" to its parent long video in YouTube Studio.
-If the upload output says YouTube kept the video private without a schedule, tell the owner to schedule it in YouTube Studio and point them to the README section on API verification. Never upload a video that is not `approved`.
+Then do everything under "Before the publish time" in docs/go-live.md and run `python -m pipeline.golive <slug> readback.json`.
+
+Report one line per video: title, link, local publish time, and PASS, or exactly what is still missing and who has to do it. Never write "ready" without a PASS. Never upload a video that isn't `approved`.

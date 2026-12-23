@@ -1,0 +1,201 @@
+{
+  "slug": "short-reread-flip",
+  "format": "short",
+  "series": "60-Second Method",
+  "parent": "china-exam-testing",
+  "title": "Rereading Feels Like Learning. A Week Later, It Isn't",
+  "hook_options": [
+    "Rereading feels like learning. Science tested that feeling.",
+    "The rereaders were winning. A week later, everything flipped.",
+    "Read it fourteen times, or once and test yourself?"
+  ],
+  "title_options": [
+    "Rereading Feels Like Learning. A Week Later, It Isn't",
+    "Why Rereading Fails (The 2006 Experiment)",
+    "Stop Rereading Your Notes"
+  ],
+  "description": "From the full video on China's imperial exams and the science of testing yourself.",
+  "tags": [
+    "active recall",
+    "testing effect",
+    "study tips",
+    "rereading",
+    "how to study"
+  ],
+  "status": "rendered",
+  "world": "Imperial China, late Qing dynasty, 1800s: grey brick and dark wood buildings, people in plain cotton robes, men with long braided queues, oil lamps, ink and brushes; no modern objects, no readable writing",
+  "cast": {
+    "candidate": "a Chinese exam candidate in his mid-20s, thin face, tired dark eyes, a long black braided queue, a plain blue-grey cotton scholar's robe",
+    "boy": "a seven-year-old Chinese village boy with a shaved forehead and a short braided queue, round face, plain brown cotton robe",
+    "student": "a modern university student of about 20, East Asian, short messy black hair, a grey hoodie, silver wristwatch"
+  },
+  "music": "suspense",
+  "footage_source": "ai",
+  "ai_realistic": true,
+  "sources": [
+    {
+      "title": "Roediger & Karpicke (2006), Psychological Science: Test-enhanced learning (Washington University summary)",
+      "url": "https://source.washu.edu/2006/03/repeated-testtaking-better-for-retention-than-repeated-studying-research-shows/"
+    },
+    {
+      "title": "Roediger & Karpicke (2006), PubMed abstract",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16507066/"
+    }
+  ],
+  "cut": [
+    {
+      "seg": 22
+    },
+    {
+      "seg": 23
+    },
+    {
+      "seg": 24
+    },
+    {
+      "seg": 25
+    },
+    {
+      "seg": 26
+    },
+    {
+      "seg": 27
+    },
+    {
+      "seg": 28
+    },
+    {
+      "seg": 29
+    },
+    {
+      "seg": 30,
+      "on_screen": "How to do it: linked video"
+    }
+  ],
+  "segments": [
+    {
+      "text": "Rereading. It feels like learning. The words get familiar. But in 2006, two psychologists tested that feeling.",
+      "visual": [
+        "close-up: [student] scrolling the same notes again and again, lamp light",
+        "wide: a university psychology lab with simple desks, daylight"
+      ],
+      "start": 0.0,
+      "duration": 12.68
+    },
+    {
+      "text": "Henry Roediger and Jeffrey Karpicke gave students a short passage to learn.",
+      "visual": [
+        "medium: students at desks reading a single page each in a quiet testing room, daylight",
+        "detail: a single printed page with blurred unreadable text on a desk, soft light"
+      ],
+      "start": 12.68,
+      "duration": 6.2
+    },
+    {
+      "text": "One group read it again and again. About fourteen times in total.",
+      "visual": [
+        {
+          "graphic": "steps",
+          "items": [
+            "Group A: read, read, read, read",
+            "Group B: read once, then test yourself"
+          ]
+        },
+        "detail: a finger tracing lines of blurred printed text on a single page under a desk lamp, again and again"
+      ],
+      "start": 18.88,
+      "duration": 5.44
+    },
+    {
+      "text": "The other group studied it once. Then they closed the page and wrote down everything they could remember, three times over. No hints. No answers.",
+      "visual": [
+        "detail: a printed page lying face down on a desk beside a blank sheet being filled with handwriting, daylight",
+        "close-up: a pen writing quickly on blank paper, daylight"
+      ],
+      "start": 24.32,
+      "duration": 12.14
+    },
+    {
+      "text": "Five minutes later, the rereaders were ahead. Eighty-three percent against seventy-one.",
+      "visual": [
+        {
+          "graphic": "bars",
+          "items": [
+            [
+              "Reread",
+              83
+            ],
+            [
+              "Tested",
+              71
+            ]
+          ],
+          "title": "Recall after 5 minutes (%)"
+        }
+      ],
+      "start": 36.46,
+      "duration": 7.86
+    },
+    {
+      "text": "And they felt confident. They were sure they knew it.",
+      "visual": [
+        "close-up: a student leaning back in a chair, relaxed and smiling, daylight"
+      ],
+      "start": 44.32,
+      "duration": 4.0
+    },
+    {
+      "text": "But a week later, everything flipped.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "One week later"
+        },
+        "wide: a calendar-free empty testing room in late afternoon light"
+      ],
+      "start": 48.32,
+      "duration": 3.62
+    },
+    {
+      "text": "The rereaders remembered forty percent. The students who had tested themselves remembered sixty-one.",
+      "visual": [
+        {
+          "graphic": "bars",
+          "items": [
+            [
+              "Reread",
+              40
+            ],
+            [
+              "Tested",
+              61
+            ]
+          ],
+          "title": "Recall after 1 week (%)"
+        }
+      ],
+      "start": 51.94,
+      "duration": 7.38
+    },
+    {
+      "text": "Less reading. More remembering. Much more left a week later.",
+      "visual": [
+        "close-up: [student] smiling quietly as he finishes writing, daylight"
+      ],
+      "on_screen": "How to do it: linked video",
+      "start": 59.32,
+      "duration": 6.215
+    }
+  ],
+  "voice_match": 0.922,
+  "narration_seconds": 65.54,
+  "final_seconds": 65.53,
+  "music_track": "suspense.mp3",
+  "youtube_id": "NH4wjE52G4Y",
+  "held_reason": "Held 19 Dec 2026 by owner until channel verification; set back to private, unscheduled.",
+  "old_youtube_id": "N_Ek7HENsQU",
+  "publish_at": "2026-12-28T16:00:00Z",
+  "channel_id": "UCz9Ahuyfn3Vfoe791i4SbiQ",
+  "voice": {},
+  "word_timing": "measured"
+}

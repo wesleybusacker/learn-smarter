@@ -12,3 +12,7 @@ content/videos/*/final.mp4
 content/videos/*/preview.jpg
 data/trends/*.csv
 data/stats/*.csv
+content/videos/*/thumbnails/
+content/videos/*/footage_zimage/
+content/videos/*/footage_zimage_*/
+content/videos/*/footage_v1/

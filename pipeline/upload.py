@@ -18,19 +18,23 @@ from .common import all_specs, config, load_spec, offer_link, products, save_spe
 DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 
 
-def offer_line(spec: dict) -> str:
-    p = products().get(spec.get("offer") or "")
+def offer_line(spec: dict, field: str = "offer") -> str:
+    p = products().get(spec.get(field) or "")
     if not p or not p.get("url"):
         return ""
-    label = "Free" if p.get("kind") == "free" else "Get"
-    return f"{label} {p['name']}: {offer_link(p, spec['slug'])}"
+    if p.get("kind") == "free":
+        return f"Free {p['name']}: {offer_link(p, spec['slug'])}"
+    price = f" (${p['price_usd']})" if p.get("price_usd") else ""
+    return f"{p['name']}{price}, the full system: {offer_link(p, spec['slug'])}"
 
 
 def build_description(spec: dict, cfg: dict) -> str:
     parts = []
     line = offer_line(spec)
     if line and spec.get("format") == "long":
-        parts.append(line)  # first line: it shows above "...more"
+        # paid follow-up on the line under the free offer; every long video carries it unless it names another
+        second = offer_line({"offer_2": "exam-revision-system", **spec}, "offer_2")
+        parts.append(line + ("\n" + second if second else ""))  # first lines: they show above "...more"
     parts.append(spec.get("description", "").strip())
     if spec.get("chapters"):
         parts.append("\n".join(f"{c['time']} {c['title']}" for c in spec["chapters"]))
@@ -39,8 +43,16 @@ def build_description(spec: dict, cfg: dict) -> str:
         parts.append("Research and sources:\n" + "\n".join(f"- {s.get('title', '')} {s.get('url', '')}".strip() for s in sources))
     if spec.get("affiliate_links"):
         parts.append("\n".join(spec["affiliate_links"]) + "\n" + cfg["description"]["affiliate_note"])
-    if spec.get("footage_credits"):
-        parts.append("Footage: Pixabay (" + "; ".join(spec["footage_credits"]) + ")")
+    credits = spec.get("footage_credits")
+    if isinstance(credits, dict) and spec.get("cut"):  # a Short credits only the parent's pictures it shows
+        used = {f"seg_{c['seg']:02d}" for c in spec["cut"]}
+        credits = {k: v for k, v in credits.items() if k[:6] in used}
+    if isinstance(credits, dict) and credits:  # Wikimedia Commons pictures: name, author and licence each
+        parts.append("Historical images:\n" + "\n".join(f"- {c}" for c in dict.fromkeys(credits.values())))
+    elif credits:
+        parts.append("Footage: Pixabay (" + "; ".join(credits) + ")")
+    if spec.get("footage_source") == "ai" or spec.get("ai_realistic"):
+        parts.append("Scenes of the past are AI-generated illustrations, not real photographs.")
     parts.append(cfg["description"]["footer"].strip())
     if spec.get("format", "short") == "short":
         parts.append("#shorts")
@@ -119,6 +131,14 @@ def upload(slug: str, at: str | None = None, private_only: bool = False) -> None
             print(f"  uploaded {int(progress.progress() * 100)}%")
 
     spec["youtube_id"] = response["id"]
+    pick = spec.get("thumbnail", {}).get("chosen")  # the owner's pick at /review, e.g. 2
+    thumb = video_dir(slug) / "thumbnails" / f"thumb_{pick}.jpg" if pick else None
+    if thumb and thumb.exists():
+        try:
+            yt.thumbnails().set(videoId=response["id"], media_body=MediaFileUpload(str(thumb))).execute()
+            print(f"  thumbnail {pick} set")
+        except Exception as exc:  # custom thumbnails need a phone-verified channel
+            print(f"  thumbnail not set ({exc}); upload {thumb} in YouTube Studio")
     spec["status"] = "scheduled" if publish_at else "uploaded-private"
     spec["publish_at"] = publish_at.isoformat() if publish_at else None
     save_spec(slug, spec)

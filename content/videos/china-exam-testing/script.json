@@ -1,0 +1,867 @@
+{
+  "slug": "china-exam-testing",
+  "format": "long",
+  "series": "Ancient Method, Modern Proof",
+  "parent": null,
+  "title": "Stop Rereading Your Notes. Do This Instead",
+  "hook_options": [
+    "Twenty thousand men, locked in brick cells for three days. One wrong character meant failure.",
+    "To pass this exam, boys memorised 431,000 characters. Most still failed.",
+    "Rereading your notes feels like studying. A 2006 experiment showed it's the weaker way.",
+    "The hardest exam in history had a one percent pass rate. Here's how science says to study for it.",
+    "Students who read less remembered more a week later. Here's the experiment."
+  ],
+  "hook_reasons": [
+    "Big visual scene plus stakes; the exam cells are a striking image no other study channel shows.",
+    "One huge number; makes the viewer ask how anyone could do it.",
+    "Talks straight to the viewer's habit; strongest for search traffic about studying.",
+    "Pass rate as the hook; pairs well with a thumbnail of the cells.",
+    "Counter-intuitive result first; good for viewers who know study tips already."
+  ],
+  "title_options": [
+    "The Exam That Ran China for 1,300 Years",
+    "Why Rereading Your Notes Doesn't Work (A 1,300-Year-Old Exam Explains)",
+    "They Memorised 431,000 Characters for One Exam",
+    "Stop Rereading. Do This Instead (Science Explains)",
+    "The Hardest Exam in History, and What It Teaches Us About Studying"
+  ],
+  "title_reasons": [
+    "Story plus promise; matches the series format.",
+    "Leads with the viewer's problem; best for search.",
+    "Pure shock number; strongest curiosity, weakest for search.",
+    "Direct advice; very searchable, less unique.",
+    "Story-first, broad appeal."
+  ],
+  "description": "For 1,300 years, China's imperial exams locked candidates in tiny cells and failed most of them. This video tells that story, then shows the 2006 experiment that found testing yourself beats rereading a week later, and how to do it tonight with nothing but a blank page.",
+  "chapters": [
+    {
+      "time": "0:00",
+      "title": "The exam"
+    },
+    {
+      "time": "0:50",
+      "title": "Years of memorising"
+    },
+    {
+      "time": "3:08",
+      "title": "The experiment"
+    },
+    {
+      "time": "4:41",
+      "title": "What the research says"
+    },
+    {
+      "time": "5:07",
+      "title": "Why it works"
+    },
+    {
+      "time": "5:32",
+      "title": "How to do it"
+    },
+    {
+      "time": "7:12",
+      "title": "The honest part"
+    },
+    {
+      "time": "7:42",
+      "title": "The answer"
+    }
+  ],
+  "tags": [
+    "practice testing",
+    "active recall",
+    "how to study",
+    "rereading",
+    "imperial examination",
+    "ancient china",
+    "study tips",
+    "testing effect"
+  ],
+  "offer": "forgetting-curve-planner",
+  "status": "scheduled",
+  "ai_realistic": true,
+  "footage_source": "ai",
+  "music": "suspense",
+  "world": "Imperial China, late Qing dynasty, 1800s: grey brick and dark wood buildings, people in plain cotton robes, men with long braided queues, oil lamps, ink and brushes; no modern objects, no readable writing",
+  "cast": {
+    "candidate": "a Chinese exam candidate in his mid-20s, thin face, tired dark eyes, a long black braided queue, a plain blue-grey cotton scholar's robe",
+    "boy": "a seven-year-old Chinese village boy with a shaved forehead and a short braided queue, round face, plain brown cotton robe",
+    "student": "a modern university student of about 20, East Asian, short messy black hair, a grey hoodie, silver wristwatch"
+  },
+  "thumbnail": {
+    "scene": "aerial: endless rows of tiny brick exam cells in a vast walled compound at dawn, mist, a single candidate visible in one lit cell",
+    "text_options": [
+      "1% PASSED",
+      "431,000 CHARACTERS",
+      "STOP REREADING"
+    ],
+    "text_side": "right",
+    "chosen": "thumb_1.jpg"
+  },
+  "sources": [
+    {
+      "title": "Imperial examination: history, exam sessions, pass rates (Wikipedia, with cited scholarship)",
+      "url": "https://en.wikipedia.org/wiki/Imperial_examination"
+    },
+    {
+      "title": "Jiangnan Examination Hall: 20,644 cells (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Jiangnan_Examination_Hall"
+    },
+    {
+      "title": "Facts and Details: Chinese imperial examination system (Fairbank on 200 characters a day, 431,000 characters)",
+      "url": "https://factsanddetails.com/china/cat2/4sub9/entry-5385.html"
+    },
+    {
+      "title": "South China Morning Post: how students cheated in the imperial exams",
+      "url": "https://www.scmp.com/news/china/society/article/2088423/how-students-cheated-exams-get-chinas-imperial-civil-service"
+    },
+    {
+      "title": "Roediger & Karpicke (2006), Psychological Science: Test-enhanced learning (Washington University summary)",
+      "url": "https://source.washu.edu/2006/03/repeated-testtaking-better-for-retention-than-repeated-studying-research-shows/"
+    },
+    {
+      "title": "Roediger & Karpicke (2006), PubMed abstract",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16507066/"
+    },
+    {
+      "title": "Dunlosky et al. (2013): Which study strategies make the grade? (Association for Psychological Science)",
+      "url": "https://www.psychologicalscience.org/news/releases/which-study-strategies-make-the-grade.html"
+    }
+  ],
+  "segments": [
+    {
+      "text": "Twenty thousand men, locked in brick cells for three days. One wrong character meant failure.",
+      "visual": [
+        "aerial: endless rows of tiny brick exam cells inside a vast walled compound at dawn, mist, thousands of candidates",
+        "close-up: [candidate] in a cramped brick cell writing with a brush by oil-lamp light, sweat on his brow"
+      ],
+      "world": "Imperial China, late Qing dynasty, 1800s: grey brick and dark wood buildings, people in plain cotton robes, men with long braided queues, oil lamps, ink and brushes; no modern objects, no readable writing",
+      "chapter": "The exam",
+      "start": 0.0,
+      "duration": 10.3
+    },
+    {
+      "text": "This was China's imperial examination. For about thirteen hundred years, it decided who would help run an empire.",
+      "visual": [
+        {
+          "graphic": "number",
+          "value": "1,300",
+          "label": "years of imperial exams, 605 to 1905"
+        },
+        "wide: the great gate of the Jiangnan examination compound with crowds of candidates waiting outside, morning light"
+      ],
+      "start": 10.3,
+      "duration": 10.68
+    },
+    {
+      "text": "And to pass it, you had to memorise hundreds of thousands of characters, word for word.",
+      "visual": [
+        "detail: tall stacks of bound books with blank covers on a wooden shelf, lamplight",
+        "close-up: [candidate] whispering lines to himself with his eyes closed, lamp light"
+      ],
+      "start": 20.98,
+      "duration": 7.32
+    },
+    {
+      "text": "So here's the question. If your whole future depended on remembering, how would you study?",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "How would you study?"
+        },
+        "medium: [student] at a desk at night surrounded by open notebooks, tired eyes, desk lamp"
+      ],
+      "world": "Present day: a student's home in the evening, people in ordinary modern clothes, warm lamp light; no readable text",
+      "start": 28.3,
+      "duration": 7.94
+    },
+    {
+      "text": "Most people say the same thing. Read it again. And again. Science rates it one of the weakest ways to study. Here's what works instead, and the experiment that proved it.",
+      "visual": [
+        "close-up: [student] slumped over highlighted notes, chin on his hand, heavy-lidded, lamp light",
+        "stock: clock ticking night"
+      ],
+      "start": 36.24,
+      "duration": 14.24
+    },
+    {
+      "text": "Picture a boy in a village school, seven years old. His lessons have already begun.",
+      "visual": [
+        "wide: a village schoolroom with paper windows, boys at low wooden desks, morning light",
+        "close-up: [boy] at a low desk with a brush, serious face, soft window light"
+      ],
+      "world": "Imperial China, 1800s: a village, wooden buildings with paper windows, people in plain cotton robes; no readable writing, no modern objects",
+      "chapter": "Years of memorising",
+      "start": 50.48,
+      "duration": 7.46
+    },
+    {
+      "text": "According to the historian John Fairbank, a boy like this memorised about two hundred characters a day.",
+      "visual": [
+        {
+          "graphic": "number",
+          "value": "200",
+          "label": "characters a day"
+        },
+        "medium: [boy] reciting aloud in front of a teacher in a dark robe, window light"
+      ],
+      "start": 57.94,
+      "duration": 7.5
+    },
+    {
+      "text": "For around six years. Until he had the Four Books and Five Classics by heart. Over four hundred thousand characters.",
+      "visual": [
+        {
+          "graphic": "number",
+          "value": "431,000",
+          "label": "characters, memorised by heart"
+        },
+        "detail: rows of old bound books on a shelf with blank spines, warm light"
+      ],
+      "start": 65.44,
+      "duration": 10.36
+    },
+    {
+      "text": "Then came the essays, the poetry and the history. Many candidates sat the exams into their thirties.",
+      "visual": [
+        "medium: [candidate] as a young man studying late at night by an oil lamp, books around him",
+        "wide: a quiet courtyard at night, one window glowing with lamplight"
+      ],
+      "start": 75.8,
+      "duration": 9.24
+    },
+    {
+      "text": "And the competition kept growing. Under the Song dynasty, the number of candidates rose from under thirty thousand to around four hundred thousand.",
+      "visual": [
+        {
+          "graphic": "bars",
+          "items": [
+            [
+              "Early Song",
+              30
+            ],
+            [
+              "Later Song",
+              400
+            ]
+          ],
+          "title": "Candidates, in thousands"
+        },
+        "wide: a crowded road of young scholars in robes walking toward a walled city, dust and morning sun"
+      ],
+      "start": 85.04,
+      "duration": 10.72
+    },
+    {
+      "text": "In some places, the odds of passing fell to about one in three hundred and thirty.",
+      "visual": [
+        {
+          "graphic": "number",
+          "value": "1 in 333",
+          "label": "odds in some Song prefectures"
+        },
+        "close-up: [candidate] staring at a candle flame late at night, worried, lamplight"
+      ],
+      "start": 95.76,
+      "duration": 6.76
+    },
+    {
+      "text": "The essays had strict forms too. The famous eight-legged essay had eight fixed parts and ran to about six or seven hundred characters.",
+      "visual": [
+        {
+          "graphic": "steps",
+          "items": [
+            "Eight fixed parts",
+            "550 to 700 characters",
+            "Exact quotations"
+          ]
+        },
+        "detail: a brush writing neat columns of ink characters on a long paper scroll, too small to read, lamp light"
+      ],
+      "start": 102.52,
+      "duration": 11.06
+    },
+    {
+      "text": "Exact quotations were required. Misquote a single character, and you failed.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "One wrong character = fail"
+        },
+        "close-up: [candidate]'s hand holding an ink brush just above a sheet of paper, lamp light"
+      ],
+      "start": 113.58,
+      "duration": 6.68
+    },
+    {
+      "text": "Exam day arrived. Candidates were searched at the gate. Some had tried to smuggle in hidden notes.",
+      "visual": [
+        "wide: guards searching candidates at a stone gate, robes opened, crowds waiting, early morning",
+        "detail: a tiny book smaller than a matchbox resting in an open palm, soft light"
+      ],
+      "world": "Imperial China, late Qing dynasty, 1800s: grey brick and dark wood buildings, people in plain cotton robes, men with long braided queues, oil lamps, ink and brushes; no modern objects, no readable writing",
+      "start": 120.26,
+      "duration": 7.22
+    },
+    {
+      "text": "Some sewed miniature books into their shoes. Others wore shirts covered in tiny handwritten classics under their robes.",
+      "visual": [
+        "detail: a cotton undershirt covered in rows of tiny ink characters, soft light, the characters too small to read",
+        "close-up: a guard pulling a tiny book out of a cloth shoe, lamplight"
+      ],
+      "start": 127.48,
+      "duration": 8.38
+    },
+    {
+      "text": "Then they were sealed into their cells. Two wooden boards. One for a desk, one for a seat and a bed.",
+      "visual": [
+        "medium: [candidate] squeezing into a narrow brick cell with two wooden boards, a small clay oil lamp and a glazed earthenware water jar",
+        "low-angle: a long empty corridor of cells at dusk, lamps beginning to glow"
+      ],
+      "start": 135.86,
+      "duration": 9.34
+    },
+    {
+      "text": "The great exam hall in Nanjing grew to more than twenty thousand of these cells.",
+      "visual": [
+        {
+          "graphic": "number",
+          "value": "20,644",
+          "label": "exam cells in Nanjing's hall"
+        },
+        "aerial: rows of exam cells stretching to the horizon at sunset, golden light"
+      ],
+      "start": 145.2,
+      "duration": 6.98
+    },
+    {
+      "text": "Each session lasted up to three days and two nights. There were three sessions.",
+      "visual": [
+        "close-up: [candidate] asleep slumped over his board in the cell, oil lamp burning low, night",
+        "medium: [candidate] at dawn, tired, grinding ink on an ink stone"
+      ],
+      "start": 152.18,
+      "duration": 6.14
+    },
+    {
+      "text": "At the provincial level, roughly one in a hundred passed.",
+      "visual": [
+        {
+          "graphic": "bars",
+          "items": [
+            [
+              "Passed",
+              1
+            ],
+            [
+              "Failed",
+              99
+            ]
+          ],
+          "title": "Provincial exam, roughly"
+        },
+        "wide: seen from behind, a crowd of candidates in robes pressing toward a long paper notice on a brick wall, morning"
+      ],
+      "start": 158.32,
+      "duration": 4.86
+    },
+    {
+      "text": "In Beijing in 1889, more than fourteen thousand men sat one exam. Only a little over three hundred passed.",
+      "visual": [
+        {
+          "graphic": "number",
+          "value": "300 of 14,000",
+          "label": "passed in Beijing, 1889"
+        },
+        "wide: a vast crowd of candidates in robes outside a city gate, grey morning light"
+      ],
+      "start": 163.18,
+      "duration": 10.46
+    },
+    {
+      "text": "The men who finally made it were, on average, a little over thirty years old.",
+      "visual": [
+        "medium: [candidate] older now, with lines on his face, bowing as he receives an official scroll, warm hall light"
+      ],
+      "start": 173.64,
+      "duration": 5.8
+    },
+    {
+      "text": "Those who failed went home, and started again. Rereading the same books for another three years.",
+      "visual": [
+        "medium: [candidate] walking home alone along a muddy country road in the rain, head down",
+        "close-up: [candidate] opening a worn book again at his desk, lamp light, weary"
+      ],
+      "start": 179.44,
+      "duration": 9.52
+    },
+    {
+      "text": "Rereading. It feels like learning. The words get familiar. But in 2006, two psychologists tested that feeling.",
+      "visual": [
+        "close-up: [student] scrolling the same notes again and again, lamp light",
+        "wide: a university psychology lab with simple desks, daylight"
+      ],
+      "world": "Present day, 2000s United States: a university campus, students in casual clothes, natural light; no readable text",
+      "chapter": "The experiment",
+      "start": 188.96,
+      "duration": 10.28
+    },
+    {
+      "text": "Henry Roediger and Jeffrey Karpicke gave students a short passage to learn.",
+      "visual": [
+        "medium: students at desks reading a single page each in a quiet testing room, daylight",
+        "detail: a single printed page with blurred unreadable text on a desk, soft light"
+      ],
+      "start": 199.24,
+      "duration": 5.18
+    },
+    {
+      "text": "One group read it again and again. About fourteen times in total.",
+      "visual": [
+        {
+          "graphic": "steps",
+          "items": [
+            "Group A: read, read, read, read",
+            "Group B: read once, then test yourself"
+          ]
+        },
+        "detail: a finger tracing lines of blurred printed text on a single page under a desk lamp, again and again"
+      ],
+      "start": 204.42,
+      "duration": 5.46
+    },
+    {
+      "text": "The other group read it just once. Then they closed the page and wrote down everything they could remember, three times over. No hints. No answers.",
+      "visual": [
+        "detail: a printed page lying face down on a desk beside a blank sheet being filled with handwriting, daylight",
+        "close-up: a pen writing quickly on blank paper, daylight"
+      ],
+      "start": 209.88,
+      "duration": 10.74
+    },
+    {
+      "text": "Five minutes later, the rereaders were ahead. Eighty-three percent against seventy-one.",
+      "visual": [
+        {
+          "graphic": "bars",
+          "items": [
+            [
+              "Reread",
+              83
+            ],
+            [
+              "Tested",
+              71
+            ]
+          ],
+          "title": "Recall after 5 minutes (%)"
+        }
+      ],
+      "start": 220.62,
+      "duration": 8.4
+    },
+    {
+      "text": "And they felt confident. They were sure they knew it.",
+      "visual": [
+        "close-up: a student leaning back in a chair, relaxed and smiling, daylight"
+      ],
+      "start": 229.02,
+      "duration": 4.12
+    },
+    {
+      "text": "But a week later, everything flipped.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "One week later"
+        },
+        "wide: a calendar-free empty testing room in late afternoon light"
+      ],
+      "start": 233.14,
+      "duration": 4.22
+    },
+    {
+      "text": "The rereaders remembered forty percent. The students who had tested themselves remembered sixty-one.",
+      "visual": [
+        {
+          "graphic": "bars",
+          "items": [
+            [
+              "Reread",
+              40
+            ],
+            [
+              "Tested",
+              61
+            ]
+          ],
+          "title": "Recall after 1 week (%)"
+        }
+      ],
+      "start": 237.36,
+      "duration": 7.76
+    },
+    {
+      "text": "Less reading. More remembering. Much more left a week later.",
+      "visual": [
+        "close-up: [student] smiling quietly as he finishes writing, daylight"
+      ],
+      "start": 245.12,
+      "duration": 6.46
+    },
+    {
+      "text": "Look at those numbers again. They explain something every student has felt.",
+      "visual": [
+        {
+          "graphic": "bars",
+          "items": [
+            [
+              "Reread, 5 min",
+              83
+            ],
+            [
+              "Tested, 5 min",
+              71
+            ],
+            [
+              "Reread, 1 week",
+              40
+            ],
+            [
+              "Tested, 1 week",
+              61
+            ]
+          ],
+          "title": "Recall (%)"
+        }
+      ],
+      "start": 251.58,
+      "duration": 6.2
+    },
+    {
+      "text": "Cram the night before by rereading, and you might do fine the next morning.",
+      "visual": [
+        "wide: [student] alone at a cluttered home desk at 2 AM, surrounded by open notes and empty mugs, one lamp in a dark room",
+        "over-shoulder: [student] seen from behind walking into a large bright exam hall in the morning, rows of desks ahead"
+      ],
+      "start": 257.78,
+      "duration": 5.6
+    },
+    {
+      "text": "But a week later, most of it is gone. And the next exam, or the job that needs it, is always further away than tomorrow.",
+      "visual": [
+        "close-up: [student] staring blankly at a question in a later exam, cold light",
+        "detail: footprints fading in wet sand as the tide comes in, soft light"
+      ],
+      "start": 263.38,
+      "duration": 10.02
+    },
+    {
+      "text": "The students who tested themselves gave up a little on day one, and kept far more for the long run.",
+      "visual": [
+        "wide: [student] walking calmly out of a library into sunlight, bag over shoulder"
+      ],
+      "start": 273.4,
+      "duration": 8.06
+    },
+    {
+      "text": "In 2013, John Dunlosky and his team reviewed hundreds of studies on ten popular study techniques.",
+      "visual": [
+        {
+          "graphic": "number",
+          "value": "10",
+          "label": "study techniques, rated"
+        },
+        "wide: a university library with long tables and stacks, evening lamps"
+      ],
+      "chapter": "What the research says",
+      "start": 281.46,
+      "duration": 8.36
+    },
+    {
+      "text": "Only two earned their top rating. Practice testing was one of them. The other was spreading your study out over time.",
+      "visual": [
+        {
+          "graphic": "steps",
+          "items": [
+            "Practice testing: top rating",
+            "Spacing it out: top rating",
+            "Rereading: low",
+            "Highlighting: low"
+          ]
+        }
+      ],
+      "start": 289.82,
+      "duration": 10.72
+    },
+    {
+      "text": "Rereading and highlighting, the two things most students do, were rated low.",
+      "visual": [
+        "detail: a page covered in bright yellow highlighter, lamp light",
+        "detail: a hand holding a page striped with yellow highlighter, the lines too blurred to read, lamp light"
+      ],
+      "world": "Present day: a student's home in the evening, people in ordinary modern clothes, warm lamp light; no readable text",
+      "start": 300.54,
+      "duration": 6.46
+    },
+    {
+      "text": "Why? When you reread, the answer is right in front of you. Your brain recognises it, and mistakes that for knowing it.",
+      "visual": [
+        "detail: an open textbook with every line highlighted, pages fanning slightly under a desk lamp",
+        "detail: a printed worksheet with each answer written right below its question, lamp light, the text blurred"
+      ],
+      "chapter": "Why it works",
+      "start": 307.0,
+      "duration": 9.68
+    },
+    {
+      "text": "When you test yourself, you have to pull the answer out of memory. And each time you pull it out, the path to it gets easier to find.",
+      "visual": [
+        "medium: [student] alone in his room, notebook closed on his lap, eyes on the ceiling, trying to remember",
+        "detail: a narrow forest path becoming clearer and wider with each pass, morning light"
+      ],
+      "start": 316.68,
+      "duration": 11.2
+    },
+    {
+      "text": "It also shows you what you don't know, before the exam does.",
+      "visual": [
+        "close-up: [student] frowning at a blank space on his page, pen in hand, lamp light"
+      ],
+      "start": 327.88,
+      "duration": 4.86
+    },
+    {
+      "text": "Here's how to use it tonight. No special tools needed.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Test yourself: 4 steps"
+        },
+        "detail: a tidy home desk at night with one closed notebook and one blank sheet of paper under a lamp"
+      ],
+      "chapter": "How to do it",
+      "start": 332.74,
+      "duration": 4.2
+    },
+    {
+      "text": "Step one. Read your notes once, carefully. Once.",
+      "visual": [
+        {
+          "graphic": "steps",
+          "items": [
+            "Read once",
+            "Close it and write it all down",
+            "Check and fix the gaps",
+            "Test again in a few days"
+          ]
+        },
+        "detail: a hand resting on an open notebook, reading slowly by lamp light, the writing blurred"
+      ],
+      "start": 336.94,
+      "duration": 5.46
+    },
+    {
+      "text": "Step two. Close them. On a blank page, write down everything you remember. Or say it out loud, as if explaining it to a friend.",
+      "visual": [
+        "detail: a closed notebook face down beside a blank sheet filling with handwriting, a pen moving fast, lamp light",
+        "medium: [student] alone in his bedroom pacing, explaining something out loud to an empty chair, hands moving"
+      ],
+      "start": 342.4,
+      "duration": 9.82
+    },
+    {
+      "text": "It will feel hard. That's the point. The struggle is the part that builds the memory.",
+      "visual": [
+        "close-up: [student] pausing, pen in mouth, thinking hard, lamp light"
+      ],
+      "on_screen": "Hard = working",
+      "start": 352.22,
+      "duration": 8.3
+    },
+    {
+      "text": "Step three. Open your notes and check. Fix what you missed, in a different colour.",
+      "visual": [
+        "detail: a red pen adding notes in the margin of a handwritten page, lamp light",
+        "detail: two pages side by side on a desk, a red pen ticking one and circling a gap on the other, lamp light"
+      ],
+      "start": 360.52,
+      "duration": 6.72
+    },
+    {
+      "text": "Step four. Do it again in a few days, before you've forgotten. Each round, you'll remember more and need to check less.",
+      "visual": [
+        {
+          "graphic": "curve",
+          "title": "Each test resets the forgetting",
+          "marks": [
+            "Day 1",
+            "Day 3",
+            "Day 7",
+            "Day 14"
+          ],
+          "reviews": true
+        },
+        "wide: morning light on the desk, a fresh blank page waiting"
+      ],
+      "start": 367.24,
+      "duration": 9.22
+    },
+    {
+      "text": "Let's say you're studying the causes of a historical war tonight. You read your notes once. Five causes, a few dates, a few names.",
+      "visual": [
+        "detail: a single page of handwritten notes under a desk lamp, a mug of tea beside it, the words blurred",
+        "detail: an open notebook with a few lines of handwriting, shallow depth of field so the words blur, lamp light"
+      ],
+      "start": 376.46,
+      "duration": 9.66
+    },
+    {
+      "text": "You close the notebook and write. You get three causes, one date, and a name you're not sure about.",
+      "visual": [
+        "close-up: [student] writing on a blank sheet, then hesitating with the pen in the air, lamp light"
+      ],
+      "start": 386.12,
+      "duration": 7.7
+    },
+    {
+      "text": "You check. Two causes missing, one date wrong. You fix them in red. Now you know exactly where your gaps are.",
+      "visual": [
+        "detail: a red pen resting on a handwritten page marked with red ink, shallow depth of field, lamp light",
+        "detail: a red circle drawn around a gap on a handwritten page, lamp light"
+      ],
+      "start": 393.82,
+      "duration": 8.94
+    },
+    {
+      "text": "Three days later, you try again. This time, four causes and both dates. Next week, all five. That's how it sticks.",
+      "visual": [
+        {
+          "graphic": "bars",
+          "items": [
+            [
+              "Day 1",
+              3
+            ],
+            [
+              "Day 3",
+              4
+            ],
+            [
+              "Day 7",
+              5
+            ]
+          ],
+          "title": "Causes recalled, out of 5 (example)"
+        },
+        "detail: a full page of handwriting with only a few small red corrections, morning light through a window"
+      ],
+      "start": 402.76,
+      "duration": 10.42
+    },
+    {
+      "text": "Flashcards work the same way, as long as you answer before you flip. Past exam papers work even better.",
+      "visual": [
+        "detail: a hand holding a blank flashcard, about to flip it, lamp light",
+        "detail: a printed past exam paper on a kitchen table with a pencil and a small timer, morning light"
+      ],
+      "start": 413.18,
+      "duration": 7.76
+    },
+    {
+      "text": "To make the spacing easy, I made a free planner that tells you what to test yourself on each day. Link's first in the description.",
+      "visual": [
+        "detail: an open paper planner with blank pages on a desk beside a pen and a mug, morning light",
+        "detail: a hand ticking off a day in an open paper planner, morning light"
+      ],
+      "on_screen": "Free planner: link in description",
+      "start": 420.94,
+      "duration": 11.1
+    },
+    {
+      "text": "A few honest notes. These studies mostly used students learning facts and texts, and results vary between people and subjects.",
+      "visual": [
+        "wide: [student] seen from behind studying at a long library table by a tall window, daylight"
+      ],
+      "chapter": "The honest part",
+      "start": 432.04,
+      "duration": 10.68
+    },
+    {
+      "text": "Testing won't replace understanding. If you can't explain something, rereading won't fix it either. Go back and learn it, then test.",
+      "visual": [
+        "detail: a hand sketching a simple boxes-and-arrows diagram on a blank page, lamp light"
+      ],
+      "start": 442.72,
+      "duration": 10.3
+    },
+    {
+      "text": "And testing yourself only works if you give it a real try before looking. Peeking turns it back into rereading.",
+      "visual": [
+        "detail: a hand covering the answers on a page with a sheet of paper, lamp light"
+      ],
+      "start": 453.02,
+      "duration": 9.8
+    },
+    {
+      "text": "The candidates in Nanjing poured years into their books. Some passed. Most didn't.",
+      "visual": [
+        "aerial: the empty rows of the Jiangnan exam cells at sunset, golden light, long shadows",
+        "medium: [candidate] closing his book and looking out at the sunset from his cell"
+      ],
+      "world": "Imperial China, late Qing dynasty, 1800s: grey brick and dark wood buildings, people in plain cotton robes, men with long braided queues, oil lamps, ink and brushes; no modern objects, no readable writing",
+      "chapter": "The answer",
+      "start": 462.82,
+      "duration": 8.62
+    },
+    {
+      "text": "The system ended in 1905. But the question it asked never went away. How do you make knowledge stay?",
+      "visual": [
+        "wide: the old exam compound gate at dusk, quiet and empty",
+        "stock: ancient chinese architecture"
+      ],
+      "start": 471.44,
+      "duration": 9.24
+    },
+    {
+      "text": "The answer, it turns out, is not to read it more. It's to pull it out of your head, again and again, until it stays.",
+      "visual": [
+        "close-up: [student] at his home desk, eyes closed, recalling with a small smile, lamp light"
+      ],
+      "world": "Present day: a student's home in the evening, people in ordinary modern clothes, warm lamp light; no readable text",
+      "start": 480.68,
+      "duration": 10.8
+    },
+    {
+      "text": "Tonight, take one page of notes, read it once, close it, and write down everything you remember.",
+      "visual": [
+        "detail: a blank page slowly filling with handwriting in a quiet room at night, lamp light"
+      ],
+      "start": 491.48,
+      "duration": 8.42
+    },
+    {
+      "text": "And if you want to learn something even faster, there's an old Roman saying: while we teach, we learn. That's the next story.",
+      "visual": [
+        "wide: a Roman philosopher in a toga teaching a young man in a sunlit garden, columns behind"
+      ],
+      "world": "Ancient Rome, about 60 AD: marble architecture, men in white wool togas; no modern objects",
+      "start": 499.9,
+      "duration": 10.804
+    }
+  ],
+  "title_choice_reason": "Picked from research (owner asked Claude to decide): 30-50 characters, main search keyword early, curiosity or warning frame, no ALL CAPS.",
+  "hook_chosen": "Twenty thousand men, locked in brick cells for three days. One wrong character meant failure.",
+  "offer_2": "exam-revision-system",
+  "word_timing": "measured",
+  "voice_match": 0.959,
+  "narration_seconds": 510.7,
+  "final_seconds": 510.7,
+  "music_track": "suspense.mp3",
+  "review_notes": "Approved by owner 17 Dec 2026 (\"happy with video 2\"). Thumbnail delegated: ONLY 1% PASSED.",
+  "youtube_id": "AOqQfT_PxVM",
+  "held_reason": "Held 19 Dec 2026 by owner until channel verification; set back to private, unscheduled.",
+  "old_youtube_id": "RPyNMSGzcus",
+  "publish_at": "2026-12-23T15:00:00Z",
+  "channel_id": "UCz9Ahuyfn3Vfoe791i4SbiQ"
+}

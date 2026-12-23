@@ -1,7 +1,13 @@
 # Channel bible: Claude reads this before every task. Edit it to change the channel.
 
 channel:
-  name: "Learn Smarter Lab"       # placeholder: pick your own name
+  name: "Learn Like the Ancients"  # channel created Dec 14, 2026
+  handle: "@LearnLikeTheAncientsHQ"   # new channel UCz9Ahuyfn3Vfoe791i4SbiQ; take @LearnLikeTheAncients ~12 Jan
+  playlists:   # created Dec 14 in Studio; add each new video to the one that fits
+    memory: "Memory Techniques: How to Remember Anything"
+    study: "How to Study: Ancient Methods, Modern Proof"
+    thinkers: "Great Minds on Learning: Seneca, Socrates and More"
+  tagline: "Ancient methods, modern proof."
   niche: "Science-backed studying, memory and productivity"
   promise: >
     Every video explains one learning method, shows the research behind it,
@@ -33,11 +39,12 @@ channel:
     - anything aimed at children under 13
 
 cadence:
-  long_per_week: 1
-  long_publish_day: "saturday"
-  shorts_per_week: 3              # cut from the week's long video
-  shorts_days: ["monday", "wednesday", "friday"]
-  publish_time_local: "18:00"     # 18:00 SAST = 11:00 New York
+  long_per_week: 2                # owner, 22 Dec: launch Sun 27 Dec, then Sundays and Tuesdays
+  long_publish_day: "sunday"      # second weekly slot: tuesday (set by hand per video)
+  long_publish_time_local: "17:00"  # 17:00 SAST = 10:00 New York, 15:00 London
+  shorts_per_week: 7              # one Short every evening
+  shorts_days: ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+  publish_time_local: "18:00"     # Shorts
   timezone: "Africa/Johannesburg"
 
 shorts:
@@ -62,9 +69,14 @@ voice:
   elevenlabs_voice_id: "iP95p4xoKVk53GoZ742B"   # Chris (charming, down-to-earth). Others to try: Will bIHbv24MWmeRgasZH58o,
                                   # Jessica cgSgspJ2msm6clMCkdW9, Alice Xb7hH8MSUJpSbSDYk0k2. Needs ELEVENLABS_API_KEY.
   elevenlabs_model: "eleven_multilingual_v2"
-  gemini_model: "gemini-2.5-flash-preview-tts"
-  gemini_voice: "Charon"          # others to try: Algenib (gravelly), Orus (firm), Iapetus (clear), Sadaltager
-  gemini_style: "Narrate this like a calm, captivating documentary storyteller. Unhurried, warm, with natural pauses and quiet tension, never robotic."
+  gemini_model: "gemini-3.1-flash-tts-preview"   # the model sample 27 was made with; keep it so the voice matches
+  target_wpm: 150                 # owner (Dec 15): "a tiny bit slow, especially how he starts". A slow take is nudged up, max 6%, pitch kept
+  gemini_fallback_models: []      # no fallback: another model changes the voice. If the daily limit is hit, voice the video tomorrow
+  gemini_voice: "Charon"          # owner's pick (Dec 14, sample 27 "Charon, documentary")
+  gemini_style: "deep, rich-voiced older man, a seasoned storyteller and a professor who loves his subject, recalling a story he knows by heart: warm gravitas, quietly intrigued and engaged, a spark of excitement without overdoing it, steady pace that starts confidently from the very first line"
+  # Dec 15 owner notes on voice 27: keep it, small tweaks only: a bit deeper and older, more of a storyteller or
+  # passionate lecturer, a touch more intrigue, not slow at the start. Previous direction: "deep, rich-voiced
+  # history documentary narrator, authoritative but warm, steady measured pace, slight gravitas"
   elevenlabs_settings:            # lower stability = more expressive; style adds emphasis; speed 0.7-1.2
     stability: 0.4
     similarity_boost: 0.75
@@ -93,19 +105,32 @@ captions:
 
 ai_images:
   # Cinematic AI stills (free with Cloudflare Workers AI). Used when footage.source is "ai".
-  model: "@cf/black-forest-labs/flux-1-schnell"   # or @cf/black-forest-labs/flux-2-klein-4b (sharper, fewer per day)
+  model: "@cf/black-forest-labs/flux-2-klein-4b"   # native 16:9, ~60 images a day free. flux-1-schnell: ~170 a day but square (cropped). flux-2-klein-9b: best, ~6 a day
   steps: 4
   style: "cinematic film still, dramatic natural lighting, rich warm color grade, shallow depth of field, 35mm, photorealistic, no text, no watermark"
 
+animation:
+  # Real motion for AI stills: an open image-to-video model (LTX-Video) on Kaggle's free GPUs.
+  # Needs KAGGLE_USERNAME and KAGGLE_API_TOKEN. Off -> stills get the 3D camera move instead.
+  enabled: true
+  model: "Lightricks/LTX-Video"
+  seconds: 5
+  width: 768
+  height: 448
+  steps: 30
+
 footage:
-  source: stock                   # stock (Pixabay clips) | ai (cinematic AI stills, see ai_images)
+  source: ai                      # ai (cinematic AI stills, the channel default) | stock (Pixabay clips)
   shot_seconds: 2.5               # target length of one shot; long sentences get several shots
   min_height_short: 1080          # skip clips too small to look sharp on a phone
   motion_zoom: 0.06               # slow push-in on every clip (0 = none)
+  parallax: true                  # stills move in 3D (near things slide past far ones), using a free depth model
+  crossfade: 0.5                  # seconds of dissolve between shots (0 = hard cuts)
+  film_look: true                 # light film grain and vignette
 
 music:
   folder: "assets/music"          # drop royalty-free tracks here (YouTube Studio > Audio Library)
-  volume_db: -20
+  volume_db: -11                  # tracks are levelled to -16 LUFS first; -11 sits softly under the voice
   duck: true                      # music dips automatically while the voice speaks
 
 audio:
@@ -123,7 +148,7 @@ upload:
 
 description:
   footer: |
-    New method every Saturday. Subscribe so you don't miss it.
+    New videos every Sunday and Tuesday. Subscribe so you don't miss one: https://www.youtube.com/channel/UCz9Ahuyfn3Vfoe791i4SbiQ?sub_confirmation=1
   affiliate_note: "Some links above are affiliate links: I may earn a small commission at no cost to you."
 
 trends:
