@@ -71,7 +71,7 @@
     "study tips"
   ],
   "offer": "forgetting-curve-planner",
-  "status": "approved",
+  "status": "scheduled",
   "ai_realistic": true,
   "footage_source": "ai",
   "music": "inspiring",
@@ -653,6 +653,9 @@
   "final_seconds": 457.21,
   "music_track": "inspiring.mp3",
   "review_notes": "Approved by owner 18 Dec 2026 (\"I like the video. It's good.\"). Thumbnail delegated: HIS ONE STUDY TIP.",
-  "youtube_id": "5ycxGzaInC4",
-  "held_reason": "Held 19 Dec 2026 by owner until channel verification; set back to private, unscheduled."
+  "youtube_id": "u4Sz4jfd_qE",
+  "held_reason": "Held 19 Dec 2026 by owner until channel verification; set back to private, unscheduled.",
+  "old_youtube_id": "5ycxGzaInC4",
+  "publish_at": "2027-01-03T15:00:00Z",
+  "channel_id": "UCz9Ahuyfn3Vfoe791i4SbiQ"
 }

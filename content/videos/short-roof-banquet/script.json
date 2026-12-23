@@ -22,7 +22,7 @@
     "memory",
     "history"
   ],
-  "status": "approved",
+  "status": "scheduled",
   "ai_realistic": true,
   "footage_source": "ai",
   "world": "Ancient Greece, about 500 BC: marble and limestone architecture, bronze oil lamps, clay cups, people in plain wool tunics and robes with sandals; no chairs, glasses, candles in candlesticks or modern objects",
@@ -145,6 +145,9 @@
   "narration_seconds": 51.88,
   "final_seconds": 51.88,
   "music_track": "epic-ancient.mp3",
-  "youtube_id": "Thh17LvQ8IA",
-  "held_reason": "Held 19 Dec 2026 by owner until channel verification; set back to private, unscheduled."
+  "youtube_id": "E2ra-9qy5xw",
+  "held_reason": "Held 19 Dec 2026 by owner until channel verification; set back to private, unscheduled.",
+  "old_youtube_id": "Thh17LvQ8IA",
+  "publish_at": "2026-12-28T16:00:00Z",
+  "channel_id": "UCz9Ahuyfn3Vfoe791i4SbiQ"
 }

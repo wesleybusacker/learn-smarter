@@ -22,7 +22,7 @@
     "exam",
     "history"
   ],
-  "status": "approved",
+  "status": "scheduled",
   "world": "Imperial China, late Qing dynasty, 1800s: grey brick and dark wood buildings, people in plain cotton robes, men with long braided queues, oil lamps, ink and brushes; no modern objects, no readable writing",
   "cast": {
     "candidate": "a Chinese exam candidate in his mid-20s, thin face, tired dark eyes, a long black braided queue, a plain blue-grey cotton scholar's robe",
@@ -174,6 +174,9 @@
   "narration_seconds": 62.64,
   "final_seconds": 62.64,
   "music_track": "suspense.mp3",
-  "youtube_id": "YHTMVDYMjQU",
-  "held_reason": "Held 19 Dec 2026 by owner until channel verification; set back to private, unscheduled."
+  "youtube_id": "BA2813ph1Hw",
+  "held_reason": "Held 19 Dec 2026 by owner until channel verification; set back to private, unscheduled.",
+  "old_youtube_id": "YHTMVDYMjQU",
+  "publish_at": "2026-12-31T16:00:00Z",
+  "channel_id": "UCz9Ahuyfn3Vfoe791i4SbiQ"
 }
