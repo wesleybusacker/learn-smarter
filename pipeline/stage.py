@@ -43,6 +43,8 @@ def signed_url(name: str) -> str:
         except urllib.error.HTTPError as e:
             if e.code in (301, 302, 303, 307) and e.headers.get("Location"):
                 return e.headers["Location"]
+            if e.code == 429:  # Kaggle limits this server's address; retrying only extends the block
+                raise SystemExit("Kaggle says too many requests (429). Stop and use the Studio drag-in route.")
         time.sleep(15)  # the new version is still processing
     raise SystemExit(f"Kaggle did not serve {name} yet; rerun in a minute.")
 

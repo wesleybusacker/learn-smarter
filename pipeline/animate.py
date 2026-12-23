@@ -95,6 +95,8 @@ def kaggle(*args: str, capture: bool = True) -> str:
     cli = Path(sys.executable).parent / "kaggle"
     out = subprocess.run([str(cli) if cli.exists() else "kaggle", *args], capture_output=capture, text=True)
     text = (out.stdout or "") + (out.stderr or "")
+    if "429" in text or "rate limited" in text.lower():  # never loop on Kaggle's rate limit
+        raise SystemExit("Kaggle says too many requests (429). Stop; retrying only extends the block.")
     if out.returncode or "error:" in text.lower():  # the CLI sometimes reports errors with exit code 0
         raise RuntimeError(f"kaggle {' '.join(args[:2])} failed: {text[-600:].strip()}")
     return out.stdout
