@@ -33,7 +33,32 @@
     "History plus science framing like videos 1 to 3; 'just' is a stretch (studies span 1988 to 2018)."
   ],
   "description": "Socrates taught a boy with no schooling to solve a geometry problem using nothing but questions. Psychologists later found why that works: asking yourself why a fact is true, and explaining it, helps it stick. This video tells the story from Plato's Meno, walks through the studies, and gives you a five-step way to study by asking why.",
-  "chapters": [],
+  "chapters": [
+    {
+      "time": "0:00",
+      "title": "The problem"
+    },
+    {
+      "time": "1:16",
+      "title": "The boy and the square"
+    },
+    {
+      "time": "3:17",
+      "title": "What science found"
+    },
+    {
+      "time": "5:07",
+      "title": "The catch"
+    },
+    {
+      "time": "5:37",
+      "title": "Study like Socrates"
+    },
+    {
+      "time": "7:31",
+      "title": "Your next step"
+    }
+  ],
   "tags": [
     "socratic method",
     "elaborative interrogation",
@@ -49,7 +74,7 @@
     "study smarter"
   ],
   "offer": "forgetting-curve-planner",
-  "status": "voiced",
+  "status": "rendered",
   "ai_realistic": true,
   "footage_source": "ai",
   "music": "inspiring",
@@ -749,5 +774,8 @@
   ],
   "word_timing": "measured",
   "voice_match": 0.986,
-  "narration_seconds": 484.4
+  "narration_seconds": 484.4,
+  "final_seconds": 484.4,
+  "music_track": "inspiring.mp3",
+  "thumbnail_text": "HE NEVER GAVE ANSWERS"
 }
