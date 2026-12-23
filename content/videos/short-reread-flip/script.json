@@ -22,7 +22,7 @@
     "rereading",
     "how to study"
   ],
-  "status": "scheduled",
+  "status": "rendered",
   "world": "Imperial China, late Qing dynasty, 1800s: grey brick and dark wood buildings, people in plain cotton robes, men with long braided queues, oil lamps, ink and brushes; no modern objects, no readable writing",
   "cast": {
     "candidate": "a Chinese exam candidate in his mid-20s, thin face, tired dark eyes, a long black braided queue, a plain blue-grey cotton scholar's robe",
@@ -80,7 +80,7 @@
         "wide: a university psychology lab with simple desks, daylight"
       ],
       "start": 0.0,
-      "duration": 10.16
+      "duration": 12.68
     },
     {
       "text": "Henry Roediger and Jeffrey Karpicke gave students a short passage to learn.",
@@ -88,8 +88,8 @@
         "medium: students at desks reading a single page each in a quiet testing room, daylight",
         "detail: a single printed page with blurred unreadable text on a desk, soft light"
       ],
-      "start": 10.16,
-      "duration": 5.04
+      "start": 12.68,
+      "duration": 6.2
     },
     {
       "text": "One group read it again and again. About fourteen times in total.",
@@ -103,17 +103,17 @@
         },
         "detail: a finger tracing lines of blurred printed text on a single page under a desk lamp, again and again"
       ],
-      "start": 15.2,
-      "duration": 5.08
+      "start": 18.88,
+      "duration": 5.44
     },
     {
-      "text": "The other group read it just once. Then they closed the page and wrote down everything they could remember, three times over. No hints. No answers.",
+      "text": "The other group studied it once. Then they closed the page and wrote down everything they could remember, three times over. No hints. No answers.",
       "visual": [
         "detail: a printed page lying face down on a desk beside a blank sheet being filled with handwriting, daylight",
         "close-up: a pen writing quickly on blank paper, daylight"
       ],
-      "start": 20.28,
-      "duration": 10.34
+      "start": 24.32,
+      "duration": 12.14
     },
     {
       "text": "Five minutes later, the rereaders were ahead. Eighty-three percent against seventy-one.",
@@ -133,16 +133,16 @@
           "title": "Recall after 5 minutes (%)"
         }
       ],
-      "start": 30.62,
-      "duration": 8.5
+      "start": 36.46,
+      "duration": 7.86
     },
     {
       "text": "And they felt confident. They were sure they knew it.",
       "visual": [
         "close-up: a student leaning back in a chair, relaxed and smiling, daylight"
       ],
-      "start": 39.12,
-      "duration": 3.9
+      "start": 44.32,
+      "duration": 4.0
     },
     {
       "text": "But a week later, everything flipped.",
@@ -153,8 +153,8 @@
         },
         "wide: a calendar-free empty testing room in late afternoon light"
       ],
-      "start": 43.02,
-      "duration": 3.92
+      "start": 48.32,
+      "duration": 3.62
     },
     {
       "text": "The rereaders remembered forty percent. The students who had tested themselves remembered sixty-one.",
@@ -174,8 +174,8 @@
           "title": "Recall after 1 week (%)"
         }
       ],
-      "start": 46.94,
-      "duration": 7.62
+      "start": 51.94,
+      "duration": 7.38
     },
     {
       "text": "Less reading. More remembering. Much more left a week later.",
@@ -183,18 +183,19 @@
         "close-up: [student] smiling quietly as he finishes writing, daylight"
       ],
       "on_screen": "How to do it: linked video",
-      "start": 54.56,
-      "duration": 6.44
+      "start": 59.32,
+      "duration": 6.215
     }
   ],
-  "word_timing": "measured",
-  "voice_match": 0.923,
-  "narration_seconds": 61.0,
-  "final_seconds": 61.0,
+  "voice_match": 0.922,
+  "narration_seconds": 65.54,
+  "final_seconds": 65.53,
   "music_track": "suspense.mp3",
   "youtube_id": "NH4wjE52G4Y",
   "held_reason": "Held 19 Dec 2026 by owner until channel verification; set back to private, unscheduled.",
   "old_youtube_id": "N_Ek7HENsQU",
   "publish_at": "2026-12-28T16:00:00Z",
-  "channel_id": "UCz9Ahuyfn3Vfoe791i4SbiQ"
+  "channel_id": "UCz9Ahuyfn3Vfoe791i4SbiQ",
+  "voice": {},
+  "word_timing": "measured"
 }
