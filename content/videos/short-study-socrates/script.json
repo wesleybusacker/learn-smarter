@@ -1,0 +1,150 @@
+{
+  "slug": "short-study-socrates",
+  "format": "short",
+  "series": "60-Second Method",
+  "parent": "socrates-ask-why",
+  "title": "Study Like Socrates in 5 Steps",
+  "hook_options": [
+    "Here's how to study like Socrates, step by step."
+  ],
+  "title_options": [
+    "Study Like Socrates in 5 Steps",
+    "The Why Method, Step by Step",
+    "Stop Rereading. Ask Why Instead"
+  ],
+  "description": "From the full video on Socrates and the science of asking why.",
+  "tags": [
+    "socratic method",
+    "how to study",
+    "study tips",
+    "active recall",
+    "self explanation"
+  ],
+  "status": "rendered",
+  "world": "Ancient Athens, about 402 BC: whitewashed stone and mudbrick houses, a courtyard with a fig tree, stone colonnades, dusty ground, clay oil lamps, papyrus scrolls; men in plain wool cloaks and tunics, sandals or barefoot; no bound books, no glasses, no modern objects",
+  "cast": {
+    "socrates": "Socrates, an Athenian philosopher about 67, balding with a wide snub nose, round bulging eyes, a full untidy grey beard, a plain worn grey-brown wool cloak, barefoot",
+    "meno": "Meno, a wealthy young nobleman about 20, handsome, dark curled hair, a fine dyed blue wool cloak pinned with a gold brooch",
+    "boy": "a thin boy about 13 from a Greek household, short dark hair, a plain rough undyed wool tunic, barefoot",
+    "student": "a university student about 20, short dark curly hair, olive skin, a dark green hoodie"
+  },
+  "music": "inspiring",
+  "footage_source": "ai",
+  "ai_realistic": true,
+  "sources": [
+    {
+      "title": "Pressley, McDaniel, Turnure, Wood & Ahmad (1988), Journal of Educational Psychology 80(3): Elaborative interrogation facilitates acquisition of confusing facts",
+      "url": "https://profiles.wustl.edu/en/publications/elaborative-interrogation-facilitates-acquisition-of-confusing-fa/"
+    },
+    {
+      "title": "Chi, de Leeuw, Chiu & LaVancher (1994), Cognitive Science 18: Eliciting self-explanations improves understanding",
+      "url": "https://serc.carleton.edu/resources/36607.html"
+    },
+    {
+      "title": "NHLBI: How the heart works, how blood flows through the heart",
+      "url": "https://www.nhlbi.nih.gov/health/heart/blood-flow"
+    }
+  ],
+  "cut": [
+    {
+      "seg": 40
+    },
+    {
+      "seg": 41
+    },
+    {
+      "seg": 42
+    },
+    {
+      "seg": 43
+    },
+    {
+      "seg": 45
+    },
+    {
+      "seg": 46
+    },
+    {
+      "seg": 47,
+      "on_screen": "Full method: linked video"
+    }
+  ],
+  "segments": [
+    {
+      "text": "Here's how to study like Socrates, step by step.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Study like Socrates"
+        }
+      ],
+      "start": 0.0,
+      "duration": 4.6
+    },
+    {
+      "text": "Step one. Take one fact from your notes. Say, the human heart has four chambers.",
+      "visual": [
+        "detail: a finger resting under a handwritten line in a notebook, lamp light",
+        {
+          "graphic": "title",
+          "text": "The heart has four chambers."
+        }
+      ],
+      "start": 4.6,
+      "duration": 7.14
+    },
+    {
+      "text": "Step two. Ask the question Socrates would ask. Why? Why four, and not two?",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Why four, and not two?"
+        },
+        "close-up: [student] tapping his pen on his chin, thinking"
+      ],
+      "start": 11.74,
+      "duration": 7.66
+    },
+    {
+      "text": "Step three. Answer it out loud or on paper, before you look anything up. A rough guess is fine.",
+      "visual": [
+        "over-shoulder: [student] writing a short answer under the question in his notebook",
+        "medium: [student] talking to himself at his desk, hands moving as he explains"
+      ],
+      "start": 19.4,
+      "duration": 7.6
+    },
+    {
+      "text": "Step four. Now check. One side of the heart sends blood to the lungs to pick up oxygen. The other side sends it around the body. Four chambers keep the two flows apart.",
+      "visual": [
+        "detail: a textbook diagram of the heart with red and blue arrows",
+        "over-shoulder: [student] comparing his written answer with the textbook, nodding"
+      ],
+      "start": 27.0,
+      "duration": 11.92
+    },
+    {
+      "text": "If you were right, it sticks, because you built the link yourself. If you were stuck, you just found a gap. Like the boy, that's where the learning starts.",
+      "visual": [
+        "close-up: [student] circling one word in his notes, focused",
+        "detail: one word circled twice in pencil on a page of handwritten notes, lamp light"
+      ],
+      "start": 38.92,
+      "duration": 10.72
+    },
+    {
+      "text": "Step five. Ask the next why. What would happen if the two flows mixed? Every new why ties the fact to more of what you know.",
+      "visual": [
+        "detail: a chain of handwritten question marks and arrows on a notebook page"
+      ],
+      "on_screen": "Full method: linked video",
+      "start": 49.64,
+      "duration": 11.96
+    }
+  ],
+  "word_timing": "measured",
+  "voice_match": 1.0,
+  "narration_seconds": 61.6,
+  "final_seconds": 61.6,
+  "music_track": "inspiring.mp3"
+}
