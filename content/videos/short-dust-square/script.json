@@ -1,0 +1,177 @@
+{
+  "slug": "short-dust-square",
+  "format": "short",
+  "series": "60-Second Method",
+  "parent": "socrates-ask-why",
+  "title": "He'd Never Studied Geometry. Then Socrates Asked",
+  "hook_options": [
+    "A boy who'd never studied geometry. One stick. One square."
+  ],
+  "title_options": [
+    "He'd Never Studied Geometry. Then Socrates Asked",
+    "The Boy Who Solved It Without Being Told",
+    "Socrates Never Gave the Answer"
+  ],
+  "description": "From the full video on Socrates and the science of asking why.",
+  "tags": [
+    "socrates",
+    "plato meno",
+    "socratic method",
+    "geometry",
+    "ancient greece"
+  ],
+  "status": "rendered",
+  "world": "Ancient Athens, about 402 BC: whitewashed stone and mudbrick houses, a courtyard with a fig tree, stone colonnades, dusty ground, clay oil lamps, papyrus scrolls; men in plain wool cloaks and tunics, sandals or barefoot; no bound books, no glasses, no modern objects",
+  "cast": {
+    "socrates": "Socrates, an Athenian philosopher about 67, balding with a wide snub nose, round bulging eyes, a full untidy grey beard, a plain worn grey-brown wool cloak, barefoot",
+    "meno": "Meno, a wealthy young nobleman about 20, handsome, dark curled hair, a fine dyed blue wool cloak pinned with a gold brooch",
+    "boy": "a thin boy about 13 from a Greek household, short dark hair, a plain rough undyed wool tunic, barefoot",
+    "student": "a university student about 20, short dark curly hair, olive skin, a dark green hoodie"
+  },
+  "music": "inspiring",
+  "footage_source": "ai",
+  "ai_realistic": true,
+  "sources": [
+    {
+      "title": "Plato, Meno 82b-85b (Jowett translation): Socrates questions the boy about doubling the square",
+      "url": "https://www.maths.tcd.ie/~dwilkins/Courses/ET7246/LocalResources2018/Plato_MenoExtract_Translated_Jowett.html"
+    }
+  ],
+  "cut": [
+    {
+      "seg": 8
+    },
+    {
+      "seg": 9
+    },
+    {
+      "seg": 10
+    },
+    {
+      "seg": 11
+    },
+    {
+      "seg": 12
+    },
+    {
+      "seg": 14
+    },
+    {
+      "seg": 17
+    },
+    {
+      "seg": 18
+    },
+    {
+      "seg": 19,
+      "on_screen": "How it ends: linked video"
+    }
+  ],
+  "segments": [
+    {
+      "text": "The boy is enslaved. He has never studied geometry. Socrates checks only one thing, that he speaks Greek.",
+      "visual": [
+        "close-up: [boy] glancing up nervously, sunlight on his face",
+        "medium: [socrates] crouching down to the boy's eye level, kind expression"
+      ],
+      "start": 0.0,
+      "duration": 8.82
+    },
+    {
+      "text": "With a stick, he draws a square in the dust. Each side is two feet long.",
+      "visual": [
+        "detail: a square scratched into pale sandy ground, a thin wooden stick lying beside it, bright sun, sharp shadows, no people",
+        {
+          "graphic": "squares",
+          "side": 2,
+          "label": "Each side: two feet"
+        }
+      ],
+      "start": 8.82,
+      "duration": 7.38
+    },
+    {
+      "text": "How big is it? The boy works it out. Two times two. Four square feet.",
+      "visual": [
+        "close-up: [boy] counting on his fingers, concentrating, sunlight",
+        {
+          "graphic": "squares",
+          "side": 2,
+          "label": "Two times two: area four"
+        }
+      ],
+      "start": 16.2,
+      "duration": 6.8
+    },
+    {
+      "text": "Now, says Socrates, show me a square twice as big. Eight square feet. How long is its side?",
+      "visual": [
+        "medium: [socrates] standing, pointing a long wooden stick down at lines scratched in the sandy courtyard ground",
+        {
+          "graphic": "number",
+          "value": "8",
+          "label": "square feet: twice as big"
+        }
+      ],
+      "start": 23.0,
+      "duration": 8.7
+    },
+    {
+      "text": "The boy answers straight away. Double the side. Four feet.",
+      "visual": [
+        "close-up: [boy] answering confidently, a small proud smile"
+      ],
+      "start": 31.7,
+      "duration": 5.22
+    },
+    {
+      "text": "They draw it. A square with four-foot sides holds sixteen square feet. Not twice as big. Four times as big.",
+      "visual": [
+        "detail: a stick extending lines in the dust into a much larger square, sharp afternoon shadows",
+        {
+          "graphic": "squares",
+          "side": 4,
+          "label": "Double the side: area sixteen"
+        }
+      ],
+      "start": 36.92,
+      "duration": 9.74
+    },
+    {
+      "text": "And now the boy is stuck. In Plato's text, he admits he simply doesn't know.",
+      "visual": [
+        "close-up: [boy] looking down at the dust, confused, shoulders dropped",
+        "medium: [meno] watching with folded arms, a sceptical half smile"
+      ],
+      "start": 46.66,
+      "duration": 7.22
+    },
+    {
+      "text": "Most teachers would rush in with the answer here. Socrates turns to Meno and says this is progress.",
+      "visual": [
+        "medium: [socrates] turning towards [meno], gesturing back at the boy, courtyard light"
+      ],
+      "start": 53.88,
+      "duration": 8.98
+    },
+    {
+      "text": "Before, the boy thought he knew. Now he knows he doesn't. And for the first time, he actually wants to find out.",
+      "visual": [
+        {
+          "graphic": "quote",
+          "text": "Is he not better off in knowing his ignorance?",
+          "source": "Socrates, in Plato's Meno (Jowett translation)"
+        },
+        "close-up: [boy] looking up at Socrates, curious now, eyes bright"
+      ],
+      "on_screen": "How it ends: linked video",
+      "start": 62.86,
+      "duration": 9.06
+    }
+  ],
+  "word_timing": "measured",
+  "voice_match": 0.98,
+  "narration_seconds": 71.92,
+  "final_seconds": 71.92,
+  "music_track": "inspiring.mp3"
+}

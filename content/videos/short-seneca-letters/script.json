@@ -1,0 +1,134 @@
+{
+  "slug": "short-seneca-letters",
+  "format": "short",
+  "series": "60-Second Story",
+  "parent": "seneca-learn-by-teaching",
+  "title": "He Taught Nero. Then He Wrote to a Friend",
+  "hook_options": [
+    "Seneca. Philosopher, playwright, tutor to the young emperor Nero."
+  ],
+  "title_options": [
+    "He Taught Nero. Then He Wrote to a Friend",
+    "Seneca Would Refuse Wisdom on One Condition",
+    "The Letters That Still Teach Us"
+  ],
+  "description": "From the full video on Seneca and the science of learning by teaching.",
+  "tags": [
+    "seneca",
+    "stoicism",
+    "letters to lucilius",
+    "ancient rome",
+    "philosophy"
+  ],
+  "status": "rendered",
+  "world": "Ancient Rome, about 62 to 65 AD: marble architecture, cypress and olive trees, papyrus scrolls and wax tablets, small open clay oil lamps with a single bare flame, men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects",
+  "cast": {
+    "seneca": "Seneca, a Roman philosopher in his mid-60s, balding with short grey hair at the sides, a short grey beard, a thin intelligent face with deep lines, a cream wool toga",
+    "lucilius": "Lucilius, a Roman official in his late 40s with short dark hair greying at the temples, clean-shaven, broad shoulders, a white toga with a narrow purple stripe",
+    "learner": "a woman in her mid-30s retraining for a new career, light freckled skin, auburn hair tied back loosely, a mustard-yellow cardigan over a white t-shirt"
+  },
+  "music": "inspiring",
+  "footage_source": "ai",
+  "ai_realistic": true,
+  "sources": [
+    {
+      "title": "Seneca, Moral Letters to Lucilius 6 and 7.8 (Gummere translation, 1917)",
+      "url": "https://extra.shu.ac.uk/emls/iemls/stoics/seneca_epistles_book_1.html"
+    },
+    {
+      "title": "Moral Letters to Lucilius: dates, recipient, Seneca's retirement (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Moral_Epistles"
+    }
+  ],
+  "cut": [
+    {
+      "seg": 3,
+      "from_word": 3
+    },
+    {
+      "seg": 4
+    },
+    {
+      "seg": 5
+    },
+    {
+      "seg": 6
+    },
+    {
+      "seg": 7
+    },
+    {
+      "seg": 8,
+      "on_screen": "His famous advice: linked video"
+    }
+  ],
+  "segments": [
+    {
+      "text": "Seneca. Philosopher, playwright, tutor to the young emperor Nero, then one of his most powerful advisers.",
+      "visual": [
+        "wide: a grand Roman palace hall with marble columns, courtiers in togas, golden afternoon light",
+        "close-up: [seneca] watching quietly from the edge of the hall, thoughtful, warm light"
+      ],
+      "start": 0.0,
+      "duration": 9.78
+    },
+    {
+      "text": "Around the year sixty-two, he stepped back from public life. And he started writing letters to a friend.",
+      "visual": [
+        "wide: [seneca] walking alone in a villa garden among cypress trees at dusk",
+        "medium: [seneca] pressing his signet ring into soft red wax to seal a rolled letter, lamp light"
+      ],
+      "start": 9.78,
+      "duration": 8.64
+    },
+    {
+      "text": "His friend was Lucilius, a Roman official far away in Sicily.",
+      "visual": [
+        "wide: a sunlit Roman residence on a Sicilian coast, a stone terrace above the sea, olive trees",
+        "medium: [lucilius] on a terrace by the sea unrolling a letter, bright morning light"
+      ],
+      "start": 18.42,
+      "duration": 5.23
+    },
+    {
+      "text": "Those letters still survive. They're about how to live well, how to deal with fear, and how to grow wiser.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Letters to Lucilius"
+        },
+        "detail: a pile of rolled papyrus letters tied with cord on a stone table, warm light"
+      ],
+      "start": 23.65,
+      "duration": 8.77
+    },
+    {
+      "text": "In one of the first, he explained why he wanted to share everything he learned. If wisdom were given to him on the condition that he keep it to himself, he wrote, he would refuse it.",
+      "visual": [
+        {
+          "graphic": "quote",
+          "text": "If wisdom were given me under the express condition that it must be kept hidden and not uttered, I should refuse it.",
+          "source": "Seneca, Letters 6 (Gummere translation)"
+        },
+        "close-up: [seneca] pausing over his letter, lamp light on his face"
+      ],
+      "start": 32.42,
+      "duration": 13.0
+    },
+    {
+      "text": "For Seneca, learning wasn't something you kept. It was something you passed on.",
+      "visual": [
+        "medium: [seneca] handing a scroll to a young messenger at the villa gate, dawn light"
+      ],
+      "on_screen": "His famous advice: linked video",
+      "start": 45.42,
+      "duration": 6.66
+    }
+  ],
+  "learned_from": "Coordinator review 23 Dec: the story Short 'He Named Every Victim' drew most of launch night's views",
+  "word_timing": "measured",
+  "voice_match": 0.982,
+  "narration_seconds": 52.08,
+  "final_seconds": 52.08,
+  "music_track": "inspiring.mp3"
+}

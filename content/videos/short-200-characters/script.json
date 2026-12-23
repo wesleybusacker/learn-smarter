@@ -1,0 +1,142 @@
+{
+  "slug": "short-200-characters",
+  "format": "short",
+  "series": "60-Second Story",
+  "parent": "china-exam-testing",
+  "title": "200 Characters a Day, for Six Years",
+  "hook_options": [
+    "Picture a boy in a village school, seven years old."
+  ],
+  "title_options": [
+    "200 Characters a Day, for Six Years",
+    "He Memorised 431,000 Characters",
+    "Age Seven, and the Exam Had Already Begun"
+  ],
+  "description": "From the full video on China's imperial exams and the study habit that beats rereading.",
+  "tags": [
+    "imperial examination",
+    "chinese history",
+    "memorization",
+    "study tips",
+    "history"
+  ],
+  "status": "rendered",
+  "world": "Imperial China, late Qing dynasty, 1800s: grey brick and dark wood buildings, people in plain cotton robes, men with long braided queues, oil lamps, ink and brushes; no modern objects, no readable writing",
+  "cast": {
+    "candidate": "a Chinese exam candidate in his mid-20s, thin face, tired dark eyes, a long black braided queue, a plain blue-grey cotton scholar's robe",
+    "boy": "a seven-year-old Chinese village boy with a shaved forehead and a short braided queue, round face, plain brown cotton robe",
+    "student": "a modern university student of about 20, East Asian, short messy black hair, a grey hoodie, silver wristwatch"
+  },
+  "music": "suspense",
+  "footage_source": "ai",
+  "ai_realistic": true,
+  "sources": [
+    {
+      "title": "Imperial examination: history, exam sessions, pass rates (Wikipedia, with cited scholarship)",
+      "url": "https://en.wikipedia.org/wiki/Imperial_examination"
+    },
+    {
+      "title": "Facts and Details: Chinese imperial examination system (Fairbank on 200 characters a day, 431,000 characters)",
+      "url": "https://factsanddetails.com/china/cat2/4sub9/entry-5385.html"
+    }
+  ],
+  "cut": [
+    {
+      "seg": 5
+    },
+    {
+      "seg": 6
+    },
+    {
+      "seg": 7
+    },
+    {
+      "seg": 8
+    },
+    {
+      "seg": 10
+    },
+    {
+      "seg": 12,
+      "on_screen": "How to study instead: linked video"
+    }
+  ],
+  "segments": [
+    {
+      "text": "Picture a boy in a village school, seven years old. His lessons have already begun.",
+      "visual": [
+        "wide: a village schoolroom with paper windows, boys at low wooden desks, morning light",
+        "close-up: [boy] at a low desk with a brush, serious face, soft window light"
+      ],
+      "start": 0.0,
+      "duration": 6.54
+    },
+    {
+      "text": "According to the historian John Fairbank, a boy like this memorised about two hundred characters a day.",
+      "visual": [
+        {
+          "graphic": "number",
+          "value": "200",
+          "label": "characters a day"
+        },
+        "medium: [boy] reciting aloud in front of a teacher in a dark robe, window light"
+      ],
+      "start": 6.54,
+      "duration": 6.58
+    },
+    {
+      "text": "For around six years. Until he had the Four Books and Five Classics by heart. Over four hundred thousand characters.",
+      "visual": [
+        {
+          "graphic": "number",
+          "value": "431,000",
+          "label": "characters, memorised by heart"
+        },
+        "detail: rows of old bound books on a shelf with blank spines, warm light"
+      ],
+      "start": 13.12,
+      "duration": 10.48
+    },
+    {
+      "text": "Then came the essays, the poetry and the history. Many candidates sat the exams into their thirties.",
+      "visual": [
+        "medium: [candidate] as a young man studying late at night by an oil lamp, books around him",
+        "wide: a quiet courtyard at night, one window glowing with lamplight"
+      ],
+      "start": 23.6,
+      "duration": 9.78
+    },
+    {
+      "text": "In some places, the odds of passing fell to about one in three hundred and thirty.",
+      "visual": [
+        {
+          "graphic": "number",
+          "value": "1 in 333",
+          "label": "odds in some Song prefectures"
+        },
+        "close-up: [candidate] staring at a candle flame late at night, worried, lamplight"
+      ],
+      "start": 33.38,
+      "duration": 6.58
+    },
+    {
+      "text": "Exact quotations were required. Misquote a single character, and you failed.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "One wrong character = fail"
+        },
+        "close-up: [candidate]'s hand holding an ink brush just above a sheet of paper, lamp light"
+      ],
+      "on_screen": "How to study instead: linked video",
+      "start": 39.96,
+      "duration": 5.956
+    }
+  ],
+  "learned_from": "Coordinator review 23 Dec: the story Short 'He Named Every Victim' drew most of launch night's views",
+  "word_timing": "measured",
+  "voice_match": 0.885,
+  "narration_seconds": 45.92,
+  "final_seconds": 45.92,
+  "music_track": "suspense.mp3"
+}

@@ -1,0 +1,139 @@
+{
+  "slug": "short-memory-champions",
+  "format": "short",
+  "series": "60-Second Story",
+  "parent": "greek-memory-palace",
+  "title": "Memory Champions Aren't Born Gifted",
+  "hook_options": [
+    "In 2003, scientists scanned the brains of memory champions."
+  ],
+  "title_options": [
+    "Memory Champions Aren't Born Gifted",
+    "Scientists Scanned Memory Champions' Brains",
+    "What Memory Champions Do Differently"
+  ],
+  "description": "From the full video on the memory palace: the story, the science and how to build your own.",
+  "tags": [
+    "memory champion",
+    "memory palace",
+    "memory",
+    "neuroscience",
+    "method of loci"
+  ],
+  "status": "rendered",
+  "world": "Ancient Greece, about 500 BC: marble and limestone architecture, bronze oil lamps, clay cups, people in plain wool tunics and robes with sandals; no chairs, glasses, candles in candlesticks or modern objects",
+  "cast": {
+    "simonides": "Simonides, a 60-year-old Greek poet with a long white beard, deep-set dark eyes, a weathered tanned face and a cream wool robe with a thin red border",
+    "scopas": "Scopas, a heavy-set wealthy Greek nobleman of about 50, short black curly beard, gold ring, rich purple wool robe",
+    "cicero": "Cicero, a lean Roman statesman of about 50 with short grey hair, clean-shaven, sharp intelligent eyes, a white wool toga with a broad purple stripe",
+    "researcher": "a neuroscientist in his late 30s with short brown hair, a trimmed beard, rimless glasses and a navy sweater over a collared shirt",
+    "student": "a university student in her early 20s with shoulder-length dark curly hair, warm brown skin, a dark green knit sweater and small gold earrings"
+  },
+  "music": "epic-ancient",
+  "footage_source": "ai",
+  "ai_realistic": true,
+  "sources": [
+    {
+      "title": "Maguire et al. (2003), Nature Neuroscience: Routes to remembering: the brains behind superior memory",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12483214/"
+    },
+    {
+      "title": "Dresler et al. (2017), Neuron: Mnemonic training reshapes brain networks (Radboud press release with figures)",
+      "url": "https://www.eurekalert.org/news-releases/750131"
+    }
+  ],
+  "cut": [
+    {
+      "seg": 21
+    },
+    {
+      "seg": 22
+    },
+    {
+      "seg": 23
+    },
+    {
+      "seg": 24
+    },
+    {
+      "seg": 25
+    },
+    {
+      "seg": 26,
+      "on_screen": "The answer: linked video"
+    }
+  ],
+  "segments": [
+    {
+      "text": "In 2003, a team in London scanned the brains of people who win memory championships.",
+      "visual": [
+        "wide: a modern brain-imaging lab with an MRI scanner, cool clean light",
+        "medium: a man in a grey jumper lying on the MRI scanner bed as a technician adjusts it"
+      ],
+      "start": 0.0,
+      "duration": 6.76
+    },
+    {
+      "text": "Their brains looked normal. Their intelligence was normal. What was different was how they remembered.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Normal brains. A different method."
+        },
+        "close-up: a calm young woman with her eyes closed inside an MRI scanner, soft blue light"
+      ],
+      "start": 6.76,
+      "duration": 7.1
+    },
+    {
+      "text": "Most of them were using a spatial strategy, walking through places in their mind. The same idea as Simonides.",
+      "visual": [
+        "wide: an empty hallway inside a home glowing with soft golden light, hazy dreamlike edges",
+        {
+          "graphic": "title",
+          "text": "The same idea as Simonides."
+        }
+      ],
+      "start": 13.86,
+      "duration": 8.22
+    },
+    {
+      "text": "These champions are not born gifted. They train for months and years. The best can memorise around a hundred words in five minutes.",
+      "visual": [
+        {
+          "graphic": "number",
+          "value": "100",
+          "label": "words in five minutes"
+        },
+        "detail: hands fanning a deck of playing cards face down, the patterned backs showing, on a competition table, shallow focus"
+      ],
+      "start": 22.08,
+      "duration": 10.22
+    },
+    {
+      "text": "One of the researchers in this story, Boris Konrad, had been one of the top ten memory athletes in the world himself.",
+      "visual": [
+        "wide: a memory championship hall with rows of empty tables, card decks and small timers on each, bright light",
+        "medium: [researcher] standing by a window in a university office, side view, daylight"
+      ],
+      "start": 32.3,
+      "duration": 7.64
+    },
+    {
+      "text": "Then in 2017, a team led by Martin Dresler asked the real question. Can ordinary people learn it?",
+      "visual": [
+        "wide: an empty university testing room with laptops closed on the desks, natural daylight",
+        "over-shoulder: [researcher] across a table from a volunteer, a laptop open between them, daylight"
+      ],
+      "on_screen": "The answer: linked video",
+      "start": 39.94,
+      "duration": 7.78
+    }
+  ],
+  "learned_from": "Coordinator review 23 Dec: the story Short 'He Named Every Victim' drew most of launch night's views",
+  "word_timing": "measured",
+  "voice_match": 0.982,
+  "narration_seconds": 47.72,
+  "final_seconds": 47.72,
+  "music_track": "epic-ancient.mp3"
+}

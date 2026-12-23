@@ -1,0 +1,139 @@
+{
+  "slug": "short-why-group",
+  "format": "short",
+  "series": "60-Second Method",
+  "parent": "socrates-ask-why",
+  "title": "One Question That Beat Careful Reading",
+  "hook_options": [
+    "You read it three times. Then the exam asked why."
+  ],
+  "title_options": [
+    "One Question That Beat Careful Reading",
+    "Ask Why. Remember More",
+    "The Study Trick From a 1988 Experiment"
+  ],
+  "description": "From the full video on Socrates and the science of asking why.",
+  "tags": [
+    "elaborative interrogation",
+    "study tips",
+    "how to study",
+    "learning science",
+    "memory"
+  ],
+  "status": "rendered",
+  "world": "Ancient Athens, about 402 BC: whitewashed stone and mudbrick houses, a courtyard with a fig tree, stone colonnades, dusty ground, clay oil lamps, papyrus scrolls; men in plain wool cloaks and tunics, sandals or barefoot; no bound books, no glasses, no modern objects",
+  "cast": {
+    "socrates": "Socrates, an Athenian philosopher about 67, balding with a wide snub nose, round bulging eyes, a full untidy grey beard, a plain worn grey-brown wool cloak, barefoot",
+    "meno": "Meno, a wealthy young nobleman about 20, handsome, dark curled hair, a fine dyed blue wool cloak pinned with a gold brooch",
+    "boy": "a thin boy about 13 from a Greek household, short dark hair, a plain rough undyed wool tunic, barefoot",
+    "student": "a university student about 20, short dark curly hair, olive skin, a dark green hoodie"
+  },
+  "music": "inspiring",
+  "footage_source": "ai",
+  "ai_realistic": true,
+  "sources": [
+    {
+      "title": "Pressley, McDaniel, Turnure, Wood & Ahmad (1988), Journal of Educational Psychology 80(3): Elaborative interrogation facilitates acquisition of confusing facts",
+      "url": "https://profiles.wustl.edu/en/publications/elaborative-interrogation-facilitates-acquisition-of-confusing-fa/"
+    },
+    {
+      "title": "Dunlosky et al. (2013), Psychological Science in the Public Interest: Improving students' learning with effective learning techniques",
+      "url": "https://www.psychologicalscience.org/journals/pspi/1529100612453266/"
+    }
+  ],
+  "cut": [
+    {
+      "seg": 0
+    },
+    {
+      "seg": 25,
+      "from_word": 3
+    },
+    {
+      "seg": 26
+    },
+    {
+      "seg": 27
+    },
+    {
+      "seg": 28
+    },
+    {
+      "seg": 29,
+      "on_screen": "The 5 steps: linked video"
+    }
+  ],
+  "segments": [
+    {
+      "text": "You read it three times. It all looked familiar. Then the exam asked why.",
+      "visual": [
+        "wide: [student] alone at a desk in a quiet exam hall, rows of empty desks, a paper in front of him, cold daylight",
+        "detail: a pen hovering over an empty answer box on an exam paper, a hand frozen",
+        "close-up: [student] staring at the paper, jaw tight, cold light"
+      ],
+      "start": 0.0,
+      "duration": 6.94
+    },
+    {
+      "text": "In a set of experiments published in 1988, adults studied lists of facts.",
+      "visual": [
+        "wide: a 1980s psychology lab room with a few adults working alone at wooden desks on printed sheets",
+        "detail: a printed sheet of short typed sentences on a wooden desk, a pencil beside it"
+      ],
+      "start": 6.94,
+      "duration": 6.7
+    },
+    {
+      "text": "Some were told to read each fact carefully and make sure they understood it. That's what most of us do when we study.",
+      "visual": [
+        "over-shoulder: an adult reading a typed sheet, finger following the lines, fluorescent light"
+      ],
+      "start": 13.64,
+      "duration": 7.22
+    },
+    {
+      "text": "Others had to answer one question about each fact. Why would that make sense?",
+      "visual": [
+        "detail: a pencil writing the word why next to a typed sentence",
+        {
+          "graphic": "title",
+          "text": "Why would that make sense?"
+        }
+      ],
+      "start": 20.86,
+      "duration": 6.14
+    },
+    {
+      "text": "On the memory test, the why group did much better. Researchers call this elaborative interrogation. It just means asking why.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Asking why: much better memory",
+          "sub": "Pressley and colleagues, 1988"
+        },
+        {
+          "graphic": "title",
+          "text": "Elaborative interrogation",
+          "sub": "a fancy name for asking why"
+        }
+      ],
+      "start": 27.0,
+      "duration": 10.86
+    },
+    {
+      "text": "Why does it work? A why question makes you connect the new fact to things you already know. And connected memories are easier to find later.",
+      "visual": [
+        "close-up: [student] pausing, looking up from his notes as an idea lands, lamp light",
+        "detail: a hand drawing arrows between words on a notebook page"
+      ],
+      "on_screen": "The 5 steps: linked video",
+      "start": 37.86,
+      "duration": 9.93
+    }
+  ],
+  "word_timing": "measured",
+  "voice_match": 0.973,
+  "narration_seconds": 47.79,
+  "final_seconds": 47.79,
+  "music_track": "inspiring.mp3"
+}

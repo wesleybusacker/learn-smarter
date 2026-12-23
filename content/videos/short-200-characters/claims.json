@@ -1,0 +1,44 @@
+[
+  {
+    "seg": 0,
+    "claim": "boys began around seven",
+    "source": "https://factsanddetails.com/china/cat2/4sub9/entry-5385.html",
+    "source_says": "Fairbank: a boy began at age seven or so",
+    "checked": "2026-12-23"
+  },
+  {
+    "seg": 1,
+    "claim": "200 characters a day (Fairbank)",
+    "source": "https://factsanddetails.com/china/cat2/4sub9/entry-5385.html",
+    "source_says": "memorizing a passage of 200 characters a day",
+    "checked": "2026-12-23"
+  },
+  {
+    "seg": 2,
+    "claim": "about six years, Four Books and Five Classics, over 400,000 characters",
+    "source": "https://factsanddetails.com/china/cat2/4sub9/entry-5385.html",
+    "source_says": "in about six years memorized the 4 books and 5 classics, which totaled 431,000 characters",
+    "checked": "2026-12-23"
+  },
+  {
+    "seg": 3,
+    "claim": "many sat exams into their thirties",
+    "source": "https://en.wikipedia.org/wiki/Imperial_examination",
+    "source_says": "jinshi in their thirties, the average age; successful candidates on average a little over 30",
+    "checked": "2026-12-23"
+  },
+  {
+    "seg": 4,
+    "claim": "odds about one in 330 in some places",
+    "source": "https://factsanddetails.com/china/cat2/4sub9/entry-5385.html",
+    "source_says": "reaching as low as one in 333 in some prefectures (Song dynasty)",
+    "checked": "2026-12-23"
+  },
+  {
+    "seg": 5,
+    "claim": "misquote one character and you failed",
+    "source": "https://en.wikipedia.org/wiki/Imperial_examination",
+    "source_says": "Exact quotes from the classics were required; misquoting even one character or writing it in the wrong form meant failure",
+    "checked": "2026-12-23"
+  }
+]
