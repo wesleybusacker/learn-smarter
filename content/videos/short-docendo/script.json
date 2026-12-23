@@ -22,7 +22,7 @@
     "study tips",
     "learning by teaching"
   ],
-  "status": "rendered",
+  "status": "scheduled",
   "world": "Ancient Rome, about 62 to 65 AD: marble architecture, cypress and olive trees, papyrus scrolls and wax tablets, small open clay oil lamps with a single bare flame, men in white or cream wool togas and tunics; no bound books, no glasses, no modern objects",
   "cast": {
     "seneca": "Seneca, a Roman philosopher in his mid-60s, balding with short grey hair at the sides, a short grey beard, a thin intelligent face with deep lines, a cream wool toga",
@@ -138,5 +138,8 @@
   "voice_match": 0.979,
   "narration_seconds": 47.97,
   "final_seconds": 47.97,
-  "music_track": "inspiring.mp3"
+  "music_track": "inspiring.mp3",
+  "youtube_id": "4sK1ljLULZU",
+  "publish_at": "2026-12-27T16:00:00Z",
+  "channel_id": "UCz9Ahuyfn3Vfoe791i4SbiQ"
 }
