@@ -1,6 +1,22 @@
 # Free growth: community posts and comments on other channels
 
-Nothing here costs money, and Wesley approves the wording before anything goes public.
+Nothing here costs money. On 23 Dec 2026 Wesley said the channel can keep doing this by itself, as long as everything is
+checked and double-checked, all facts are true, it adds valuable insight, and nobody gets angry with the page.
+
+## Checks before anything goes public (every post and comment, no exceptions)
+1. First fact check: open the source and find the exact line that supports each number, name, date and claim.
+2. Second fact check: after the wording is final, reopen the source (or a second independent one) and compare word by
+   word. Small words count ("only", "just", "all"). If either check can't confirm it, cut it.
+3. Comments: read the whole transcript and the top comments first. The comment must fit what the video really says and
+   tell its viewers something useful they didn't get. If there is nothing useful to add, don't comment.
+4. Annoyance check: no correcting or showing up the creator, no arguing, no politics, religion, health, grief or
+   tragedy, no jokes at anyone's expense, no links, no mention of our channel, no invented experience.
+5. Not repetitive: no fact or sentence shape reused from the log below, and never two comments on one channel in a month.
+6. Limits: two community posts a week, at most four comments a week and two a day. Read it back once it is live.
+7. If a comment gets an angry reply, don't argue. Stop commenting and take it to Wesley. Also take anything that can't be
+   confirmed, or that could upset someone, to Wesley instead of posting it.
+Record the source for each fact and the link of each comment here.
+
 Status on 23 Dec 2026: Wesley approved all four posts and all four comments. The posts are scheduled on YouTube. Post as the new channel only (Chrome Browser 2).
 
 Channel page checked 23 Dec: banner, picture, trailer, keywords, subscribe watermark, planner link, playlists
