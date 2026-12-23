@@ -1,0 +1,41 @@
+[
+  {
+    "seg": 0,
+    "claim": "philosopher, playwright, tutor to young Nero, adviser",
+    "source": "https://www.worldhistory.org/seneca/",
+    "source_says": "playwright as well as a philosopher; took over as Nero's tutor when Nero was twelve; tutor and advisor to Nero",
+    "checked": "2026-12-23"
+  },
+  {
+    "seg": 1,
+    "claim": "around 62 he retired and wrote letters",
+    "source": "https://en.wikipedia.org/wiki/Moral_Epistles",
+    "source_says": "retirement from public life around spring of the year 62; letters written in the last two or three years of his life",
+    "checked": "2026-12-23"
+  },
+  {
+    "seg": 2,
+    "claim": "Lucilius, a Roman official in Sicily",
+    "source": "https://en.wikipedia.org/wiki/Moral_Epistles",
+    "source_says": "the then procurator of Sicily",
+    "checked": "2026-12-23"
+  },
+  {
+    "seg": 3,
+    "claim": "letters survive; about living well, fear, wisdom",
+    "source": "https://en.wikipedia.org/wiki/Moral_Epistles",
+    "source_says": "Stoic themes: contempt of death, virtue, inner life and the joy that comes from wisdom",
+    "checked": "2026-12-23"
+  },
+  {
+    "seg": 4,
+    "claim": "would refuse wisdom if he had to keep it to himself",
+    "source": "https://extra.shu.ac.uk/emls/iemls/stoics/seneca_epistles_book_1.html",
+    "source_says": "Letter 6: if wisdom were given me under the express condition that it must be kept hidden and not uttered, I should refuse it",
+    "checked": "2026-12-23"
+  },
+  {
+    "seg": 5,
+    "no_claim": "interpretation, not a factual claim"
+  }
+]

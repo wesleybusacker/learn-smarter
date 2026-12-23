@@ -1,0 +1,45 @@
+[
+  {
+    "seg": 0,
+    "claim": "2003, London team scanned brains of memory champions",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/12483214/",
+    "source_says": "Maguire et al. 2003, Nature Neuroscience (UCL); fMRI and structural scans of superior memorizers",
+    "checked": "2026-12-23",
+    "open": "PubMed abstract doesn't name London; the authors are at UCL (Maguire)"
+  },
+  {
+    "seg": 1,
+    "claim": "brains and intelligence normal",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/12483214/",
+    "source_says": "superior memory was not driven by exceptional intellectual ability or structural brain differences",
+    "checked": "2026-12-23"
+  },
+  {
+    "seg": 2,
+    "claim": "most used a spatial strategy",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/12483214/",
+    "source_says": "superior memorizers used a spatial learning strategy, engaging brain regions such as the hippocampus",
+    "checked": "2026-12-23"
+  },
+  {
+    "seg": 3,
+    "claim": "train months and years; best memorise about 100 words in five minutes",
+    "source": "https://www.eurekalert.org/news-releases/750131",
+    "source_says": "trained for months and years using mnemonic strategies; about five hundred digits or a hundred words in five minutes",
+    "checked": "2026-12-23"
+  },
+  {
+    "seg": 4,
+    "claim": "Boris Konrad had been a top ten memory athlete",
+    "source": "https://www.eurekalert.org/news-releases/750131",
+    "source_says": "Konrad was among the top ten memory athletes in the world a few years before the study",
+    "checked": "2026-12-23"
+  },
+  {
+    "seg": 5,
+    "claim": "2017 team led by Martin Dresler",
+    "source": "https://www.eurekalert.org/news-releases/750131",
+    "source_says": "Dresler et al. 2017, Neuron",
+    "checked": "2026-12-23"
+  }
+]
