@@ -134,6 +134,8 @@ Shorts (30-60 seconds is the sweet spot; hard limit 180):
 - Cut from a long video's best moment; set `parent`. One technique or one surprising finding.
 - Segment 1 is the hook: 6-12 words, a question or a surprising claim, paid off by the end.
 - End by pointing to the full video ("Full method in the linked video").
+- The last line before that must say something new and punchy. Never repeat a fact or statistic already used in the Short
+  ("The Exam Where 99% Failed" ended on a second pass rate). Aim for 45-55 seconds.
 - Shorts don't need an `offer`.
 
 Both: plain spoken English, short sentences, numbers written as words where the voice should say
