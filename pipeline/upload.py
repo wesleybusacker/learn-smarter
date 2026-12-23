@@ -32,7 +32,8 @@ def build_description(spec: dict, cfg: dict) -> str:
     parts = []
     line = offer_line(spec)
     if line and spec.get("format") == "long":
-        second = offer_line(spec, "offer_2")  # optional paid follow-up, on the line under the free offer
+        # paid follow-up on the line under the free offer; every long video carries it unless it names another
+        second = offer_line({"offer_2": "exam-revision-system", **spec}, "offer_2")
         parts.append(line + ("\n" + second if second else ""))  # first lines: they show above "...more"
     parts.append(spec.get("description", "").strip())
     if spec.get("chapters"):
