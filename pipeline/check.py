@@ -8,7 +8,8 @@ from __future__ import annotations
 import re
 import sys
 
-from .common import all_specs, config, fmt_settings, load_spec, products
+from .claims import claim_problems, open_points
+from .common import all_specs, config, fmt_settings, golive_notes, load_spec, products, visuals
 
 REQUIRED = ["title", "description", "segments", "format", "series"]
 
@@ -117,6 +118,26 @@ def check(slug: str) -> int:
 
     if spec.get("ai_realistic") is None:
         warnings.append("set 'ai_realistic' true/false so the upload discloses realistic AI visuals correctly")
+
+    # Every factual line is matched to what its source says. Videos already on YouTube are left alone.
+    if spec.get("segments"):
+        problems = claim_problems(slug, spec)
+        (warnings if spec.get("youtube_id") else errors).extend(problems)
+        warnings.extend(f"claim not fully confirmed, {p}" for p in open_points(slug))
+
+    # The first 15 seconds need a new shot every 2-3 seconds (video 1 held one for about 7).
+    for seg in spec.get("segments", []):
+        if seg.get("start") is None or seg["start"] >= 15:
+            continue
+        held = seg.get("duration", 0) / max(1, len(visuals(seg)))
+        if held > 4:
+            warnings.append(f"opening: a shot at {seg['start']:.0f}s holds about {held:.0f}s; add a visual to that segment")
+
+    # What we need on launch day has to exist before launch day.
+    if spec.get("status") in ("rendered", "approved") and not golive_notes(slug).get("pinned_comment"):
+        errors.append("no 'pinned_comment' in golive.json: write it now so it can go up the minute the video is public")
+    if spec.get("status") != "published" and "learned_from" not in spec and not spec.get("youtube_id"):
+        warnings.append("no 'learned_from': name the lesson or experiment from data/stats/next-brief.md this video applies")
 
     # Repetition guard: compare with the 30 most recent other videos of the same format.
     mine = words(text)

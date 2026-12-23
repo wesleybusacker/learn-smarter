@@ -11,6 +11,8 @@ At the start of every task read, in this order:
 3. `lessons.md` (what the owner has learned works and doesn't; it overrides your defaults)
 4. `docs/process-lessons.md` (production lessons: what broke and the rule that prevents it). Add a
    line to it whenever something goes wrong or a fix works.
+5. `data/stats/next-brief.md` (what last week's numbers say to do next), if it exists
+6. `docs/go-live.md` before touching anything on YouTube
 
 ## How the channel makes money
 
@@ -44,7 +46,13 @@ in 12 months or 20M Shorts views in 90 days, so long-form watch time is what cou
 7. **Owner approves everything public.** You may script and render freely. You may only run
    `pipeline.upload` on videos the owner approved in this session via /review (status `approved`).
    Uploads are private and scheduled.
-8. **Audience is 16+.** `made_for_kids` stays false; never write for children.
+8. **Nothing is "ready" or "done" by eye.** Tell the owner a video is ready only after
+   `pipeline.golive` prints PASS for it, and finished only after `pipeline.golive --live` does.
+   Every factual line needs an entry in `claims.json`, checked against the opened source after the
+   script is written. Small words count: "just once" was wrong when the scores around it were right.
+9. **Look up what a platform allows before saying it can't.** Link the help page. (We told the owner
+   Shorts can't use custom thumbnails; they can.)
+10. **Audience is 16+.** `made_for_kids` stays false; never write for children.
 
 ## The owner learns, you assist
 
@@ -153,6 +161,10 @@ them, and no claim without a source.
 - `python -m pipeline.imagecheck <slug>` - review AI images with free Gemini vision, remake the misses
 - `python -m pipeline.music "<mood>" <name>` - make a free instrumental track (Lyria RealTime)
 - `python -m pipeline.tts|align|footage|render <slug>` - single steps
+- `python -m pipeline.claims <slug>` - factual lines not yet checked against their source
+- `python -m pipeline.captions <slug>` - exact captions from the script and the measured timing
+- `python -m pipeline.golive <slug> <readback.json> [--live]` - does YouTube match the plan? The only way to call a video ready
+- `python -m pipeline.insights <date>` - the week's numbers, where viewers left, and whether there's enough data to judge
 - `python -m pipeline.upload <slug>` - upload an approved video, schedule it
 - `python -m pipeline.stats` - performance, sign-ups and sales per video
 

@@ -1,10 +1,18 @@
 ---
-description: Weekly review of views, retention, sign-ups and sales, and next week's experiment
+description: Weekly review of views, retention, clicks, sign-ups and sales, and what the next videos should do differently
 ---
-1. Ask the owner to update data/sales.csv with this week's sign-ups and sales per video (from their store and email tool; the tracking tags show which video sent them), and to read out from YouTube Studio for each new video: impressions click-through rate, and for Shorts the "stayed to watch" percentage. These aren't available through the API.
-2. Run `python -m pipeline.stats`.
-3. Compare videos on: average % viewed, views, click-through rate, sign-ups per 1,000 views, sales. Which hooks, topics, lengths and offers did best? Use the numbers; say when a sample is too small to judge.
-4. Check last week's experiment in lessons.md: what was predicted, what happened.
-5. Write data/stats/weekly_<today>.md: what worked (with numbers), what to stop, ONE experiment for next week (one variable, with a prediction), and progress toward the Partner Program (watch hours in the last 365 days, subscribers) if the owner shares them.
-6. Propose 1-3 new lessons for lessons.md and any config changes; ask before applying them.
-$ARGUMENTS
+Everything is read for the owner; ask them for nothing. Use `execute_zapier_read_action` (`_zap_raw_request`, tool `youtube_make_api_get_request`, connection_id 024a995a-5958-8157-b11a-efa787c1ee68). Data lags 2-3 days, so end the period 3 days ago. $ARGUMENTS
+
+1. **Read.** Save each answer in data/stats/<today>/, copied exactly:
+   - `analytics.json`: https://youtubeanalytics.googleapis.com/v2/reports with ids=channel==MINE, startDate=2026-12-23, endDate, dimensions=video, metrics=views,engagedViews,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,subscribersGained,likes,comments,shares, sort=-views, maxResults=50
+   - `retention_<slug>.json`, only for long videos with 100+ views: same address, dimensions=elapsedVideoTimeRatio, metrics=audienceWatchRatio,relativeRetentionPerformance, filters=video==<id>
+   - `sales.json`: Gumroad list_sales since launch as [{"campaign": utm_campaign, "price_cents": n}]. Leave out orders by the owner and family, and never save an email address.
+   - `studio.json` if Chrome is reachable (Studio > Analytics, new channel): impressions and click-through rate per video, and "stayed to watch" for Shorts. The API doesn't have these.
+   - Comments: one commentThreads read for the channel. Note questions viewers ask more than once.
+2. **Compute.** `python -m pipeline.insights <today>`. It says which videos have enough views to judge, and which words were being spoken where viewers left.
+3. **Explain.** For each big drop, look at that segment: the line, the shots, how long they held. Compare videos of the same format and similar age only. A video marked "no" in the last column proves nothing, good or bad. Say "too early" instead of guessing; one video is an example, not a pattern.
+4. **Last experiment.** In lessons.md, compare the prediction with the result.
+5. **Write `data/stats/next-brief.md`** (replace it; under 200 words). The next scripts are written from it: what to repeat, what to change and where, this week's ONE experiment with a prediction, the next 3 topics in order with the reason, and which of these rest on data and which are guesses.
+6. **Lessons.** Propose a lesson for lessons.md only when at least 3 judged videos point the same way or viewers keep saying it, with the numbers. The owner decides on a card. A change of direction, offer or product is also the owner's.
+7. **Process.** List anything that slipped this week. Each gets a check that fails by itself, and a line in docs/process-lessons.md.
+8. Commit, push, and tell the owner in under 120 words: the one thing learned, what the next video will do about it, and progress towards 8,000 watch hours.

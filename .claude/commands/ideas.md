@@ -1,7 +1,7 @@
 ---
 description: Propose video ideas, each matched to an offer
 ---
-Read config/channel.yaml, config/products.yaml, lessons.md, the newest data/trends/summary_*.md, content/ideas.md and the titles of everything in content/videos/. $ARGUMENTS
+Read config/channel.yaml, config/products.yaml, lessons.md, data/stats/next-brief.md, the newest data/trends/summary_*.md, content/ideas.md and the titles of everything in content/videos/. $ARGUMENTS
 
 Propose 10 ideas spread across the series. For each give: working title (under 60 characters), series, format (long or short), the viewer's problem in one line, the payoff, one credible source to verify it, a visual plan (stock searches, screen recordings or diagrams the owner could make), and the offer:
 - an existing product id from config/products.yaml, or

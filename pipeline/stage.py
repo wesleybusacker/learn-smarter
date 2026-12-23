@@ -36,7 +36,7 @@ def signed_url(name: str) -> str:
     user, token = os.environ["KAGGLE_USERNAME"], os.environ["KAGGLE_API_TOKEN"]
     url = f"https://www.kaggle.com/api/v1/datasets/download/{user}/{DATASET}/{name}"
     opener = urllib.request.build_opener(_NoRedirect)
-    for _ in range(20):
+    for _ in range(5):
         req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
         try:
             opener.open(req)
@@ -45,7 +45,7 @@ def signed_url(name: str) -> str:
                 return e.headers["Location"]
             if e.code == 429:  # Kaggle limits this server's address; retrying only extends the block
                 raise SystemExit("Kaggle says too many requests (429). Stop and use the Studio drag-in route.")
-        time.sleep(15)  # the new version is still processing
+        time.sleep(60)  # the new version is still processing; few, slow checks (Kaggle limits this server)
     raise SystemExit(f"Kaggle did not serve {name} yet; rerun in a minute.")
 
 

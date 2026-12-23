@@ -75,6 +75,12 @@ def save_spec(slug: str, spec: dict) -> None:
     path.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def golive_notes(slug: str) -> dict:
+    """golive.json: the pinned comment text, and proof of the steps only Studio can show."""
+    path = video_dir(slug) / "golive.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
 def set_status(slug: str, status: str) -> None:
     if status not in STATUSES:
         raise ValueError(f"Unknown status {status}")

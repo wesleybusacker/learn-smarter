@@ -16,7 +16,7 @@ Only upload videos the owner approved (status `approved`). Uploads are private a
    embeddable, publicStatsViewable) plus `containsSyntheticMedia: true`. Leaving a field out resets it.
 5. Zapier `add_video_to_playlist`: Memory Techniques `PLX7AYABm5I2E`, How to Study `PLdDOuoBLzW_w`,
    Great Minds `PLOXR71xKt8ow`. (Old channel, now unused: PLBDcsYbI1Y3A, PLZqnzsHcQPDA, PLCWJgToyQk7o.)
-6. Record `youtube_id` and status `scheduled` in script.json; commit.
+6. Then follow docs/go-live.md, captions and `pipeline.golive` included. Record `youtube_id` and status `scheduled` in script.json; commit.
 
 Needs the channel's one-time verification (Studio only): custom thumbnails, clickable description links,
 a Short's "Related video". Zapier `upload_video_thumbnail` works once the channel is verified.
@@ -31,4 +31,4 @@ fill in the details there; check again before relying on Zapier for a week's bat
 
 
 ## Channel move (22 Dec 2026)
-The live channel is now UCz9Ahuyfn3Vfoe791i4SbiQ (phone verified). Pass Zapier connection_id `024a995a-5958-8157-b11a-efa787c1ee68` on EVERY YouTube call; the default connection 027ff314... is the old channel UC7InLMPgRepUGlY8dBFa0iA (videos left private, nothing deleted). Phone verification gives thumbnails; clickable links and a Short's related video need advanced features.
+The live channel is now UCz9Ahuyfn3Vfoe791i4SbiQ (phone verified). Pass Zapier connection_id `024a995a-5958-8157-b11a-efa787c1ee68` on EVERY YouTube call; the old channel is 027ff314... / UC7InLMPgRepUGlY8dBFa0iA (videos left private, nothing deleted). It was still Zapier's default on 23 Dec, and the direct `youtube_*` tools ignore connection_id, so two replies went out under the old name. The default is now the new channel; post only through `execute_zapier_write_action` and check the channel id in the answer. Phone verification gives thumbnails; clickable links and a Short's related video need advanced features.

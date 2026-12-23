@@ -4,6 +4,29 @@ What we've learned about *making* the videos. lessons.md is for what the audienc
 this file is for production: what broke, what fixed it, and the rule that stops it happening again.
 Read it before /make. Add a line every time something goes wrong or a fix works. Newest first per section.
 
+## Launch day, 23 Dec 2026: what slipped and what now stops it
+Every item had been "checked" by reading it over. The fix each time is something that fails by itself.
+- Two of three long videos had no $19 link after being reported ready. The check looked at what was there, not at
+  what should be. Now: `pipeline.golive` compares YouTube with script.json and products.yaml.
+- "Read it just once" (video 2 and a Short): the source was listed and the scores right, but nobody compared that
+  phrase with the study's method. Now: `claims.json`, one entry per factual line, or `pipeline.check` fails.
+  When a line is wrong, search every Short cut from it.
+- Automatic captions were wrong in video 1's first line, and were reported as "should be accurate" unseen.
+  Now: `pipeline.captions` before launch, and golive fails without them.
+- Pinned comments came 13 minutes late, and a "publish now" waited over 5: the thread was rendering.
+  Now: the text is written before launch (`golive.json`), and launch steps belong to a thread that doesn't render.
+- Two replies went out as the old channel: Zapier's default was still the old account and the direct tools ignore
+  connection_id. Now: the default is the new channel. When an account changes, change the default the same day.
+- "Shorts don't need thumbnails": said from memory. Now: rule 9 in CLAUDE.md.
+- The owner got an old launch date because the change was agreed in one thread only. Now: dates are read from
+  YouTube or script.json, and a changed date is passed to the coordinator in the same turn.
+- Status checks every 15 to 60 seconds added to Kaggle's block. Now: animate.py asks every 10 minutes and
+  stage.py every minute, 5 times at most; both stop at the first 429.
+- The Monday review was paused on 19 Dec with everything else and nobody switched it back on. Rule: when pausing
+  something, schedule or write down what turns it back on.
+- `main` was nine days behind the working branch, so new threads read old rules. Rule: merge finished process
+  changes into `main` the same week.
+
 ## Research and fact-checking
 - 2026-12-14: Video 2 mixed numbers from two experiments in one study (Roediger & Karpicke 2006:
   5-minute numbers from Exp 1, 1-week numbers from Exp 2). Rule: when a paper has several experiments,
@@ -103,4 +126,4 @@ Read it before /make. Add a line every time something goes wrong or a fix works.
 - 2026-12-17: Zapier throttled a 6th upload in one day ('throttled without retry'), twice, 15 min apart. Spread uploads: no more than about 4 a day; retry the next morning.
 - 2026-12-18: the AI thumbnail scene for video 3 came out modern (shirt, pen, desk lamp) despite the Roman world. Check the scene before sending; an approved still from footage/ with the subject shifted to one side works well.
 - 2026-12-18: in a vertical Short, the 3D parallax move warped a close-up face at the end of the shot (fine in the wide long video). Look at the last second of each face close-up in Shorts; switch it off per shot with "no_parallax": ["seg_03_b"] in script.json.
-- 23 Dec: Kaggle's API answered 429 TooManyRequests for over a day. An unauthenticated call from this cloud server also got 429, while the same call from Wesley's home browser worked, so the limit is on the cloud server's shared internet address, not his account or key. Rules: keep Kaggle API calls few (no status loops: animate.py polls every 60 s and stage.py retries every 15 s); never retry a 429 in a loop; when Kaggle API is blocked, have Wesley drag final files into Studio and do the rest through Zapier.
+- 23 Dec: Kaggle's API answered 429 TooManyRequests for over a day. An unauthenticated call from this cloud server also got 429, while the same call from Wesley's home browser worked, so the limit is on the cloud server's shared internet address, not his account or key. Rules: keep Kaggle API calls few (no tight status loops); never retry a 429 in a loop; when Kaggle API is blocked, have Wesley drag final files into Studio and do the rest through Zapier.

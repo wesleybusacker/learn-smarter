@@ -225,7 +225,7 @@ def fetch(slug: str, user: str | None = None, tag: str | None = None, timeout_mi
         if time.time() - start > timeout_min * 60:
             raise SystemExit(f"still running after {timeout_min} min; run `python -m pipeline.animate {slug} --fetch` later")
         print(f"  {status.strip()} ({(time.time() - start) / 60:.0f} min)")
-        time.sleep(60)
+        time.sleep(600)  # clips take hours; a check a minute helped get this server blocked (Dec 2026)
     folder = video_dir(slug) / "footage"
     stills = folder / "stills"
     stills.mkdir(exist_ok=True)
