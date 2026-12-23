@@ -44,6 +44,9 @@ def build_description(spec: dict, cfg: dict) -> str:
     if spec.get("affiliate_links"):
         parts.append("\n".join(spec["affiliate_links"]) + "\n" + cfg["description"]["affiliate_note"])
     credits = spec.get("footage_credits")
+    if isinstance(credits, dict) and spec.get("cut"):  # a Short credits only the parent's pictures it shows
+        used = {f"seg_{c['seg']:02d}" for c in spec["cut"]}
+        credits = {k: v for k, v in credits.items() if k[:6] in used}
     if isinstance(credits, dict) and credits:  # Wikimedia Commons pictures: name, author and licence each
         parts.append("Historical images:\n" + "\n".join(f"- {c}" for c in dict.fromkeys(credits.values())))
     elif credits:
