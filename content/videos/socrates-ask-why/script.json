@@ -74,7 +74,7 @@
     "study smarter"
   ],
   "offer": "forgetting-curve-planner",
-  "status": "approved",
+  "status": "scheduled",
   "ai_realistic": true,
   "footage_source": "ai",
   "music": "inspiring",
@@ -779,5 +779,7 @@
   "music_track": "inspiring.mp3",
   "thumbnail_text": "HE NEVER GAVE ANSWERS",
   "review_notes": "Approved by owner 23 Dec 2026 (video and thumbnail \"HE NEVER GAVE ANSWERS\").",
-  "publish_at": "2026-12-29T15:00:00Z"
+  "publish_at": "2026-12-29T15:00:00Z",
+  "youtube_id": "ZQrbV_6CJmg",
+  "channel_id": "UCz9Ahuyfn3Vfoe791i4SbiQ"
 }

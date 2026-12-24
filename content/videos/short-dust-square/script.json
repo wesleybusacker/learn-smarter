@@ -20,7 +20,7 @@
     "geometry",
     "ancient greece"
   ],
-  "status": "rendered",
+  "status": "scheduled",
   "world": "Ancient Athens, about 402 BC: whitewashed stone and mudbrick houses, a courtyard with a fig tree, stone colonnades, dusty ground, clay oil lamps, papyrus scrolls; men in plain wool cloaks and tunics, sandals or barefoot; no bound books, no glasses, no modern objects",
   "cast": {
     "socrates": "Socrates, an Athenian philosopher about 67, balding with a wide snub nose, round bulging eyes, a full untidy grey beard, a plain worn grey-brown wool cloak, barefoot",
@@ -173,5 +173,9 @@
   "voice_match": 0.98,
   "narration_seconds": 71.92,
   "final_seconds": 71.92,
-  "music_track": "inspiring.mp3"
+  "music_track": "inspiring.mp3",
+  "youtube_id": "f_-gpXybyIQ",
+  "publish_at": "2026-12-29T16:00:00Z",
+  "channel_id": "UCz9Ahuyfn3Vfoe791i4SbiQ",
+  "related_video": "ZQrbV_6CJmg"
 }

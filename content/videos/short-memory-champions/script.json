@@ -20,7 +20,7 @@
     "neuroscience",
     "method of loci"
   ],
-  "status": "rendered",
+  "status": "scheduled",
   "world": "Ancient Greece, about 500 BC: marble and limestone architecture, bronze oil lamps, clay cups, people in plain wool tunics and robes with sandals; no chairs, glasses, candles in candlesticks or modern objects",
   "cast": {
     "simonides": "Simonides, a 60-year-old Greek poet with a long white beard, deep-set dark eyes, a weathered tanned face and a cream wool robe with a thin red border",
@@ -135,5 +135,9 @@
   "voice_match": 0.982,
   "narration_seconds": 47.72,
   "final_seconds": 47.72,
-  "music_track": "epic-ancient.mp3"
+  "music_track": "epic-ancient.mp3",
+  "youtube_id": "zP1L9ezKZVM",
+  "publish_at": "2026-12-26T16:00:00Z",
+  "channel_id": "UCz9Ahuyfn3Vfoe791i4SbiQ",
+  "related_video": "ZQhXbbkwCwQ"
 }
