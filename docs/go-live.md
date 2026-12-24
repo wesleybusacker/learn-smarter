@@ -40,7 +40,13 @@ In Chrome, "Browser 2" is the new channel and "Browser 1" the old one: check the
 2. Short: set Related video to its long video. YouTube only offers public ones, so a launch-day Short is
    linked between 17:00 and 18:00. Long: change the end screen of the video that teased this one.
 3. Add `pinned` (and `related_video`) to golive.json, then run the read-back again with `--live`.
-4. If the laptop or Chrome isn't reachable, post the comment anyway, and tell the owner the pin is waiting.
+4. The owner's laptop is often off at launch time. That's normal: don't ask them to turn it on and don't report it.
+   Post the comment on time from the cloud and write `"todo_chrome": ["pin <comment id>", ...]` in golive.json.
+   The catch-up task (7:40 AM and 9:40 PM) does those steps when Chrome is on, records the proof, removes
+   the todo and runs `--live`. Only then is the video finished.
+   Needs Chrome: pinning, Related video, end screens, the AI label check, thumbnail tests. Everything else works from the cloud.
+   Do every Chrome step that can be done early as soon as Chrome is on. Related video only takes a public or
+   unlisted video, so a Short that goes out on the same day as its long video waits for the catch-up.
 
 ## If something is wrong after it's live
 Descriptions, captions, comments, thumbnails and end screens can be fixed in place. Words in the video
