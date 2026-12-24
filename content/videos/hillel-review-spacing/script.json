@@ -1,0 +1,666 @@
+{
+  "slug": "hillel-review-spacing",
+  "format": "long",
+  "series": "Ancient Method, Modern Proof",
+  "parent": null,
+  "title": "When to Review So You Never Forget (Spaced Repetition)",
+  "hook_options": [
+    "Reviewing something a hundred times is not the same as a hundred and one.",
+    "Thirteen study sessions did the work of twenty-six. The only change was the gap between them.",
+    "A teacher in Jerusalem said one extra review changes everything. He was half right.",
+    "Cramming feels productive. Two hundred and fifty-nine experiments say otherwise.",
+    "There's a best day to review what you learned. Here's how to find it."
+  ],
+  "hook_reasons": [
+    "Story paradox from the source, fits the series.",
+    "Opens on numbers, the brief's open question.",
+    "Story plus twist.",
+    "Strong evidence frame; slightly confrontational.",
+    "Clear practical promise; less curiosity."
+  ],
+  "title_options": [
+    "When to Review So You Never Forget (Spaced Repetition)",
+    "Study Half as Much, Remember the Same",
+    "The 2,000-Year-Old Rule for Reviewing (Science Agrees)",
+    "Stop Cramming: The Best Time to Review",
+    "How Far Apart Should You Review? Science Answers"
+  ],
+  "title_reasons": [
+    "Search phrase 'spaced repetition' plus a clear promise.",
+    "Big but backed by Bahrick (13 vs 26 sessions).",
+    "Matches the channel's history framing.",
+    "Search-friendly, negative frame.",
+    "Question title, direct and searchable."
+  ],
+  "description": "Around two thousand years ago, Hillel taught that reviewing a hundred and one times beats a hundred. Modern memory research agrees the extra review matters, but finds that when you review matters even more. This video covers the spacing effect, a nine-year vocabulary study and a 1,354-person experiment, then gives you a simple plan for when to review.",
+  "tags": [
+    "spaced repetition",
+    "spacing effect",
+    "how to study",
+    "when to review",
+    "study tips",
+    "cramming",
+    "forgetting curve",
+    "active recall",
+    "learning science",
+    "ancient wisdom",
+    "study smarter",
+    "talmud"
+  ],
+  "offer": "forgetting-curve-planner",
+  "status": "scripted",
+  "ai_realistic": true,
+  "footage_source": "ai",
+  "music": "inspiring",
+  "learned_from": "Brief 23 Dec (no viewer data yet): new shot every 2-3 s in first 15 s; studies' methods checked in claims.json; second number-led hook option to test the number-vs-story question.",
+  "world": "Present day: a small student flat with a desk lamp, a university library, paper notebooks and index cards, a phone face-down, people in ordinary modern clothes; no ancient clothing, no readable text",
+  "cast": {
+    "hillel": "Hillel, a Jewish teacher in Jerusalem about 70, slight build, a long white beard, kind deep-set eyes, a plain undyed wool robe and a white head covering",
+    "student_old": "Bar Hei Hei, a young man about 25, dark curly beard, a plain brown wool robe, intense eyes",
+    "student": "a university student about 20, a young woman with curly dark hair tied up, warm brown skin, small silver hoop earrings, an oversized grey hoodie"
+  },
+  "thumbnail": {
+    "scene": "close-up: [hillel] holding up one finger, warm dawn light on pale stone",
+    "text_options": [
+      "101 > 100",
+      "ONE MORE TIME",
+      "HALF THE WORK"
+    ],
+    "text_side": "left"
+  },
+  "sources": [
+    {
+      "title": "Babylonian Talmud, Chagigah 9b: Hillel and Bar Hei Hei (All Daf summary)",
+      "url": "https://alldaf.org/p/118656"
+    },
+    {
+      "title": "Ohr Somayach, Talmud Tips Chagiga 6-12",
+      "url": "https://ohr.edu/6024"
+    },
+    {
+      "title": "Hillel the Elder (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Hillel_the_Elder"
+    },
+    {
+      "title": "Spacing effect: Ebbinghaus 1885; Cepeda et al. 2006 (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Spacing_effect"
+    },
+    {
+      "title": "Bahrick, Bahrick, Bahrick & Bahrick (1993), Psychological Science: Maintenance of foreign language vocabulary and the spacing effect",
+      "url": "https://digitalcommons.fiu.edu/psychology_fac/50"
+    },
+    {
+      "title": "Cepeda, Vul, Rohrer, Wixted & Pashler (2008), Psychological Science: Spacing effects in learning, a temporal ridgeline of optimal retention",
+      "url": "https://escholarship.org/content/qt0kp5q19x/qt0kp5q19x.pdf?t=lnry4n"
+    },
+    {
+      "title": "Cepeda et al. (2008) abstract, PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19076480/"
+    },
+    {
+      "title": "York University YFile (2007): how long to wait before reviewing",
+      "url": "https://www.yorku.ca/yfile/?p=9454"
+    },
+    {
+      "title": "Talmud: Babylonian Talmud compiled mainly in the 5th and 6th centuries CE (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Talmud"
+    }
+  ],
+  "segments": [
+    {
+      "text": "Reviewing something a hundred times is not the same as a hundred and one.",
+      "visual": [
+        "detail: a hand turning over an index card under a desk lamp, night",
+        "detail: a pencil adding one more tally mark to a long row, lamp light",
+        "close-up: [student] closing her eyes to recall, lamp light"
+      ],
+      "world": "Present day: a small student flat with a desk lamp, a university library, paper notebooks and index cards, a phone face-down, people in ordinary modern clothes; no ancient clothing, no readable text",
+      "chapter": "One more time"
+    },
+    {
+      "text": "A teacher in Jerusalem said that two thousand years ago. Science says he was right, but for a reason he never guessed.",
+      "visual": [
+        "extreme-wide: Jerusalem at dawn, pale limestone walls and flat roofs, soft haze",
+        "close-up: [hillel] listening with a calm half-smile, warm dawn light",
+        {
+          "graphic": "title",
+          "text": "It's not how often. It's when."
+        }
+      ],
+      "world": "Jerusalem, about 10 BC: pale limestone walls and steps, narrow stone streets, flat roofs, oil lamps, scrolls, men in plain wool robes and head coverings, sandals; no bound books, no glasses, no modern objects, no readable text"
+    },
+    {
+      "text": "By the end, you'll know exactly when to review, so you remember more while studying less.",
+      "visual": [
+        "medium: [student] stacking a few index cards and turning off her lamp, evening"
+      ],
+      "world": "Present day: a small student flat with a desk lamp, a university library, paper notebooks and index cards, a phone face-down, people in ordinary modern clothes; no ancient clothing, no readable text"
+    },
+    {
+      "text": "Jerusalem, around the time of the emperor Augustus. A teacher named Hillel ran one of the great schools of his day.",
+      "visual": [
+        "wide: a stone courtyard in Jerusalem, a small group of students in wool robes sitting on steps, out of focus",
+        "medium: [hillel] seated on a stone bench with a scroll across his knees, morning light"
+      ],
+      "world": "Jerusalem, about 10 BC: pale limestone walls and steps, narrow stone streets, flat roofs, oil lamps, scrolls, men in plain wool robes and head coverings, sandals; no bound books, no glasses, no modern objects, no readable text",
+      "chapter": "Hillel's answer"
+    },
+    {
+      "text": "In his world, learning meant going over a teaching again and again.",
+      "visual": [
+        "detail: two hands holding open a scroll on a stone table, lamp light",
+        "silhouette: two students leaning over a scroll in a doorway, evening light"
+      ]
+    },
+    {
+      "text": "Centuries later, the Talmud, written down in Babylon around the five hundreds, recorded one of his conversations.",
+      "visual": [
+        "detail: a stack of old scrolls tied with cord on a wooden shelf, lamp light"
+      ]
+    },
+    {
+      "text": "A student named Bar Hei Hei asked him about a verse that seemed to split people into two groups. Those who serve God, and those who don't.",
+      "visual": [
+        "medium: [student_old] standing before [hillel] in a courtyard, hands open as he asks, morning light",
+        "close-up: [hillel] thinking, one hand on his beard"
+      ]
+    },
+    {
+      "text": "Hillel's answer was strange. Both are good men, he said.",
+      "visual": [
+        "close-up: [hillel] speaking quietly, warm side light"
+      ]
+    },
+    {
+      "text": "But you cannot compare someone who reviews his learning a hundred times with someone who reviews it a hundred and one times.",
+      "visual": [
+        {
+          "graphic": "quote",
+          "text": "One who reviews his learning one hundred times is not comparable to one who reviews it one hundred and one times.",
+          "source": "Babylonian Talmud, Chagigah 9b"
+        }
+      ]
+    },
+    {
+      "text": "The student pushed back. One review? That's the whole difference?",
+      "visual": [
+        "medium: [student_old] frowning, arms crossed, in the shade of a stone wall"
+      ]
+    },
+    {
+      "text": "Hillel sent him to the donkey drivers' market.",
+      "visual": [
+        "wide: a dusty market by a city gate, donkeys tied to posts, men in wool robes bargaining, out of focus, bright sun"
+      ]
+    },
+    {
+      "text": "There, he said, a trip of ten parasangs, an old measure of distance, costs one coin. A trip of eleven costs two.",
+      "visual": [
+        "detail: a single bronze coin placed in a weathered palm, bright sun",
+        "detail: two bronze coins placed in the same palm"
+      ]
+    },
+    {
+      "text": "Go one step past the usual, and the price doubles.",
+      "visual": [
+        {
+          "graphic": "bars",
+          "title": "The donkey drivers' prices",
+          "items": [
+            [
+              "10 units of distance",
+              1
+            ],
+            [
+              "11 units",
+              2
+            ]
+          ],
+          "unit": " coins",
+          "show_values": true
+        }
+      ]
+    },
+    {
+      "text": "It sounds like a riddle about prices. It was really a lesson about effort.",
+      "visual": [
+        "close-up: [hillel] smiling slightly as he explains, warm light"
+      ]
+    },
+    {
+      "text": "For Hillel, that one extra review was the difference between a good student and someone truly serving God.",
+      "visual": [
+        "silhouette: [hillel] walking up stone steps at dusk, scroll under his arm"
+      ]
+    },
+    {
+      "text": "It's a beautiful idea. But modern research adds something Hillel couldn't have measured.",
+      "visual": [
+        "detail: an oil lamp going out on a stone ledge, blue dusk"
+      ]
+    },
+    {
+      "text": "Because the hundred and first review isn't always worth the same. Do it an hour after the hundredth, and it adds little. Do it days later, and it might be the one that makes it stick.",
+      "visual": [
+        "detail: an hourglass with sand running out on a stone ledge, dusk light",
+        "detail: the same hourglass turned over, morning light"
+      ]
+    },
+    {
+      "text": "Whether that extra review works depends on when you do it.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "The when matters more than the how many."
+        }
+      ]
+    },
+    {
+      "text": "Germany, 1885. A psychologist named Hermann Ebbinghaus published a detailed study of memory.",
+      "visual": [
+        "wide: a dark wood study lit by a gas lamp, a desk covered with small paper cards, night",
+        "detail: a pocket watch open on a desk beside a stack of small cards, gas light"
+      ],
+      "world": "Germany, 1880s: a scholar's study with dark wood furniture, gas lamp light, a pocket watch, stacks of small paper cards, a man in a dark wool suit with a beard; no modern objects, no readable text",
+      "chapter": "The spacing effect"
+    },
+    {
+      "text": "Among his findings was one that has been tested again and again ever since. Spreading out your reviews beats cramming them together.",
+      "visual": [
+        "over-shoulder: a bearded man in a dark suit turning over small paper cards one by one, gas light"
+      ]
+    },
+    {
+      "text": "Psychologists call it the spacing effect. It may be the most practical thing memory research has ever found.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "The spacing effect"
+        }
+      ]
+    },
+    {
+      "text": "In 2006, a team led by Nicholas Cepeda pulled together the experiments that had compared the two.",
+      "visual": [
+        "wide: a quiet university library with long tables, afternoon light",
+        "detail: a tall stack of bound journals on a library cart"
+      ],
+      "world": "A modern psychology lab and ordinary homes, 1990s to 2000s: plain desks, a computer monitor turned away from camera, paper flashcards, people in ordinary clothes; no readable text"
+    },
+    {
+      "text": "In two hundred and fifty-nine out of two hundred and seventy-one comparisons, spaced study won.",
+      "visual": [
+        {
+          "graphic": "number",
+          "value": "259 / 271",
+          "label": "comparisons where spacing beat cramming"
+        }
+      ]
+    },
+    {
+      "text": "That's not a close call. So here's the real question. How far apart should your reviews be?",
+      "visual": [
+        "close-up: [student] tapping a pen against her chin, looking at a wall calendar, daylight"
+      ],
+      "world": "Present day: a small student flat with a desk lamp, a university library, paper notebooks and index cards, a phone face-down, people in ordinary modern clothes; no ancient clothing, no readable text"
+    },
+    {
+      "text": "Picture two students with the same five hours. One spends them all the night before the test. The other spreads them across two weeks.",
+      "visual": [
+        "medium: [student] slumped over a pile of notes at 2 a.m., lamp light",
+        "wide: [student] at a sunny library table, calm, a short stack of cards"
+      ]
+    },
+    {
+      "text": "Same hours. Same material. On test day, the evidence says the second student almost always comes out ahead. And a month later, the gap is even bigger.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Same hours. Different results."
+        }
+      ]
+    },
+    {
+      "text": "One unusual experiment ran for nine years.",
+      "visual": [
+        "detail: a worn wooden box full of paper flashcards on a kitchen table, morning light"
+      ],
+      "world": "A modern psychology lab and ordinary homes, 1990s to 2000s: plain desks, a computer monitor turned away from camera, paper flashcards, people in ordinary clothes; no readable text",
+      "chapter": "How far apart?"
+    },
+    {
+      "text": "In 1993, a team of psychologists published a study of four people who learned three hundred foreign words each.",
+      "visual": [
+        {
+          "graphic": "number",
+          "value": "300",
+          "label": "foreign words each, learned over years"
+        },
+        "over-shoulder: a middle-aged man flipping flashcards at a kitchen table, morning light"
+      ]
+    },
+    {
+      "text": "Then they relearned them in sessions spaced two weeks, four weeks or eight weeks apart.",
+      "visual": [
+        {
+          "graphic": "steps",
+          "title": "Gaps between review sessions",
+          "items": [
+            "14 days",
+            "28 days",
+            "56 days"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Over the whole study, that's nine years of the same people learning, forgetting and relearning the same words.",
+      "visual": [
+        "detail: a wooden box of flashcards growing worn at the edges, soft daylight"
+      ]
+    },
+    {
+      "text": "Some did thirteen sessions. Others did twenty-six.",
+      "visual": [
+        "detail: a paper calendar on a wall with a few days circled, morning light"
+      ]
+    },
+    {
+      "text": "Then they were tested one, two, three or even five years after the training ended.",
+      "visual": [
+        "medium: a grey-haired woman writing answers on a sheet at a dining table, soft daylight"
+      ]
+    },
+    {
+      "text": "Thirteen sessions eight weeks apart did about as well as twenty-six sessions two weeks apart.",
+      "visual": [
+        {
+          "graphic": "bars",
+          "title": "Same memory, half the sessions",
+          "items": [
+            [
+              "26 sessions, 2 weeks apart",
+              26
+            ],
+            [
+              "13 sessions, 8 weeks apart",
+              13
+            ]
+          ],
+          "show_values": true
+        }
+      ]
+    },
+    {
+      "text": "Half the sessions. Same result. The only difference was the gap.",
+      "visual": [
+        "detail: a short stack of flashcards beside a much taller stack, lamp light"
+      ]
+    },
+    {
+      "text": "Longer gaps did make learning a little slower. By each session, more had slipped away. But that small struggle paid off in memory that lasted.",
+      "visual": [
+        "close-up: a hand hesitating over a flashcard before turning it, lamp light"
+      ]
+    },
+    {
+      "text": "But how long a gap is right for you? That depends on when you need it.",
+      "visual": [
+        "detail: a wall calendar with one date circled in red, morning light"
+      ],
+      "world": "Present day: a small student flat with a desk lamp, a university library, paper notebooks and index cards, a phone face-down, people in ordinary modern clothes; no ancient clothing, no readable text"
+    },
+    {
+      "text": "In 2008, Cepeda's team tested that online, with more than thirteen hundred people.",
+      "visual": [
+        "wide: a dark bedroom lit only by a laptop screen turned away from camera",
+        "over-shoulder: [student] typing at a laptop, screen turned away, evening"
+      ],
+      "world": "A modern psychology lab and ordinary homes, 1990s to 2000s: plain desks, a computer monitor turned away from camera, paper flashcards, people in ordinary clothes; no readable text"
+    },
+    {
+      "text": "They learned thirty-two obscure trivia facts. Things like which European country eats the most spicy Mexican food.",
+      "visual": [
+        "detail: a bowl of salsa and tortilla chips on a wooden table, warm light",
+        {
+          "graphic": "title",
+          "text": "Answer: Norway."
+        }
+      ]
+    },
+    {
+      "text": "Then they reviewed after a gap of anything from no time at all to three and a half months.",
+      "visual": [
+        {
+          "graphic": "curve",
+          "title": "Review gap: same day to 3.5 months",
+          "marks": [
+            "0 days",
+            "1 day",
+            "1 week",
+            "1 month",
+            "3.5 months"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "And they were tested up to a year later.",
+      "visual": [
+        "detail: an old calendar page turning in the wind on a wall, soft daylight"
+      ]
+    },
+    {
+      "text": "At the best gap, people remembered sixty-four percent more than with no gap, for the same study time.",
+      "visual": [
+        {
+          "graphic": "number",
+          "value": "+64%",
+          "label": "remembered at the best gap, same study time"
+        }
+      ]
+    },
+    {
+      "text": "And the best gap followed a simple pattern.",
+      "visual": [
+        "close-up: [student] leaning forward, pen poised, daylight"
+      ],
+      "world": "Present day: a small student flat with a desk lamp, a university library, paper notebooks and index cards, a phone face-down, people in ordinary modern clothes; no ancient clothing, no readable text"
+    },
+    {
+      "text": "It depends on one thing. How long from now you need to remember it.",
+      "visual": [
+        "detail: a wall calendar, a finger tracing from today to a circled date, daylight"
+      ]
+    },
+    {
+      "text": "For a test one week away, the best gap was roughly a fifth to two-fifths of that week. About a day or two.",
+      "visual": [
+        {
+          "graphic": "steps",
+          "title": "Best review gap",
+          "items": [
+            "Test in 1 week: review after 1-2 days",
+            "Test in 1 year: review after about a month"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "To remember something for a year, the best gap was about five to ten percent of the year. Roughly a month.",
+      "visual": [
+        "detail: a wall calendar with a date one month later circled, morning light"
+      ]
+    },
+    {
+      "text": "And if you're unsure, err on the long side. The team found a gap that's too short hurts much more than one that's too long.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Too soon is worse than too late."
+        }
+      ]
+    },
+    {
+      "text": "That surprises people. Reviewing too soon feels safer, because it all still looks familiar. But a review that comes too soon adds much less.",
+      "visual": [
+        "close-up: [student] confidently flipping a card she just learned, then shrugging, lamp light"
+      ]
+    },
+    {
+      "text": "So Hillel was right that the extra review matters. But a hundred reviews in one night is still one night.",
+      "visual": [
+        "silhouette: [hillel] reading by a single oil lamp, night"
+      ],
+      "world": "Jerusalem, about 10 BC: pale limestone walls and steps, narrow stone streets, flat roofs, oil lamps, scrolls, men in plain wool robes and head coverings, sandals; no bound books, no glasses, no modern objects, no readable text"
+    },
+    {
+      "text": "The same reviews, spread out, can do the work of twice as many.",
+      "visual": [
+        "detail: index cards laid out in a row across a desk, morning light"
+      ],
+      "world": "Present day: a small student flat with a desk lamp, a university library, paper notebooks and index cards, a phone face-down, people in ordinary modern clothes; no ancient clothing, no readable text"
+    },
+    {
+      "text": "Now the honest part. Most of these studies used word lists and trivia, not whole subjects.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Simple material. Strong pattern."
+        }
+      ],
+      "chapter": "The catch"
+    },
+    {
+      "text": "But the pattern has held across hundreds of comparisons, so it's a good bet for most things you need to remember.",
+      "visual": [
+        "detail: a stack of notebooks of different colours on a desk, daylight"
+      ]
+    },
+    {
+      "text": "Here's how to use it, starting today.",
+      "visual": [
+        "medium: [student] opening a notebook at a desk, morning light"
+      ],
+      "chapter": "Your review plan"
+    },
+    {
+      "text": "Step one. Learn it once properly. Spacing helps you keep things, not understand them the first time.",
+      "visual": [
+        "over-shoulder: [student] working through a textbook diagram, pen in hand, daylight"
+      ]
+    },
+    {
+      "text": "Step two. Decide when you need it. An exam date, a presentation, or just for good.",
+      "visual": [
+        "detail: a hand circling a date on a wall calendar, daylight"
+      ]
+    },
+    {
+      "text": "Step three. Set your first review. For an exam a few weeks away, that's a few days after you learn it.",
+      "visual": [
+        {
+          "graphic": "steps",
+          "title": "Exam in 3 weeks",
+          "items": [
+            "Learn it today",
+            "Review in about 3 days",
+            "Review again a week later",
+            "Final check a few days before"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Step four. Review by testing yourself, not rereading. Close the notes, write what you remember, then check.",
+      "visual": [
+        "detail: a hand writing on a page with a closed notebook beside it, lamp light"
+      ]
+    },
+    {
+      "text": "Rereading feels easy, so it feels like progress. Testing shows you what you actually know, and what you don't.",
+      "visual": [
+        "detail: a highlighter cap left off beside a heavily highlighted page, lamp light"
+      ]
+    },
+    {
+      "text": "Step five. Stretch the gaps. Each time you get it right, wait a little longer before the next review.",
+      "visual": [
+        {
+          "graphic": "curve",
+          "title": "Review just before you forget",
+          "marks": [
+            "day 1",
+            "day 3",
+            "day 10",
+            "day 21"
+          ],
+          "reviews": true
+        }
+      ]
+    },
+    {
+      "text": "If you get something wrong, shorten the gap and try again sooner.",
+      "visual": [
+        "close-up: [student] frowning at a card, then setting it aside, lamp light"
+      ]
+    },
+    {
+      "text": "Over a few weeks, you may find you're reviewing less and remembering more. The gaps do the heavy lifting.",
+      "visual": [
+        "wide: [student] closing a short stack of index cards in under a minute, morning light"
+      ]
+    },
+    {
+      "text": "Keeping track of all those dates by hand gets messy fast. So I made a free planner that works out your review days for you. The link is first in the description.",
+      "visual": [
+        "detail: a closed paper planner and a pen on a desk, morning light"
+      ]
+    },
+    {
+      "text": "And it's never too late to start. Even material you learned weeks ago is worth one well-timed review.",
+      "visual": [
+        "wide: [student] at a library table by a window, calm, afternoon light"
+      ]
+    },
+    {
+      "text": "Hillel told his student that one more review makes all the difference.",
+      "visual": [
+        "close-up: [hillel] looking out over the city at dusk"
+      ],
+      "world": "Jerusalem, about 10 BC: pale limestone walls and steps, narrow stone streets, flat roofs, oil lamps, scrolls, men in plain wool robes and head coverings, sandals; no bound books, no glasses, no modern objects, no readable text",
+      "chapter": "Your next step"
+    },
+    {
+      "text": "He was talking about devotion, not memory science. But he understood something every student learns the hard way. Knowing something once isn't the same as keeping it.",
+      "visual": [
+        "detail: a scroll being rolled closed by weathered hands, lamp light"
+      ]
+    },
+    {
+      "text": "Two thousand years later, we can add a few words to that advice. One more review, at the right time.",
+      "visual": [
+        "extreme-wide: Jerusalem rooftops at dusk, lamps beginning to glow"
+      ]
+    },
+    {
+      "text": "Today, pick one thing you learned this week. Put a review on your calendar three days from now, and test yourself when it comes.",
+      "visual": [
+        "detail: a phone face-down beside a wall calendar with a date circled, daylight"
+      ],
+      "world": "Present day: a small student flat with a desk lamp, a university library, paper notebooks and index cards, a phone face-down, people in ordinary modern clothes; no ancient clothing, no readable text"
+    },
+    {
+      "text": "Then do it again a week after that. Watch how much easier the third time feels.",
+      "visual": [
+        "detail: a pen adding a second circle to a calendar, a week later, daylight"
+      ]
+    },
+    {
+      "text": "And to make each review stick even better, watch the video on why you remember more after a night's sleep.",
+      "visual": [
+        "detail: a bedside lamp switching off beside a closed notebook, night"
+      ]
+    }
+  ]
+}

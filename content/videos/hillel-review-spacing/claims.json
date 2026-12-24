@@ -1,0 +1,413 @@
+[
+ {
+  "seg": 0,
+  "claim": "100 reviews is not like 101",
+  "source": "https://alldaf.org/p/118656",
+  "source_says": "'no comparison between one who reviews his learning one hundred times' and 101",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 1,
+  "claim": "teacher in Jerusalem ~2,000 years ago; science backs review",
+  "source": "https://en.wikipedia.org/wiki/Hillel_the_Elder",
+  "source_says": "Hillel in Jerusalem, active ~30 BCE-10 CE; spacing research (Cepeda 2008)",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 2,
+  "no_claim": "promise"
+ },
+ {
+  "seg": 3,
+  "claim": "Hillel in Jerusalem under Augustus, headed a great school",
+  "source": "https://en.wikipedia.org/wiki/Hillel_the_Elder",
+  "source_says": "lived in Jerusalem in the time of Herod and Augustus; headed a great school",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 4,
+  "claim": "learning by repeated review",
+  "source": "https://alldaf.org/p/118656",
+  "source_says": "the passage contrasts 100 and 101 reviews of one's learning",
+  "checked": "2026-12-24",
+  "open": "generalised from the passage"
+ },
+ {
+  "seg": 5,
+  "claim": "Talmud compiled in Babylon, 5th-6th c.",
+  "source": "https://en.wikipedia.org/wiki/Talmud",
+  "source_says": "Babylonian Talmud compiled mainly in the 5th and 6th centuries CE",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 6,
+  "claim": "Bar Hei Hei asked about the verse on serving God",
+  "source": "https://alldaf.org/p/118656",
+  "source_says": "Bar Hei Hei asks Hillel about the verse: one who serves Hashem and one who does not",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 7,
+  "claim": "both completely righteous",
+  "source": "https://alldaf.org/p/118656",
+  "source_says": "Hillel says both are tzadikim gemurim",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 8,
+  "claim": "100 vs 101",
+  "source": "https://alldaf.org/p/118656",
+  "source_says": "'no comparison between one who reviews... one hundred times' and 101",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 9,
+  "claim": "student asks why",
+  "source": "https://alldaf.org/p/118656",
+  "source_says": "Bar Hei Hei asks why the other is called one who did not serve",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 10,
+  "claim": "donkey drivers' market",
+  "source": "https://alldaf.org/p/118656",
+  "source_says": "Hillel tells him to learn from the donkey drivers' market",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 11,
+  "claim": "10 parasangs 1 zuz, 11 parasangs 2 zuzim",
+  "source": "https://alldaf.org/p/118656",
+  "source_says": "a ten-parasah trip costs one zuz, an eleven-parasah trip costs two",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 12,
+  "claim": "price doubles",
+  "source": "https://alldaf.org/p/118656",
+  "source_says": "one zuz vs two zuzim",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 13,
+  "no_claim": "interpretation"
+ },
+ {
+  "seg": 14,
+  "claim": "difference = serving God",
+  "source": "https://ohr.edu/6024",
+  "source_says": "the one who reviews the extra time is 'a servant of G-d'",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 15,
+  "no_claim": "transition"
+ },
+ {
+  "seg": 16,
+  "claim": "a review too soon adds little; later can help",
+  "source": "https://www.yorku.ca/yfile/?p=9454",
+  "source_says": "too-short interval much more detrimental than too-long",
+  "checked": "2026-12-24",
+  "open": "hedged with 'might'"
+ },
+ {
+  "seg": 17,
+  "claim": "timing matters",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/19076480/",
+  "source_says": "optimal gap depends on test delay",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 18,
+  "claim": "Ebbinghaus 1885 detailed study",
+  "source": "https://en.wikipedia.org/wiki/Spacing_effect",
+  "source_says": "detailed study published 1885 in Uber das Gedachtnis",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 19,
+  "claim": "spacing beats massing, tested since",
+  "source": "https://en.wikipedia.org/wiki/Spacing_effect",
+  "source_says": "Ebbinghaus first identified the spacing effect; later studies 1977, 1993, 2006",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 20,
+  "claim": "called the spacing effect",
+  "source": "https://en.wikipedia.org/wiki/Spacing_effect",
+  "source_says": "spacing effect",
+  "checked": "2026-12-24",
+  "open": "'may be the most practical' is opinion, hedged"
+ },
+ {
+  "seg": 21,
+  "claim": "Cepeda 2006 review",
+  "source": "https://en.wikipedia.org/wiki/Spacing_effect",
+  "source_says": "Cepeda et al. (2006)",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 22,
+  "claim": "259 of 271",
+  "source": "https://en.wikipedia.org/wiki/Spacing_effect",
+  "source_says": "spaced practice beat massed in 259 of 271 cases",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 23,
+  "no_claim": "question"
+ },
+ {
+  "seg": 24,
+  "no_claim": "thought experiment"
+ },
+ {
+  "seg": 25,
+  "claim": "spaced usually wins; bigger advantage at longer delays",
+  "source": "https://escholarship.org/content/qt0kp5q19x/qt0kp5q19x.pdf?t=lnry4n",
+  "source_says": "259/271 (Wikipedia); gains 10% at 7 days vs 59% at 35 days",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 26,
+  "no_claim": "intro; nine years per Bahrick"
+ },
+ {
+  "seg": 27,
+  "claim": "1993; four people; 300 foreign words",
+  "source": "https://digitalcommons.fiu.edu/psychology_fac/50",
+  "source_says": "4 subjects learned and relearned 300 English-foreign language word pairs",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 28,
+  "claim": "gaps 14, 28, 56 days",
+  "source": "https://digitalcommons.fiu.edu/psychology_fac/50",
+  "source_says": "intervals of 14, 28, or 56 days",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 29,
+  "claim": "nine-year study",
+  "source": "https://digitalcommons.fiu.edu/psychology_fac/50",
+  "source_says": "9-year longitudinal study",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 30,
+  "claim": "13 or 26 sessions",
+  "source": "https://digitalcommons.fiu.edu/psychology_fac/50",
+  "source_says": "Either 13 or 26 relearning sessions",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 31,
+  "claim": "tested 1, 2, 3 or 5 years after",
+  "source": "https://digitalcommons.fiu.edu/psychology_fac/50",
+  "source_says": "tested for 1, 2, 3, or 5 years after training ended",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 32,
+  "claim": "13 at 56 days ~ 26 at 14 days",
+  "source": "https://digitalcommons.fiu.edu/psychology_fac/50",
+  "source_says": "'Thirteen retraining sessions spaced at 56 days yielded retention comparable to 26 sessions spaced at 14 days'",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 33,
+  "claim": "half the sessions",
+  "source": "https://digitalcommons.fiu.edu/psychology_fac/50",
+  "source_says": "13 vs 26",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 34,
+  "claim": "longer gaps slowed learning slightly, better retention",
+  "source": "https://digitalcommons.fiu.edu/psychology_fac/50",
+  "source_says": "longer gaps slowed learning slightly but produced substantially better retention",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 35,
+  "no_claim": "question"
+ },
+ {
+  "seg": 36,
+  "claim": "2008, online, >1,300 people",
+  "source": "https://escholarship.org/content/qt0kp5q19x/qt0kp5q19x.pdf?t=lnry4n",
+  "source_says": "1,354 subjects; run online",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 37,
+  "claim": "32 obscure trivia facts; Norway example",
+  "source": "https://escholarship.org/content/qt0kp5q19x/qt0kp5q19x.pdf?t=lnry4n",
+  "source_says": "32 obscure but true trivia facts; spicy Mexican food: Norway",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 38,
+  "claim": "gap up to 3.5 months",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/19076480/",
+  "source_says": "interstudy gap up to 3.5 months",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 39,
+  "claim": "test up to a year",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/19076480/",
+  "source_says": "final test at a delay of up to 1 year",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 40,
+  "claim": "+64% at optimal gap vs zero gap",
+  "source": "https://escholarship.org/content/qt0kp5q19x/qt0kp5q19x.pdf?t=lnry4n",
+  "source_says": "64% increase in final recall for fixed study time",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 41,
+  "no_claim": "transition"
+ },
+ {
+  "seg": 42,
+  "claim": "depends on test delay",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/19076480/",
+  "source_says": "optimal gap grew with test delay",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 43,
+  "claim": "20-40% of a 1-week delay",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/19076480/",
+  "source_says": "about 20 to 40% of a 1-week test delay",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 44,
+  "claim": "5-10% of a year, ~a month",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/19076480/",
+  "source_says": "about 5 to 10% of a 1-year test delay; York: at least a month",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 45,
+  "claim": "too short hurts more than too long",
+  "source": "https://www.yorku.ca/yfile/?p=9454",
+  "source_says": "a too-short interval is much more detrimental to retention than a too-long one",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 46,
+  "claim": "reviews too soon add less",
+  "source": "https://www.yorku.ca/yfile/?p=9454",
+  "source_says": "same",
+  "checked": "2026-12-24",
+  "open": "'feels safer, still looks familiar' is explanation"
+ },
+ {
+  "seg": 47,
+  "no_claim": "synthesis"
+ },
+ {
+  "seg": 48,
+  "claim": "spread reviews do work of twice as many",
+  "source": "https://digitalcommons.fiu.edu/psychology_fac/50",
+  "source_says": "13 spaced sessions ~ 26 closer sessions",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 49,
+  "claim": "simple material",
+  "source": "https://escholarship.org/content/qt0kp5q19x/qt0kp5q19x.pdf?t=lnry4n",
+  "source_says": "trivia facts; Bahrick word pairs",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 50,
+  "claim": "held across hundreds of comparisons",
+  "source": "https://en.wikipedia.org/wiki/Spacing_effect",
+  "source_says": "259 of 271 cases",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 51,
+  "no_claim": "transition"
+ },
+ {
+  "seg": 52,
+  "no_claim": "method advice"
+ },
+ {
+  "seg": 53,
+  "no_claim": "method advice"
+ },
+ {
+  "seg": 54,
+  "claim": "exam in ~3 weeks: review after several days",
+  "source": "https://www.yorku.ca/yfile/?p=9454",
+  "source_says": "exam in three weeks: review at a 20 percent interval, several days after",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 55,
+  "no_claim": "method advice"
+ },
+ {
+  "seg": 56,
+  "no_claim": "method advice"
+ },
+ {
+  "seg": 57,
+  "no_claim": "method advice"
+ },
+ {
+  "seg": 58,
+  "no_claim": "method advice"
+ },
+ {
+  "seg": 59,
+  "no_claim": "hedged expectation"
+ },
+ {
+  "seg": 60,
+  "no_claim": "offer"
+ },
+ {
+  "seg": 61,
+  "no_claim": "encouragement"
+ },
+ {
+  "seg": 62,
+  "claim": "Hillel: one more review",
+  "source": "https://alldaf.org/p/118656",
+  "source_says": "Chagigah 9b",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 63,
+  "claim": "he was talking about serving God",
+  "source": "https://ohr.edu/6024",
+  "source_says": "servant of G-d",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 64,
+  "no_claim": "synthesis"
+ },
+ {
+  "seg": 65,
+  "no_claim": "call to action"
+ },
+ {
+  "seg": 66,
+  "no_claim": "call to action"
+ },
+ {
+  "seg": 67,
+  "no_claim": "pointer to video 5"
+ }
+]
