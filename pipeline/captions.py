@@ -77,7 +77,7 @@ def build(slug: str) -> str:
                 blocks.append([t, t + d, cue])
                 t += d
     for a, b in zip(blocks, blocks[1:]):
-        a[1] = min(a[1], b[0])
+        a[1] = min(max(a[1], a[0] + 0.8), b[0])   # one-word lines stay long enough to read
     return "\n".join(f"{n}\n{stamp(a)} --> {stamp(b)}\n{two_lines(c)}\n" for n, (a, b, c) in enumerate(blocks, 1))
 
 

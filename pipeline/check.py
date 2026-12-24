@@ -137,7 +137,7 @@ def check(slug: str) -> int:
     if spec.get("status") in ("rendered", "approved") and not golive_notes(slug).get("pinned_comment"):
         errors.append("no 'pinned_comment' in golive.json: write it now so it can go up the minute the video is public")
     if spec.get("status") != "published" and "learned_from" not in spec and not spec.get("youtube_id"):
-        warnings.append("no 'learned_from': name the lesson or experiment from data/stats/next-brief.md this video applies")
+        errors.append("no 'learned_from': name the lesson or experiment from data/stats/next-brief.md this video applies, or 'no data yet'")
 
     # Repetition guard: compare with the 30 most recent other videos of the same format.
     mine = words(text)

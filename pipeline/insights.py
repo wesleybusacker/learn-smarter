@@ -97,6 +97,10 @@ def main(day: str) -> None:
             row["drops"] = drops(spec, curve) if row["enough"] else []
         rows.append(row)
 
+    # A public video YouTube returns nothing for is still listed, so none is skipped in the review.
+    seen = {r["slug"] for r in rows}
+    unseen = [s["slug"] for s in specs.values() if s["slug"] not in seen and (s.get("publish_at") or "9")[:10] <= day]
+
     lines = [f"# Channel numbers, {day}", ""]
     for fmt, name in (("long", "Long videos"), ("short", "Shorts")):
         group = sorted((r for r in rows if r["format"] == fmt), key=lambda r: -r["views"])
@@ -124,6 +128,16 @@ def main(day: str) -> None:
     ready = [r for r in rows if r["enough"]]
     lines.append(f"{len(ready)} of {len(rows)} videos have enough views to learn from."
                  + ("" if ready else " Draw no conclusions this week."))
+    if unseen:
+        lines += ["", "Public, but no numbers from YouTube yet: " + ", ".join(unseen) + "."]
+    ahead = [s for s in all_specs() if (s.get("publish_at") or "9")[:10] > day
+             and s.get("status") not in ("published", "rejected") and not s["slug"].startswith(("test-", "sample-"))]
+    if ahead:
+        lines += ["", "## Made ahead, not public yet: apply this week's lessons here too", ""]
+        for s in sorted(ahead, key=lambda s: s.get("publish_at") or "9"):
+            can = ("title, thumbnail, description, pinned comment" if s.get("status") in ("rendered", "approved", "scheduled")
+                   else "everything, the script included")
+            lines.append(f"- {s['slug']} ({(s.get('publish_at') or 'no date')[:10]}, {s.get('status')}): can still change {can}")
     (folder / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     history_path.write_text(json.dumps(history + rows, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print("\n".join(lines))
