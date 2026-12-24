@@ -1,0 +1,669 @@
+{
+  "slug": "quintilian-sleep-on-it",
+  "format": "long",
+  "series": "Ancient Method, Modern Proof",
+  "parent": null,
+  "title": "Why You Remember More After a Night's Sleep",
+  "hook_options": [
+    "Learn something at night, and by morning you may know it better.",
+    "Two groups learned the same words. One slept first. It needed half the practice.",
+    "A Roman teacher wrote down a strange fact about memory. It took two thousand years to explain it.",
+    "Your all-nighter is costing you twice. Here's the science.",
+    "The best study session might be the one you finish right before bed."
+  ],
+  "hook_reasons": [
+    "Surprising, concrete promise; no jargon.",
+    "Opens on a number, the question the brief asked us to test.",
+    "Story-first, fits the series.",
+    "Speaks to exam stress; risks sounding like advice.",
+    "Simple and practical, but less surprising."
+  ],
+  "title_options": [
+    "Why You Remember More After a Night's Sleep",
+    "Study Before Bed: The Trick a Roman Teacher Noticed",
+    "Sleep on It: The Science of Studying at Night",
+    "Stop Pulling All-Nighters (Here's What Science Says)",
+    "A Roman Noticed This About Memory 2,000 Years Ago"
+  ],
+  "title_reasons": [
+    "Plain search words: remember, sleep; promise is honest.",
+    "History plus method, like the other videos.",
+    "Search phrase 'sleep on it'.",
+    "Strong for exam season, but negative.",
+    "Story curiosity; weak for search."
+  ],
+  "description": "Around AD 95, the Roman teacher Quintilian wrote that a single night makes memories stronger, and admitted he didn't know why. Modern experiments in Germany, France and the US have measured what he noticed. This video walks through them and gives you a five-step evening-and-morning routine to use it.",
+  "tags": [
+    "sleep and memory",
+    "study before bed",
+    "how to study",
+    "memory consolidation",
+    "all nighter",
+    "study tips",
+    "quintilian",
+    "learning science",
+    "ancient wisdom",
+    "study smarter",
+    "spaced repetition",
+    "retrieval practice"
+  ],
+  "offer": "forgetting-curve-planner",
+  "status": "scripted",
+  "ai_realistic": true,
+  "footage_source": "ai",
+  "music": "inspiring",
+  "learned_from": "Brief 23 Dec (no viewer data yet): new shot every 2-3 s in the first 15 s; method of each study checked in claims.json; opens on a surprising claim to test the number-vs-story question.",
+  "world": "Rome, about AD 95: a Roman townhouse with painted plaster walls, a small courtyard garden with a fountain, bronze oil lamps, wax tablets and papyrus scrolls, men in white wool tunics and togas, sandals; no bound books, no glasses, no candles in candlesticks, no modern objects",
+  "cast": {
+    "quintilian": "Quintilian, a Roman teacher about 60, lean, clean-shaven, short grey hair combed forward, deep-set dark eyes, a long thoughtful face, a plain white wool tunic with a cream toga",
+    "student": "a university student about 20, a young woman with curly dark hair tied up, warm brown skin, small silver hoop earrings, an oversized grey hoodie"
+  },
+  "thumbnail": {
+    "scene": "close-up: [quintilian] writing on a scroll by a single bronze oil lamp at night, deep shadows",
+    "text_options": [
+      "ONE NIGHT CHANGES IT",
+      "SLEEP ON IT",
+      "HE NOTICED FIRST"
+    ],
+    "text_side": "left"
+  },
+  "sources": [
+    {
+      "title": "Quintilian, Institutio Oratoria 11.2.43 (Loeb translation, LacusCurtius)",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/11B*.html"
+    },
+    {
+      "title": "Quintilian: life, school of rhetoric, Institutio Oratoria in twelve books, about AD 95 (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Quintilian"
+    },
+    {
+      "title": "Gais, Lucas & Born (2006), Learning & Memory 13: Sleep after learning aids memory recall",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10807868"
+    },
+    {
+      "title": "Mazza et al. (2016), Psychological Science: Relearn faster and retain longer (APS press release)",
+      "url": "https://www.psychologicalscience.org/news/releases/sleep-makes-relearning-faster-and-longer-lasting.html"
+    },
+    {
+      "title": "Rasch & Born (2013), Physiological Reviews: About sleep's role in memory",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/3768102"
+    },
+    {
+      "title": "Yoo, Hu, Gujar, Jolesz & Walker (2007), Nature Neuroscience: A deficit in the ability to form new human memories without sleep",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17293859/"
+    },
+    {
+      "title": "Harvard Gazette (2007): Study shows importance of sleep for optimal memory functioning",
+      "url": "https://news.harvard.edu/gazette/story/2007/02/study-shows-importance-of-sleep-for-optimal-memory-functioning"
+    }
+  ],
+  "segments": [
+    {
+      "text": "Learn something at night, and by morning you may know it better.",
+      "visual": [
+        "detail: a desk lamp switching off over an open notebook, a dark bedroom behind, night",
+        "wide: [student] asleep in a small dark bedroom, city light through the curtain",
+        "detail: morning sun crossing a pillow and a closed notebook on a bedside table"
+      ],
+      "world": "Present day: a small student flat with a desk lamp and a bed, a quiet university library, paper notebooks, a phone face-down, people in ordinary modern clothes; no ancient clothing, no readable text",
+      "chapter": "The puzzle"
+    },
+    {
+      "text": "A Roman teacher noticed this almost two thousand years ago. He couldn't explain it.",
+      "visual": [
+        "detail: a bronze oil lamp burning beside a wax tablet and stylus on a wooden table, night",
+        "close-up: [quintilian] pausing over a scroll by lamplight, frowning slightly"
+      ],
+      "world": "Rome, about AD 95: a Roman townhouse with painted plaster walls, a small courtyard garden with a fountain, bronze oil lamps, wax tablets and papyrus scrolls, men in white wool tunics and togas, sandals; no bound books, no glasses, no candles in candlesticks, no modern objects"
+    },
+    {
+      "text": "Now scientists can. And it changes when you should study, and what you should never do the night before an exam.",
+      "visual": [
+        "wide: a dim sleep lab room with a narrow bed and grey blankets, a soft blue monitor glow",
+        "detail: an alarm clock showing late night beside a stack of exam notes, lamp light",
+        {
+          "graphic": "title",
+          "text": "Study. Then sleep on it."
+        }
+      ],
+      "world": "A university sleep and memory lab in the 2000s: plain white walls, desks with beige computer monitors turned away from camera, a narrow bed with grey blankets in a dim side room, people in ordinary 2000s clothes; no readable text on screens"
+    },
+    {
+      "text": "Rome, around the year ninety-five. A retired teacher named Quintilian was writing down everything he knew.",
+      "visual": [
+        "extreme-wide: Rome at dusk from a hillside, terracotta roofs and temple columns, warm haze",
+        "medium: [quintilian] seated at a wooden table in a painted room, unrolling a scroll, lamp light"
+      ],
+      "world": "Rome, about AD 95: a Roman townhouse with painted plaster walls, a small courtyard garden with a fountain, bronze oil lamps, wax tablets and papyrus scrolls, men in white wool tunics and togas, sandals; no bound books, no glasses, no candles in candlesticks, no modern objects",
+      "chapter": "A Roman's curious fact"
+    },
+    {
+      "text": "For years he had run a school in Rome, training young men to speak in public.",
+      "visual": [
+        "wide: a small group of young Romans in white tunics standing in a sunlit courtyard while one speaks, out of focus",
+        "close-up: [quintilian] listening with his arms folded, a faint smile, daylight"
+      ]
+    },
+    {
+      "text": "Later, the emperor Domitian chose him to teach two boys from the imperial family.",
+      "visual": [
+        "wide: two Roman boys in fine white tunics seated on a stone bench in a palace garden, out of focus",
+        "medium: [quintilian] standing before a marble colonnade holding a scroll, soft daylight"
+      ]
+    },
+    {
+      "text": "For a Roman speaker, memory was everything. Quintilian called it the treasure house of eloquence.",
+      "visual": [
+        "low-angle: a young Roman in a toga speaking with one arm raised between stone columns, bright sun",
+        "detail: a hand gripping the edge of a marble speaker's platform"
+      ]
+    },
+    {
+      "text": "So his book, twelve volumes long, had a whole section on how to remember.",
+      "visual": [
+        "detail: a row of papyrus scrolls in wooden pigeonholes on a painted wall, lamp light",
+        "over-shoulder: [quintilian] writing on a scroll with a reed pen, late evening"
+      ]
+    },
+    {
+      "text": "And in the middle of it, he stops to record something strange.",
+      "visual": [
+        "close-up: [quintilian] lifting his pen and looking up from the scroll, thoughtful, lamp light"
+      ]
+    },
+    {
+      "text": "It is a curious fact, he wrote, that the interval of a single night will greatly increase the strength of the memory.",
+      "visual": [
+        {
+          "graphic": "quote",
+          "text": "The interval of a single night will greatly increase the strength of the memory.",
+          "source": "Quintilian, Institutio Oratoria 11.2.43 (Loeb translation)"
+        }
+      ]
+    },
+    {
+      "text": "Things you couldn't recall the evening before, he noticed, come together easily the next day.",
+      "visual": [
+        "detail: a wax tablet with scratched lines left on a table, a cold oil lamp beside it, grey dawn light",
+        "medium: [quintilian] at a window at dawn, speaking quietly to himself"
+      ]
+    },
+    {
+      "text": "He had two guesses. Maybe the tired mind had simply rested.",
+      "visual": [
+        "wide: a dark Roman bedroom with a simple wooden bed and a wool blanket, moonlight through a high window"
+      ]
+    },
+    {
+      "text": "Or maybe a memory needs time to ripen, like fruit.",
+      "visual": [
+        "detail: figs ripening on a branch in a courtyard garden, early morning light"
+      ]
+    },
+    {
+      "text": "Whatever the cause, he admitted, time usually makes us forget. Here, it seemed to do the opposite.",
+      "visual": [
+        "detail: footprints fading in sand at the edge of a fountain, late light",
+        "close-up: [quintilian] with a puzzled half-smile, lamp light"
+      ]
+    },
+    {
+      "text": "So he wrote it down and moved on. A good teacher records what works, even when he can't yet say why.",
+      "visual": [
+        "detail: a reed pen set down beside a finished line of ink on a scroll, lamp light"
+      ]
+    },
+    {
+      "text": "For centuries, it stayed exactly that. A curious fact.",
+      "visual": [
+        "silhouette: [quintilian] closing a scroll against a lamp-lit wall, night"
+      ]
+    },
+    {
+      "text": "Then scientists started putting it to the test.",
+      "visual": [
+        "wide: a quiet modern university corridor at night, one office light on",
+        "detail: a hand placing a sheet of word pairs face-down on a lab desk"
+      ],
+      "world": "A university sleep and memory lab in the 2000s: plain white walls, desks with beige computer monitors turned away from camera, a narrow bed with grey blankets in a dim side room, people in ordinary 2000s clothes; no readable text on screens",
+      "chapter": "The experiments"
+    },
+    {
+      "text": "Not one study, but many. Here are three that tell the story best.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Three experiments. One night."
+        }
+      ]
+    },
+    {
+      "text": "Picture two students learning the same list. Same words, same effort. One studies in the morning. The other, just before bed. Who remembers more?",
+      "visual": [
+        "medium: [student] studying at a sunny window in the morning",
+        "medium: [student] studying under a lamp at night"
+      ]
+    },
+    {
+      "text": "In 2006, a team including the sleep researcher Jan Born published a simple test with twelve American high school students who knew no German.",
+      "visual": [
+        "wide: a few teenagers working alone at desks in a bright classroom, out of focus",
+        "over-shoulder: a teenager studying a printed vocabulary sheet, pen in hand"
+      ]
+    },
+    {
+      "text": "They learned lists of English and German word pairs, sometimes at eight in the morning, sometimes at eight in the evening.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Morning learners vs evening learners"
+        },
+        "detail: a hand covering half of a vocabulary sheet to test itself"
+      ]
+    },
+    {
+      "text": "Then they were tested a day or a day and a half later. After morning learning, they forgot much more.",
+      "visual": [
+        "medium: a teenager frowning at a test sheet under fluorescent light"
+      ]
+    },
+    {
+      "text": "So learning before a night of sleep beat learning before a busy day. And it didn't matter whether they were tested in the morning or the evening.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Evening learners forgot less."
+        },
+        "detail: an alarm clock by a bed at night next to a vocabulary sheet"
+      ]
+    },
+    {
+      "text": "The difference? The evening learners went to sleep soon after learning. The morning learners spent a whole busy day awake first.",
+      "visual": [
+        "detail: a backpack dropped by a bedroom door at night",
+        "wide: a busy school hallway in daytime, students passing, blurred"
+      ]
+    },
+    {
+      "text": "In a second experiment, everyone learned in the evening. Then half of them stayed awake all night.",
+      "visual": [
+        "medium: two teenagers playing cards at a table at night to stay awake, tired eyes, lamp light",
+        "wide: a dark dormitory room with a sleeping figure under a grey blanket"
+      ]
+    },
+    {
+      "text": "Two days later, after the group kept awake had caught up on sleep, the ones who slept that first night remembered clearly more.",
+      "visual": [
+        "close-up: a teenager writing answers quickly on a test sheet, morning light"
+      ]
+    },
+    {
+      "text": "Ten years later, a team from the University of Lyon, in France, went further.",
+      "visual": [
+        "extreme-wide: Lyon at dawn, river and old rooftops, soft mist",
+        "wide: a modern lab room with two desks and computer monitors turned away, morning light"
+      ]
+    },
+    {
+      "text": "Forty French adults learned sixteen pairs of French and Swahili words.",
+      "visual": [
+        {
+          "graphic": "number",
+          "value": "16",
+          "label": "Swahili words, learned from scratch"
+        },
+        "over-shoulder: an adult typing at a computer, screen turned away, lab light"
+      ]
+    },
+    {
+      "text": "Half learned in the morning and came back that evening. The other half learned in the evening, slept, and came back the next morning.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Same twelve hours. One group slept."
+        },
+        "detail: a wall clock in a lab corridor, dim light"
+      ]
+    },
+    {
+      "text": "At first, both groups learned equally well. Twelve hours later, the difference showed.",
+      "visual": [
+        "medium: [student] at a lab computer, chin on her hand, morning light"
+      ]
+    },
+    {
+      "text": "The sleepers still remembered about ten of the sixteen words. The others, about seven and a half.",
+      "visual": [
+        {
+          "graphic": "bars",
+          "title": "Words remembered after 12 hours (of 16)",
+          "items": [
+            [
+              "Stayed awake",
+              7.5
+            ],
+            [
+              "Slept",
+              10
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Then both groups relearned the list. The sleepers needed about three rounds. The others needed about six.",
+      "visual": [
+        {
+          "graphic": "bars",
+          "title": "Rounds needed to relearn all 16",
+          "items": [
+            [
+              "Stayed awake",
+              6
+            ],
+            [
+              "Slept",
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "text": "In other words, the sleepers had kept so much that they got the list back with half the work.",
+      "visual": [
+        "detail: a hand ticking the last box on a short checklist, morning light"
+      ]
+    },
+    {
+      "text": "And a week later, the sleepers still knew about fifteen of the sixteen words. The others, only about eleven.",
+      "visual": [
+        {
+          "graphic": "number",
+          "value": "15 vs 11",
+          "label": "words remembered one week later"
+        },
+        "close-up: [student] smiling slightly at a screen, daylight"
+      ]
+    },
+    {
+      "text": "Quintilian's single night, measured at last.",
+      "visual": [
+        "detail: a bronze oil lamp and a modern alarm clock side by side on a dark wooden table, dawn light"
+      ]
+    },
+    {
+      "text": "And the sleepers were still ahead six months later.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Still ahead six months later."
+        }
+      ]
+    },
+    {
+      "text": "So why would a night of sleep help? The leading explanation is that the sleeping brain replays what you learned.",
+      "visual": [
+        "wide: [student] asleep in a dark bedroom, faint blue city light on the ceiling",
+        "detail: a glowing path of small lights winding through a dark model of a house"
+      ],
+      "world": "Present day: a small student flat with a desk lamp and a bed, a quiet university library, paper notebooks, a phone face-down, people in ordinary modern clothes; no ancient clothing, no readable text",
+      "chapter": "Why a night helps"
+    },
+    {
+      "text": "During deep sleep, new memories are reactivated, and that seems to reshape them for long-term storage.",
+      "visual": [
+        {
+          "graphic": "steps",
+          "title": "While you sleep",
+          "items": [
+            "New memories are replayed",
+            "They are reshaped",
+            "They are stored for the long term"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Researchers think memories move from a short-term store, deep in the brain, into long-term storage across its outer layer.",
+      "visual": [
+        "detail: a stream of tiny lights flowing from a small lantern into a larger web of lights, dark background"
+      ]
+    },
+    {
+      "text": "Think of the day as writing in pencil. Sleep is when some of that pencil gets traced over in ink.",
+      "visual": [
+        "detail: a pencil line on paper being slowly traced over in dark ink, lamp light"
+      ]
+    },
+    {
+      "text": "So Quintilian's second guess was the closer one. A memory really does ripen overnight.",
+      "visual": [
+        "detail: a ripe fig split open on a wooden table, morning light"
+      ],
+      "world": "Rome, about AD 95: a Roman townhouse with painted plaster walls, a small courtyard garden with a fountain, bronze oil lamps, wax tablets and papyrus scrolls, men in white wool tunics and togas, sandals; no bound books, no glasses, no candles in candlesticks, no modern objects"
+    },
+    {
+      "text": "His first guess wasn't wrong either. A tired brain learns badly. And that brings us to the all-nighter.",
+      "visual": [
+        "close-up: [student] yawning at her desk late at night, a laptop glow on her face"
+      ]
+    },
+    {
+      "text": "Now flip it around. What happens if you skip sleep the night before you learn?",
+      "visual": [
+        "close-up: [student] rubbing her eyes at a desk at 3 a.m., a cold mug beside her, lamp light"
+      ],
+      "world": "Present day: a small student flat with a desk lamp and a bed, a quiet university library, paper notebooks, a phone face-down, people in ordinary modern clothes; no ancient clothing, no readable text"
+    },
+    {
+      "text": "In 2007, researchers at Harvard kept students awake for about thirty-five hours, then showed them a series of pictures to remember.",
+      "visual": [
+        "wide: a dim hospital-style scan room with a narrow bed and a machine, cold blue light",
+        "detail: a tired hand pressing a button on a small handheld control"
+      ],
+      "world": "A university sleep and memory lab in the 2000s: plain white walls, desks with beige computer monitors turned away from camera, a narrow bed with grey blankets in a dim side room, people in ordinary 2000s clothes; no readable text on screens"
+    },
+    {
+      "text": "Even after they caught up on sleep, they remembered the pictures nineteen percent worse on average than students who had slept.",
+      "visual": [
+        {
+          "graphic": "number",
+          "value": "19%",
+          "label": "worse memory after one sleepless night"
+        }
+      ]
+    },
+    {
+      "text": "And brain scans showed why. The hippocampus, the brain's gateway for new memories, was significantly less active.",
+      "visual": [
+        "detail: a soft glowing seahorse-shaped light dimming in a dark space"
+      ]
+    },
+    {
+      "text": "So an all-nighter before an exam works against you twice. You learn less that night, and you lose the sleep that would have saved it.",
+      "visual": [
+        "wide: [student] asleep face-down on her notes at a desk at dawn, lamp still on"
+      ],
+      "world": "Present day: a small student flat with a desk lamp and a bed, a quiet university library, paper notebooks, a phone face-down, people in ordinary modern clothes; no ancient clothing, no readable text"
+    },
+    {
+      "text": "So when it comes down to one more hour of notes or a night of sleep, these studies point the same way. Sleep.",
+      "visual": [
+        "detail: a closed notebook on a bedside table, the lamp switching off"
+      ]
+    },
+    {
+      "text": "Now the honest part. These studies are small, most with a few dozen people or fewer, and they used word lists and pictures, not whole subjects.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Small studies. Simple material."
+        },
+        "detail: a short stack of printed word lists on a desk, a pencil on top"
+      ],
+      "chapter": "The catch"
+    },
+    {
+      "text": "And sleep doesn't replace studying. It protects what you studied. If you didn't learn it, there's nothing to keep.",
+      "visual": [
+        "detail: an empty notebook page under a lamp, a pen lying across it"
+      ]
+    },
+    {
+      "text": "It also won't rescue a cram session. A few hours of sleep after one panicked night is still one panicked night.",
+      "visual": [
+        "detail: a messy desk at 4 a.m. covered in highlighted pages, a lamp, cold mug"
+      ]
+    },
+    {
+      "text": "If you have trouble sleeping itself, that's a question for a doctor, not a study video.",
+      "visual": [
+        "wide: a quiet bedroom at night, curtains slightly open, soft streetlight"
+      ]
+    },
+    {
+      "text": "Here's how to use it, starting tonight. Five steps, and none of them need any special tools.",
+      "visual": [
+        "medium: [student] opening her notebook at a desk in the early evening, warm lamp light"
+      ],
+      "chapter": "Study, then sleep"
+    },
+    {
+      "text": "Step one. Study the newest, hardest material in the evening, so your first sleep comes soon after.",
+      "visual": [
+        "over-shoulder: [student] working through a page of notes in the evening, lamp light"
+      ]
+    },
+    {
+      "text": "Old material can wait for the daytime. The evening slot is for whatever you learned most recently.",
+      "visual": [
+        "detail: two piles of notes on a desk, one marked with a sticky note, evening lamp light"
+      ]
+    },
+    {
+      "text": "Step two. Before bed, close your notes and test yourself once. Write down what you can remember.",
+      "visual": [
+        "detail: a hand writing on a blank page with the notebook closed beside it, lamp light"
+      ]
+    },
+    {
+      "text": "Don't reread. Just pull out what you can. The gaps tell you what to look at tomorrow.",
+      "visual": [
+        "over-shoulder: [student] writing from memory on a blank page, the closed notebook beside her"
+      ]
+    },
+    {
+      "text": "Step three. Sleep. A full night, not an all-nighter.",
+      "visual": [
+        "wide: a dark bedroom, [student] asleep, a phone face-down on the bedside table"
+      ]
+    },
+    {
+      "text": "Step four. In the morning, test yourself again before you look. Then relearn only what you missed.",
+      "visual": [
+        "detail: morning light on a notebook, a hand checking items off with a pen",
+        "close-up: [student] at breakfast with a notebook, focused, morning sun"
+      ]
+    },
+    {
+      "text": "Things you weren't sure of last night may come more easily now. That's the night doing its work.",
+      "visual": [
+        "close-up: [student] nodding to herself at a sunlit desk, pen in hand"
+      ]
+    },
+    {
+      "text": "Step five. Repeat. Learn in the evening, check in the morning, for a few days in a row.",
+      "visual": [
+        {
+          "graphic": "steps",
+          "title": "Study, then sleep",
+          "items": [
+            "Study new material in the evening",
+            "Test yourself before bed",
+            "Sleep a full night",
+            "Test again in the morning",
+            "Repeat for a few days"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "None of this takes extra hours. It moves the hours you already spend to where they count.",
+      "visual": [
+        "wide: [student] closing her laptop in the evening and turning off the lamp"
+      ]
+    },
+    {
+      "text": "And space it out. Check a fact again after a day, then a few days, then a week, so each night has something to protect.",
+      "visual": [
+        {
+          "graphic": "curve",
+          "title": "Review just before you forget",
+          "marks": [
+            "1 day",
+            "3 days",
+            "1 week"
+          ],
+          "reviews": true
+        }
+      ]
+    },
+    {
+      "text": "To keep track of what to check each morning, I made a free planner. The link is first in the description.",
+      "visual": [
+        "detail: a printed weekly study planner on a desk, a pen ticking a box, morning light"
+      ]
+    },
+    {
+      "text": "It sets out your review days for you, so all you do each morning is open it and test yourself.",
+      "visual": [
+        "over-shoulder: [student] glancing at a planner page before breakfast, morning light"
+      ]
+    },
+    {
+      "text": "Quintilian couldn't see inside a sleeping brain. But he noticed what every student has felt. Some things make more sense the next morning.",
+      "visual": [
+        "close-up: [quintilian] looking out of a window at dawn, light on his face",
+        "detail: morning light falling across a wax tablet"
+      ],
+      "world": "Rome, about AD 95: a Roman townhouse with painted plaster walls, a small courtyard garden with a fountain, bronze oil lamps, wax tablets and papyrus scrolls, men in white wool tunics and togas, sandals; no bound books, no glasses, no candles in candlesticks, no modern objects",
+      "chapter": "Your next step"
+    },
+    {
+      "text": "Two thousand years later, the science agrees, and it can even measure the difference.",
+      "visual": [
+        "wide: [student] opening her curtains to morning light, notebook under her arm"
+      ],
+      "world": "Present day: a small student flat with a desk lamp and a bed, a quiet university library, paper notebooks, a phone face-down, people in ordinary modern clothes; no ancient clothing, no readable text"
+    },
+    {
+      "text": "Study in the evening. Test yourself before bed. Sleep. Check in the morning.",
+      "visual": [
+        {
+          "graphic": "steps",
+          "title": "The whole method",
+          "items": [
+            "Study in the evening",
+            "Test before bed",
+            "Sleep",
+            "Check in the morning"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Tonight, learn one new thing before bed, test yourself once, and check it again tomorrow morning.",
+      "visual": [
+        "detail: a notebook and a glass of water on a bedside table, the lamp switching off"
+      ]
+    },
+    {
+      "text": "And if you want the best way to test yourself, the video on China's ancient exams shows you how.",
+      "visual": [
+        "wide: a long row of brick exam cells at dusk, lantern light"
+      ],
+      "world": "Imperial China, Qing dynasty, about 1890: brick exam cells in long rows, wooden boards, paper lanterns, men in plain blue cotton robes; no modern objects"
+    }
+  ]
+}

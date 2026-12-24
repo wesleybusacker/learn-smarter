@@ -1,0 +1,423 @@
+[
+ {
+  "seg": 0,
+  "claim": "memory can be better the morning after learning in the evening",
+  "source": "https://www.psychologicalscience.org/news/releases/sleep-makes-relearning-faster-and-longer-lasting.html",
+  "source_says": "sleep group recalled ~10 of 16 vs ~7.5 after 12 h",
+  "checked": "2026-12-24",
+  "open": "'may' keeps it a possibility, not a promise"
+ },
+ {
+  "seg": 1,
+  "claim": "a Roman teacher noted this about 1,900 years ago and gave no sure cause",
+  "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/11B*.html",
+  "source_says": "'a curious fact... the reason of which is not obvious'; written about AD 95 (Wikipedia)",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 2,
+  "claim": "science now explains it",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/3768102",
+  "source_says": "consolidation originates from reactivation during slow-wave sleep",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 3,
+  "claim": "Quintilian, retired, wrote his book around AD 95",
+  "source": "https://en.wikipedia.org/wiki/Quintilian",
+  "source_says": "retired from teaching 88 AD; Institutio Oratoria written around 95 AD",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 4,
+  "claim": "he ran a school of rhetoric in Rome",
+  "source": "https://en.wikipedia.org/wiki/Quintilian",
+  "source_says": "opened a public school of rhetoric in Rome",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 5,
+  "claim": "Domitian made him tutor of two boys of the imperial family",
+  "source": "https://en.wikipedia.org/wiki/Quintilian",
+  "source_says": "in 90 AD Domitian made him tutor of his two grand-nephews",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 6,
+  "claim": "Quintilian called memory the treasure house of eloquence",
+  "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/11B*.html",
+  "source_says": "memory is 'the treasure-house of eloquence' (11.2.1)",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 7,
+  "claim": "twelve books with a section on memory",
+  "source": "https://en.wikipedia.org/wiki/Quintilian",
+  "source_says": "twelve volumes; Book 11 chapter 2 is on memory (Thayer text)",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 8,
+  "no_claim": "transition"
+ },
+ {
+  "seg": 9,
+  "claim": "quote of 11.2.43",
+  "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/11B*.html",
+  "source_says": "'the interval of a single night will greatly increase the strength of the memory'",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 10,
+  "claim": "things not recalled on the spot come together next day",
+  "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/11B*.html",
+  "source_says": "things which could not be recalled on the spot are easily co-ordinated the next day",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 11,
+  "claim": "first guess: rest from fatigue",
+  "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/11B*.html",
+  "source_says": "the mind has rested from the fatigue that blocked recall",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 12,
+  "claim": "second guess: ripening",
+  "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/11B*.html",
+  "source_says": "'undergoes a process of ripening and maturing'",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 13,
+  "claim": "time is usually a cause of forgetting, here it strengthens",
+  "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/11B*.html",
+  "source_says": "'time itself, which is generally accounted one of the causes of forgetfulness... to strengthen the memory'",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 14,
+  "no_claim": "narration, no fact"
+ },
+ {
+  "seg": 15,
+  "claim": "it stayed an unexplained curiosity for centuries",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/3768102",
+  "source_says": "Quintilian AD 95 gave no cause; modern consolidation research (review) explains it",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 16,
+  "no_claim": "transition"
+ },
+ {
+  "seg": 17,
+  "claim": "many studies exist",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/3768102",
+  "source_says": "Physiological Reviews review of the field",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 18,
+  "no_claim": "thought experiment"
+ },
+ {
+  "seg": 19,
+  "claim": "2006 study with Born; 12 American high-school students with no German",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10807868",
+  "source_says": "Gais, Lucas & Born 2006; 12 American high school students, no prior knowledge of German",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 20,
+  "claim": "English-German word pairs at 8 a.m. or 8 p.m.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10807868",
+  "source_says": "24-pair English-German lists; learning at 8 a.m. or 8 p.m.",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 21,
+  "claim": "tested 24 or 36 h later; more forgetting after morning learning",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10807868",
+  "source_says": "retention 24 h or 36 h; forgetting much higher after morning learning",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 22,
+  "claim": "retest time of day didn't matter",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10807868",
+  "source_says": "neither did morning and evening retesting",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 23,
+  "claim": "evening learners slept soon after",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10807868",
+  "source_says": "'enhanced when sleep follows within a few hours of learning'",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 24,
+  "claim": "exp 2: evening learning, then sleep or stay awake",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10807868",
+  "source_says": "learned at 8 p.m., then slept or stayed awake under observation",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 25,
+  "claim": "48 h later, after recovery sleep, sleepers recalled more",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10807868",
+  "source_says": "retest 48 h after learning, after recovery sleep; recalled more after sleep",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 26,
+  "claim": "Lyon team, ten years later",
+  "source": "https://www.psychologicalscience.org/news/releases/sleep-makes-relearning-faster-and-longer-lasting.html",
+  "source_says": "Mazza 'of the University of Lyon'; Psychological Science 2016",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 27,
+  "claim": "40 French adults, 16 French-Swahili pairs",
+  "source": "https://www.psychologicalscience.org/news/releases/sleep-makes-relearning-faster-and-longer-lasting.html",
+  "source_says": "40 French adults; 16 French-Swahili word pairs",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 28,
+  "claim": "morning/evening vs evening/morning, 12 h apart",
+  "source": "https://www.psychologicalscience.org/news/releases/sleep-makes-relearning-faster-and-longer-lasting.html",
+  "source_says": "wake group morning then evening; sleep group evening, slept, next morning",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 29,
+  "claim": "no difference at first session",
+  "source": "https://www.psychologicalscience.org/news/releases/sleep-makes-relearning-faster-and-longer-lasting.html",
+  "source_says": "both groups learned equally at session 1 (summary of release)",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 30,
+  "claim": "~10 vs ~7.5 of 16 after 12 h",
+  "source": "https://www.psychologicalscience.org/news/releases/sleep-makes-relearning-faster-and-longer-lasting.html",
+  "source_says": "sleep ~10, wake ~7.5",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 31,
+  "claim": "relearning ~3 vs ~6 trials",
+  "source": "https://www.psychologicalscience.org/news/releases/sleep-makes-relearning-faster-and-longer-lasting.html",
+  "source_says": "sleep group ~3 trials, wake group ~6",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 32,
+  "claim": "half the work",
+  "source": "https://www.psychologicalscience.org/news/releases/sleep-makes-relearning-faster-and-longer-lasting.html",
+  "source_says": "3 vs 6 relearning trials",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 33,
+  "claim": "one week ~15 vs ~11",
+  "source": "https://www.psychologicalscience.org/news/releases/sleep-makes-relearning-faster-and-longer-lasting.html",
+  "source_says": "about 15 word pairs versus about 11",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 34,
+  "no_claim": "callback"
+ },
+ {
+  "seg": 35,
+  "claim": "benefit still noticeable at 6 months",
+  "source": "https://www.psychologicalscience.org/news/releases/sleep-makes-relearning-faster-and-longer-lasting.html",
+  "source_says": "'This benefit was still noticeable 6 months later.'",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 36,
+  "claim": "leading explanation: replay",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/3768102",
+  "source_says": "'Consolidation originates from reactivation of recently encoded neuronal memory representations'",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 37,
+  "claim": "reactivation in slow-wave sleep reshapes memories for long-term storage",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/3768102",
+  "source_says": "reactivation occurs during slow-wave sleep and transforms representations for long-term storage",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 38,
+  "claim": "hippocampal temporary store to neocortical long-term store",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/3768102",
+  "source_says": "body of review: transfer from hippocampal temporary store to neocortex",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 39,
+  "no_claim": "analogy"
+ },
+ {
+  "seg": 40,
+  "claim": "ripening fits consolidation better",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/3768102",
+  "source_says": "consolidation over sleep; Quintilian's 'ripening'",
+  "checked": "2026-12-24",
+  "open": "interpretation, worded as a comparison"
+ },
+ {
+  "seg": 41,
+  "claim": "tired, sleep-deprived brain encodes worse",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/17293859/",
+  "source_says": "'absence of prior sleep substantially compromises the neural and behavioral capacity for committing new experiences to memory'",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 42,
+  "no_claim": "question"
+ },
+ {
+  "seg": 43,
+  "claim": "Harvard, ~35 hours awake, then pictures",
+  "source": "https://news.harvard.edu/gazette/story/2007/02/study-shows-importance-of-sleep-for-optimal-memory-functioning",
+  "source_says": "awake 35 hours before viewing images; Walker at Harvard",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 44,
+  "claim": "19% worse on average after catching up on sleep",
+  "source": "https://news.harvard.edu/gazette/story/2007/02/study-shows-importance-of-sleep-for-optimal-memory-functioning",
+  "source_says": "remembered the images two days later, after catching up on sleep, an average of 19 percent worse",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 45,
+  "claim": "hippocampus significantly less active",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/17293859/",
+  "source_says": "'significant deficit in hippocampal activity during episodic memory encoding'",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 46,
+  "claim": "all-nighter costs encoding and post-learning sleep",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/17293859/",
+  "source_says": "encoding deficit (Yoo) + post-learning sleep benefit (Gais exp 2)",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 47,
+  "claim": "these studies favour sleep",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10807868",
+  "source_says": "sleep beat sleep deprivation; Yoo and Mazza same direction",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 48,
+  "claim": "small samples, simple material",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10807868",
+  "source_says": "Gais 12 and 14; Mazza 40; word pairs and pictures",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 49,
+  "no_claim": "reasoning: consolidation needs something learned"
+ },
+ {
+  "seg": 50,
+  "no_claim": "reasoning, no fact"
+ },
+ {
+  "seg": 51,
+  "no_claim": "pointer to professionals (rule 3)"
+ },
+ {
+  "seg": 52,
+  "no_claim": "transition"
+ },
+ {
+  "seg": 53,
+  "claim": "sleep soon after learning helps",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10807868",
+  "source_says": "'enhanced when sleep follows within a few hours of learning'",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 54,
+  "no_claim": "method advice"
+ },
+ {
+  "seg": 55,
+  "no_claim": "method advice (retrieval)"
+ },
+ {
+  "seg": 56,
+  "no_claim": "method advice"
+ },
+ {
+  "seg": 57,
+  "no_claim": "method advice"
+ },
+ {
+  "seg": 58,
+  "no_claim": "method advice"
+ },
+ {
+  "seg": 59,
+  "claim": "next-day recall can improve",
+  "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/11B*.html",
+  "source_says": "Quintilian 11.2.43; Mazza sleep group",
+  "checked": "2026-12-24",
+  "open": "'may' keeps it hedged"
+ },
+ {
+  "seg": 60,
+  "no_claim": "method advice"
+ },
+ {
+  "seg": 61,
+  "no_claim": "rhetoric"
+ },
+ {
+  "seg": 62,
+  "no_claim": "method advice (spacing)"
+ },
+ {
+  "seg": 63,
+  "no_claim": "offer"
+ },
+ {
+  "seg": 64,
+  "no_claim": "offer"
+ },
+ {
+  "seg": 65,
+  "claim": "he noticed what students feel",
+  "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/11B*.html",
+  "source_says": "11.2.43",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 66,
+  "claim": "science agrees and measured it",
+  "source": "https://www.psychologicalscience.org/news/releases/sleep-makes-relearning-faster-and-longer-lasting.html",
+  "source_says": "10 vs 7.5, 15 vs 11",
+  "checked": "2026-12-24"
+ },
+ {
+  "seg": 67,
+  "no_claim": "recap"
+ },
+ {
+  "seg": 68,
+  "no_claim": "call to action"
+ },
+ {
+  "seg": 69,
+  "no_claim": "pointer to related video"
+ }
+]
