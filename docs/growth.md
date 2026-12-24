@@ -45,7 +45,10 @@ count as spam: https://support.google.com/youtube/answer/2801973
 Posted:
 - 23 Dec, NYT Opinion: https://www.youtube.com/watch?v=mOIO_pmKdmU&lc=Ugx-DZTta9_TY_OYhfJ4AaABAg
 - 23 Dec, Justin Sung: https://www.youtube.com/watch?v=ZAn1lGNGjFw&lc=UgwkovmArIs6ye1GgeZ4AaABAg
+- 24 Dec, MasonicValue: https://www.youtube.com/watch?v=-sCYnqI-W10&lc=UgzIrmyqvMxzSyYgoiV4AaABAg
+  (source: Cicero, De Oratore 2.352-353, https://sententiaeantiquae.com/2017/07/02/final-resting-places-and-ordered-memory-cicero-on-simondes-good-fortune/)
+- 24 Dec, Phoxphor: https://www.youtube.com/watch?v=CTGbKv1WtFU&lc=UgyAUuG2Cagm8ptotCp4AaABAg
+  (source: https://www.eurekalert.org/news-releases/750131)
 
-Approved, going up 24 Dec after 17:00:
-- MasonicValue, https://www.youtube.com/watch?v=-sCYnqI-W10
-- Phoxphor, https://www.youtube.com/watch?v=CTGbKv1WtFU
+Comments can be posted without the laptop, through the YouTube API in Zapier. Community posts and transcripts need Chrome.
+The 24 Dec quiz couldn't be checked from the cloud; look at the Posts tab on the next Chrome run.
