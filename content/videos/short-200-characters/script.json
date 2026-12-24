@@ -20,7 +20,7 @@
     "study tips",
     "history"
   ],
-  "status": "rendered",
+  "status": "scheduled",
   "world": "Imperial China, late Qing dynasty, 1800s: grey brick and dark wood buildings, people in plain cotton robes, men with long braided queues, oil lamps, ink and brushes; no modern objects, no readable writing",
   "cast": {
     "candidate": "a Chinese exam candidate in his mid-20s, thin face, tired dark eyes, a long black braided queue, a plain blue-grey cotton scholar's robe",
@@ -138,5 +138,9 @@
   "voice_match": 0.885,
   "narration_seconds": 45.92,
   "final_seconds": 45.92,
-  "music_track": "suspense.mp3"
+  "music_track": "suspense.mp3",
+  "youtube_id": "ebhTM_PfX0E",
+  "publish_at": "2027-01-02T16:00:00Z",
+  "channel_id": "UCz9Ahuyfn3Vfoe791i4SbiQ",
+  "related_video": "AOqQfT_PxVM"
 }
