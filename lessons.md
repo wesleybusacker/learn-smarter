@@ -22,4 +22,4 @@ One experiment a week, one variable at a time. Write the prediction before the r
 
 | Week of | What we changed | Prediction | Result | Keep? |
 | --- | --- | --- | --- | --- |
-| 25 Dec 2026 | Video 1 thumbnail: "He saw the dead" against "The Greek memory trick" (YouTube's A/B test, title unchanged) | The second gets more watch time, because it says what the viewer will learn | running | |
+| 25 Dec 2026 | Video 1 thumbnail: "He saw the dead" against "The Greek memory trick" (YouTube's A/B test, title unchanged) | The second gets more watch time, because it says what the viewer will learn | waiting for Chrome (not started) | |

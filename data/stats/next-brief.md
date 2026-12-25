@@ -5,7 +5,7 @@ review with a week of numbers is Mon 4 Jan. Until then, these come from checking
 
 - **Open faster.** A new shot every 2-3 seconds for the first 15 seconds. Video 1 held one for about 7.
 - **Check the method of a study, not only its results** (claims.json).
-- **Experiment running:** video 1's thumbnail, from Fri 25 Dec. Don't change its title while it runs.
+- **Experiment waiting for Chrome, not live yet:** video 1's thumbnail, planned for Fri 25 Dec. The quality-check thread starts it and says when. Don't change video 1's title before or during it.
 
 Topics: no evidence either way yet, so use the existing ideas list and trend research.
 
