@@ -1,0 +1,630 @@
+{
+  "slug": "socrates-writing-memory",
+  "format": "long",
+  "series": "Ancient Method, Modern Proof",
+  "parent": null,
+  "title": "Socrates Said Writing Would Ruin Your Memory. Was He Right?",
+  "hook_options": [
+    "Socrates warned that writing things down would make you forget.",
+    "Students who photographed museum objects remembered them worse the next day.",
+    "The pen is mightier than the keyboard? Eight studies later, not quite.",
+    "A king told the inventor of writing that it would make people forget.",
+    "Your notes might be doing your remembering for you. Socrates saw it coming."
+  ],
+  "hook_reasons": [
+    "Paradox with a famous name; fits the series.",
+    "Opens on a surprising finding, the brief's number-vs-story test.",
+    "Names a famous claim and promises a twist.",
+    "Pure story curiosity.",
+    "Speaks to the viewer's habit directly."
+  ],
+  "title_options": [
+    "Socrates Said Writing Would Ruin Your Memory. Was He Right?",
+    "Does Taking Notes Make You Forget?",
+    "Pen vs Laptop: What the Research Really Says",
+    "Why Photographing Your Notes Doesn't Help You Remember",
+    "The 2,400-Year-Old Warning About Your Phone"
+  ],
+  "title_reasons": [
+    "Story question that the video answers; matches the channel.",
+    "Plain search question.",
+    "Big search topic, honest about replications.",
+    "Practical and specific.",
+    "Curiosity; slightly sensational."
+  ],
+  "description": "In Plato's Phaedrus, Socrates tells of a king who warned that writing would make people forget. Modern experiments on photos, laptop notes and saving files show where he was right and where he wasn't, including a famous result that didn't hold up when it was repeated. Ends with five ways to use notes without letting them do your remembering.",
+  "tags": [
+    "note taking",
+    "pen vs laptop",
+    "handwriting vs typing",
+    "how to study",
+    "memory",
+    "socrates",
+    "plato phaedrus",
+    "active recall",
+    "study tips",
+    "learning science",
+    "ancient wisdom",
+    "study smarter"
+  ],
+  "offer": "forgetting-curve-planner",
+  "offer_2": "exam-revision-system",
+  "status": "scripted",
+  "ai_realistic": true,
+  "footage_source": "ai",
+  "music": "inspiring",
+  "learned_from": "Brief 23 Dec (no viewer data yet): new shot every 2-3 s in first 15 s; studies' methods checked in claims.json, including a failed replication said plainly; second hook option opens on a finding to test number-vs-story.",
+  "world": "Present day: a student flat with a desk lamp, a university lecture hall, laptops and phones with screens turned away, paper notebooks, people in ordinary modern clothes; no ancient clothing, no readable text",
+  "cast": {
+    "socrates": "Socrates, an Athenian philosopher about 67, balding with a wide snub nose, round bulging eyes, a full untidy grey beard, a plain worn grey-brown wool cloak, barefoot",
+    "phaedrus": "Phaedrus, an Athenian man about 30, slim, clean-shaven with short wavy brown hair, a cream wool cloak, eager bright eyes",
+    "student": "a university student about 20, a young woman with curly dark hair tied up, warm brown skin, small silver hoop earrings, an oversized grey hoodie"
+  },
+  "thumbnail": {
+    "scene": "close-up: [socrates] holding up a hand in warning beside a riverbank, a scroll at his feet, warm light",
+    "text_options": [
+      "WRITING MAKES YOU FORGET?",
+      "HE WARNED US",
+      "NOTES LIE"
+    ],
+    "text_side": "left"
+  },
+  "sources": [
+    {
+      "title": "Plato, Phaedrus 274c-275b, the myth of Theuth and Thamus (Jowett translation)",
+      "url": "https://users.pfw.edu/flemingd/PlatoPhaedrus.htm"
+    },
+    {
+      "title": "Socrates wrote nothing (Stanford Encyclopedia of Philosophy)",
+      "url": "https://plato.stanford.edu/entries/socrates/"
+    },
+    {
+      "title": "Henkel (2014), Psychological Science: Point-and-shoot memories (abstract)",
+      "url": "https://www.psychologicalscience.org/journals/psychological-science/0956797613504438/"
+    },
+    {
+      "title": "APS release (2013): No pictures, please: taking photos may impede memory of museum tour",
+      "url": "https://www.psychologicalscience.org/news/releases/no-pictures-please-taking-photos-may-impede-memory-of-museum-tour.html"
+    },
+    {
+      "title": "BPS Research Digest: Urry et al. (2021) replication of Mueller & Oppenheimer (2014)",
+      "url": "https://bps.org.uk/research-digest/taking-lecture-notes-laptop-might-not-be-bad-after-all"
+    },
+    {
+      "title": "FORRT replication atlas: Mueller & Oppenheimer (2014) replications",
+      "url": "https://forrt.org/flora-replication-atlas/doi/10.1177/0956797614524581/"
+    },
+    {
+      "title": "APS release: Storm & Stone (2015), saving old information can boost memory for new information",
+      "url": "https://www.psychologicalscience.org/news/releases/saving-old-information-can-boost-memory-for-new-information.html"
+    },
+    {
+      "title": "Roediger & Karpicke (2006), Psychological Science: Test-enhanced learning (Washington University release)",
+      "url": "https://source.washu.edu/2006/03/repeated-testtaking-better-for-retention-than-repeated-studying-research-shows/"
+    }
+  ],
+  "segments": [
+    {
+      "text": "Socrates warned that writing things down would make you forget.",
+      "visual": [
+        "detail: a reed pen scratching across papyrus, warm lamp light",
+        "detail: a phone camera shutter pressed by a thumb, cold screen glow, screen turned away",
+        "close-up: [socrates] narrowing his eyes, warm sunlight"
+      ],
+      "world": "Present day: a student flat with a desk lamp, a university lecture hall, laptops and phones with screens turned away, paper notebooks, people in ordinary modern clothes; no ancient clothing, no readable text",
+      "chapter": "The warning"
+    },
+    {
+      "text": "Today we don't just write things down. We photograph them, save them and search for them.",
+      "visual": [
+        "detail: a hand photographing a whiteboard with a phone, screen turned away, lecture hall light",
+        "detail: a laptop lid closing on a desk, lamp light"
+      ]
+    },
+    {
+      "text": "So was he right? Some modern experiments say yes. Others say it's more interesting than that.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Was Socrates right?"
+        },
+        "wide: a lecture hall full of glowing laptops seen from the back row, dim light"
+      ]
+    },
+    {
+      "text": "Plato tells the story in a dialogue called Phaedrus.",
+      "visual": [
+        "extreme-wide: a shallow river under a tall plane tree outside Athens, summer haze",
+        "medium: [socrates] and [phaedrus] sitting on smooth stones by the water, bright sun"
+      ],
+      "world": "Ancient Greece near Athens, about 400 BC: a shallow river with smooth stones, a tall plane tree, dry summer grass, cicadas, men in plain wool cloaks, barefoot or sandals; no bound books, no glasses, no modern objects, no readable text",
+      "chapter": "The myth of Theuth"
+    },
+    {
+      "text": "Socrates and a friend sit talking about speeches and writing, and Socrates tells him an old Egyptian tale.",
+      "visual": [
+        "over-shoulder: [phaedrus] listening intently, the river behind him",
+        "close-up: [socrates] beginning a story, one hand raised"
+      ]
+    },
+    {
+      "text": "Theuth, a god and an inventor, comes to the king of Egypt, Thamus, to show off his inventions.",
+      "visual": [
+        "wide: a vast sandstone hall with painted columns, sunlight through high windows, a throne at the far end",
+        "medium: a tall robed figure carrying a bundle of scrolls toward a seated king, back to camera"
+      ],
+      "world": "Mythic ancient Egypt: sandstone temple halls with painted columns, bright sun through high windows, papyrus reeds, figures in white linen; no modern objects, no readable text or hieroglyph close-ups"
+    },
+    {
+      "text": "His proudest one is letters. Writing.",
+      "visual": [
+        "detail: a reed brush painting a single bold stroke on fresh papyrus, bright sun"
+      ]
+    },
+    {
+      "text": "This, he says, will make the Egyptians wiser and give them better memories.",
+      "visual": [
+        {
+          "graphic": "quote",
+          "text": "This will make the Egyptians wiser and give them better memories.",
+          "source": "Theuth, in Plato's Phaedrus (Jowett translation)"
+        }
+      ]
+    },
+    {
+      "text": "It's a tempting pitch. Write it once, and you never have to hold it in your head again.",
+      "visual": [
+        "detail: a finished scroll being tied with a cord, bright sun"
+      ]
+    },
+    {
+      "text": "The king isn't impressed.",
+      "visual": [
+        "low-angle: a seated king in white linen and a gold collar, face in shadow, sunlight behind him"
+      ]
+    },
+    {
+      "text": "Writing, he says, will create forgetfulness in the learners' souls, because they will not use their memories.",
+      "visual": [
+        {
+          "graphic": "quote",
+          "text": "It will create forgetfulness in the learners' souls, because they will not use their memories.",
+          "source": "Thamus, in Plato's Phaedrus (Jowett translation)"
+        }
+      ]
+    },
+    {
+      "text": "They will trust the written marks outside themselves, instead of remembering from within.",
+      "visual": [
+        "detail: a hand resting on a closed scroll instead of reaching for it, dim hall light"
+      ]
+    },
+    {
+      "text": "You haven't invented a medicine for memory, he says. Only for reminding.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "A reminder is not a memory."
+        }
+      ]
+    },
+    {
+      "text": "And your students will look wise, while knowing very little.",
+      "visual": [
+        "silhouette: a young scribe holding a scroll up proudly against a bright window"
+      ]
+    },
+    {
+      "text": "They'll have the show of wisdom, the king says, without the reality.",
+      "visual": [
+        {
+          "graphic": "quote",
+          "text": "The show of wisdom without the reality.",
+          "source": "Thamus, in Plato's Phaedrus (Jowett translation)"
+        }
+      ]
+    },
+    {
+      "text": "Socrates agrees with the king. Writing, he says, is like a painting. It looks alive, but ask it a question and it says nothing new. It gives the same answer every time.",
+      "visual": [
+        "close-up: [socrates] shaking his head slowly, river light flickering on his face",
+        "detail: a scroll lying open on a rock, pages stirring in the breeze"
+      ],
+      "world": "Ancient Greece near Athens, about 400 BC: a shallow river with smooth stones, a tall plane tree, dry summer grass, cicadas, men in plain wool cloaks, barefoot or sandals; no bound books, no glasses, no modern objects, no readable text"
+    },
+    {
+      "text": "Here's the irony. Socrates never wrote a word himself. We only know this warning because Plato wrote it down.",
+      "visual": [
+        "detail: a papyrus scroll being rolled closed by careful hands, lamp light",
+        {
+          "graphic": "title",
+          "text": "Saved by the thing it warned against."
+        }
+      ]
+    },
+    {
+      "text": "For most of history, the warning sounded quaint. Writing gave us libraries, science and the very studies in this video.",
+      "visual": [
+        "wide: a tall library hall with endless shelves of old books, warm light, no readable spines"
+      ],
+      "world": "Present day: a student flat with a desk lamp, a university lecture hall, laptops and phones with screens turned away, paper notebooks, people in ordinary modern clothes; no ancient clothing, no readable text"
+    },
+    {
+      "text": "But Socrates wasn't really worried about ink. He was worried about outsourcing. Letting something outside your head do the remembering.",
+      "visual": [
+        "detail: a phone lying face-down on an open notebook, lamp light"
+      ],
+      "chapter": "The photo test"
+    },
+    {
+      "text": "And that's something we now do all day long.",
+      "visual": [
+        "wide: a crowd of tourists holding up phones in front of a painting, seen from behind, out of focus"
+      ]
+    },
+    {
+      "text": "Every lecture slide we photograph, every page we bookmark, every fact we know we can look up later.",
+      "visual": [
+        "detail: a thumb scrolling through a camera roll full of blurry slide photos, screen turned away",
+        "detail: a browser bookmark star being clicked, close, screen glow"
+      ]
+    },
+    {
+      "text": "In a study published in 2014, the psychologist Linda Henkel took students on a guided tour of her university's art museum.",
+      "visual": [
+        "wide: a quiet gallery with white walls and paintings, a small group following a guide, soft light",
+        "detail: a marble sculpture on a plinth under a spotlight"
+      ],
+      "world": "A small university art museum, present day: white walls, framed paintings and sculptures on plinths, soft gallery lighting, a few students in casual clothes holding phones with screens turned away; no readable labels"
+    },
+    {
+      "text": "They photographed some objects and simply looked at others.",
+      "visual": [
+        "over-shoulder: a student holding up a phone toward a painting, screen turned away",
+        "close-up: a student looking at a sculpture with her hands in her pockets"
+      ]
+    },
+    {
+      "text": "Same tour, same guide, same objects. The only difference was the camera.",
+      "visual": [
+        "detail: a phone lowered to hang at a student's side, gallery light"
+      ]
+    },
+    {
+      "text": "The next day, they were tested on what they'd seen.",
+      "visual": [
+        "medium: [student] thinking with a pen in hand at a desk, morning light"
+      ],
+      "world": "Present day: a student flat with a desk lamp, a university lecture hall, laptops and phones with screens turned away, paper notebooks, people in ordinary modern clothes; no ancient clothing, no readable text"
+    },
+    {
+      "text": "They were worse at recognising the objects they had photographed, and they remembered fewer of their details.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Photographed it. Remembered it less."
+        }
+      ]
+    },
+    {
+      "text": "Henkel called it the photo-taking impairment effect. The camera did the looking, so the brain did less.",
+      "visual": [
+        "detail: a phone camera lens catching gallery light, close"
+      ]
+    },
+    {
+      "text": "But there was a twist. When students zoomed in on one detail of an object, their memory for it held up.",
+      "visual": [
+        "over-shoulder: a student spreading two fingers on a phone to zoom toward a sculpture's hand, screen turned away"
+      ],
+      "world": "A small university art museum, present day: white walls, framed paintings and sculptures on plinths, soft gallery lighting, a few students in casual clothes holding phones with screens turned away; no readable labels"
+    },
+    {
+      "text": "Even for the parts that weren't in the photo.",
+      "visual": [
+        "detail: the stone hand of a sculpture in sharp focus, gallery light"
+      ]
+    },
+    {
+      "text": "So photographing can go either way. A quick snap to save something for later. Or a close look that makes you notice.",
+      "visual": [
+        "detail: a thumb hovering over a camera shutter button, screen turned away"
+      ]
+    },
+    {
+      "text": "Zooming made them look closely. It wasn't the camera that hurt memory. It was not paying attention.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Looking closely is what counts."
+        }
+      ]
+    },
+    {
+      "text": "What about the notes you take in class? Here the story gets honest.",
+      "visual": [
+        "wide: a lecture hall from the side, students typing and writing, a lecturer out of focus"
+      ],
+      "world": "Present day: a student flat with a desk lamp, a university lecture hall, laptops and phones with screens turned away, paper notebooks, people in ordinary modern clothes; no ancient clothing, no readable text",
+      "chapter": "Pen or laptop?"
+    },
+    {
+      "text": "In 2014, a study run at Princeton found that students who took notes on laptops wrote down more words, and more of them word for word.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Laptop notes: more words, more copying."
+        },
+        "detail: fingers typing fast on a laptop keyboard, screen turned away"
+      ]
+    },
+    {
+      "text": "And on questions about the ideas, not just the facts, the longhand group did better.",
+      "visual": [
+        "detail: a hand writing quickly in a notebook, lamp light"
+      ]
+    },
+    {
+      "text": "The headline was simple. The pen is mightier than the keyboard.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "The pen is mightier than the keyboard?"
+        }
+      ]
+    },
+    {
+      "text": "It sounded exactly like Socrates' warning, updated for the laptop age.",
+      "visual": [
+        "wide: an empty lecture hall with laptops closed on every desk, morning light"
+      ]
+    },
+    {
+      "text": "But when other teams repeated it, the result didn't hold up so well.",
+      "visual": [
+        "detail: two stacks of papers side by side on a desk, one slightly taller, daylight"
+      ]
+    },
+    {
+      "text": "A 2021 replication with a hundred and forty-two students found laptop users again copied more word for word. But the longhand advantage on ideas disappeared.",
+      "visual": [
+        {
+          "graphic": "number",
+          "value": "142",
+          "label": "students in the 2021 replication"
+        }
+      ]
+    },
+    {
+      "text": "And when the team pooled eight studies, there was no advantage for longhand on understanding.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Eight studies. No clear winner."
+        }
+      ]
+    },
+    {
+      "text": "One more finding from those studies matters for you. In both the original and the repeat, students who wrote more of the lecture down tended to score better.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Wrote more, scored better."
+        }
+      ]
+    },
+    {
+      "text": "So the tool isn't the problem. Copying is.",
+      "visual": [
+        "close-up: [student] pausing her typing to think, laptop glow, screen turned away"
+      ]
+    },
+    {
+      "text": "Whether you type or write, notes you put in your own words make you think. Notes you copy word for word let you skip the thinking.",
+      "visual": [
+        "detail: a notebook page with short arrows and sketches, no readable words, lamp light"
+      ]
+    },
+    {
+      "text": "Here's where it gets even more interesting. Sometimes outsourcing helps.",
+      "visual": [
+        "detail: a hand dragging a file into a folder on a laptop, screen turned away"
+      ],
+      "chapter": "When outsourcing helps"
+    },
+    {
+      "text": "In 2015, Benjamin Storm and Sean Stone gave students two short lists of words, each in its own computer file.",
+      "visual": [
+        "over-shoulder: a student at a computer in a quiet lab, screen turned away, daylight"
+      ]
+    },
+    {
+      "text": "Sometimes they saved the first file before studying the second. Sometimes they just closed it.",
+      "visual": [
+        {
+          "graphic": "steps",
+          "title": "The test",
+          "items": [
+            "Study file A",
+            "Save it, or just close it",
+            "Study file B",
+            "Recall file B"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "When they had saved the first list, they remembered more of the second.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Save the old. Remember the new."
+        }
+      ]
+    },
+    {
+      "text": "Saving the first list seemed to free up room to learn the next one.",
+      "visual": [
+        "detail: an empty glass being set down beside a full one, morning light"
+      ]
+    },
+    {
+      "text": "But in a second study, when students were told the saved file might not be there later, the benefit disappeared.",
+      "visual": [
+        "close-up: [student] frowning at a laptop, screen turned away, lamp light"
+      ]
+    },
+    {
+      "text": "Outsourcing only frees your mind if you trust the storage. And if you'll never need the information in your head.",
+      "visual": [
+        "detail: a filing cabinet drawer sliding shut, soft light"
+      ]
+    },
+    {
+      "text": "That's the part Socrates missed. A note you trust can carry the details, so your head can work on the ideas.",
+      "visual": [
+        "close-up: [student] leaning back from her desk, thinking, lamp light"
+      ]
+    },
+    {
+      "text": "So Socrates was half right.",
+      "visual": [
+        "close-up: [socrates] with a knowing half-smile under the plane tree"
+      ],
+      "world": "Ancient Greece near Athens, about 400 BC: a shallow river with smooth stones, a tall plane tree, dry summer grass, cicadas, men in plain wool cloaks, barefoot or sandals; no bound books, no glasses, no modern objects, no readable text",
+      "chapter": "Half right"
+    },
+    {
+      "text": "Writing something down, or snapping a photo of it, doesn't put it in your memory. On its own, it's a reminder.",
+      "visual": [
+        "detail: a scroll and a phone lying side by side on a rock by the river, bright sun"
+      ]
+    },
+    {
+      "text": "But the notes were never the enemy. Leaning on them instead of thinking was.",
+      "visual": [
+        "medium: [phaedrus] laughing as he holds up a scroll, sunlight through leaves"
+      ]
+    },
+    {
+      "text": "And the answer Socrates gave was the one he always gave. Ask yourself. Answer from your own head.",
+      "visual": [
+        "close-up: [socrates] tapping his temple with one finger, warm light"
+      ]
+    },
+    {
+      "text": "Here's how to use your notes without letting them do your remembering.",
+      "visual": [
+        "medium: [student] clearing her desk down to one notebook, evening lamp light"
+      ],
+      "world": "Present day: a student flat with a desk lamp, a university lecture hall, laptops and phones with screens turned away, paper notebooks, people in ordinary modern clothes; no ancient clothing, no readable text",
+      "chapter": "How to use it"
+    },
+    {
+      "text": "Step one. Write notes in your own words. If you catch yourself copying a whole sentence, stop and shorten it.",
+      "visual": [
+        "detail: a pen crossing out a long line and writing a short one, no readable words, lamp light"
+      ]
+    },
+    {
+      "text": "Step two. When something matters, don't just photograph it. Look closely first, and zoom in on the detail you want to keep.",
+      "visual": [
+        "over-shoulder: [student] studying a diagram on a whiteboard before lifting her phone, lecture hall light"
+      ]
+    },
+    {
+      "text": "Step three. Close your notes and answer from memory. Write down everything you can, then check what you missed.",
+      "visual": [
+        "detail: a closed notebook pushed aside, a hand writing on a blank page, lamp light"
+      ]
+    },
+    {
+      "text": "In a well-known 2006 experiment, students who tested themselves on a passage remembered more of it a week later than students who just studied it again.",
+      "visual": [
+        {
+          "graphic": "title",
+          "text": "Test yourself. Remember more a week later."
+        }
+      ]
+    },
+    {
+      "text": "This is the step most people skip, because it feels uncomfortable. It's also the step that turns a reminder into a memory.",
+      "visual": [
+        "close-up: [student] frowning in concentration, eyes closed, lamp light"
+      ]
+    },
+    {
+      "text": "Step four. Outsource the right things. Save dates, links and references. Keep in your head what you'll need in the exam room.",
+      "visual": [
+        {
+          "graphic": "steps",
+          "title": "Outsource or keep?",
+          "items": [
+            "Save: dates, links, references",
+            "Keep: ideas, methods, key facts"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Step five. Come back to it. One test on the day isn't enough. Test yourself again a few days later, then a week after that.",
+      "visual": [
+        {
+          "graphic": "curve",
+          "title": "Review just before you forget",
+          "marks": [
+            "day 1",
+            "day 3",
+            "day 10"
+          ],
+          "reviews": true
+        }
+      ]
+    },
+    {
+      "text": "None of these steps needs a new app or a new notebook. Just a different habit with the ones you have.",
+      "visual": [
+        "wide: [student] at a library table with one notebook and a closed laptop, afternoon light"
+      ]
+    },
+    {
+      "text": "I made a free planner that tells you which day to come back to each topic. The link is first in the description.",
+      "visual": [
+        "detail: a closed paper planner and a pen on a desk, morning light"
+      ]
+    },
+    {
+      "text": "And if you want the full kit, the Exam Revision System adds a question bank template and a thirty-day revision plan. That one's paid, and it's the second link.",
+      "visual": [
+        "detail: a neat stack of question cards beside an untidy stack of printed slides, lamp light"
+      ]
+    },
+    {
+      "text": "Socrates never wrote a word. But he'd probably be fine with your notes, as long as they come with a question.",
+      "visual": [
+        "silhouette: [socrates] walking along the river at dusk"
+      ],
+      "world": "Ancient Greece near Athens, about 400 BC: a shallow river with smooth stones, a tall plane tree, dry summer grass, cicadas, men in plain wool cloaks, barefoot or sandals; no bound books, no glasses, no modern objects, no readable text",
+      "chapter": "Your next step"
+    },
+    {
+      "text": "He spent his life asking people questions, because he thought that's how real knowing works.",
+      "visual": [
+        "medium: [socrates] questioning a young man in a market, one hand open, bright sun"
+      ]
+    },
+    {
+      "text": "Tonight, take one page of notes. Close it, and write down everything you remember. Then check.",
+      "visual": [
+        "detail: a hand turning a notebook face-down on a desk, lamp light"
+      ],
+      "world": "Present day: a student flat with a desk lamp, a university lecture hall, laptops and phones with screens turned away, paper notebooks, people in ordinary modern clothes; no ancient clothing, no readable text"
+    },
+    {
+      "text": "And if you want to know when to check it again, watch the video on when to review so you never forget.",
+      "visual": [
+        "detail: an hourglass on a bookshelf, sand running, soft daylight"
+      ]
+    }
+  ]
+}

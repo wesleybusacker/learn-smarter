@@ -1,0 +1,406 @@
+[
+ {
+  "seg": 0,
+  "claim": "Socrates (via Plato) warned writing causes forgetting",
+  "source": "https://users.pfw.edu/flemingd/PlatoPhaedrus.htm",
+  "source_says": "writing 'will create forgetfulness in the learners' souls'; Socrates 469-399 BC (SEP)",
+  "checked": "2026-12-26",
+  "open": "the warning is the king's in a tale Socrates tells and endorses"
+ },
+ {
+  "seg": 1,
+  "no_claim": "observation about the viewer"
+ },
+ {
+  "seg": 2,
+  "claim": "modern experiments split",
+  "source": "https://bps.org.uk/research-digest/taking-lecture-notes-laptop-might-not-be-bad-after-all",
+  "source_says": "Henkel impairment; Urry replication found no longhand advantage",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 3,
+  "claim": "story in Phaedrus",
+  "source": "https://users.pfw.edu/flemingd/PlatoPhaedrus.htm",
+  "source_says": "Phaedrus text, Theuth myth",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 4,
+  "claim": "Socrates tells Phaedrus the tale",
+  "source": "https://users.pfw.edu/flemingd/PlatoPhaedrus.htm",
+  "source_says": "Socrates speaks, Phaedrus replies",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 5,
+  "claim": "Theuth, inventor god, comes to King Thamus",
+  "source": "https://users.pfw.edu/flemingd/PlatoPhaedrus.htm",
+  "source_says": "'a famous old god, whose name was Theuth', 'inventor of many arts'; Thamus king",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 6,
+  "claim": "letters his great discovery",
+  "source": "https://users.pfw.edu/flemingd/PlatoPhaedrus.htm",
+  "source_says": "'his great discovery was the use of letters'",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 7,
+  "claim": "wiser, better memories",
+  "source": "https://users.pfw.edu/flemingd/PlatoPhaedrus.htm",
+  "source_says": "'will make the Egyptians wiser and give them better memories'",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 8,
+  "no_claim": "paraphrase of the pitch"
+ },
+ {
+  "seg": 9,
+  "no_claim": "narration"
+ },
+ {
+  "seg": 10,
+  "claim": "forgetfulness quote",
+  "source": "https://users.pfw.edu/flemingd/PlatoPhaedrus.htm",
+  "source_says": "'will create forgetfulness in the learners' souls, because they will not use their memories'",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 11,
+  "claim": "trust external characters",
+  "source": "https://users.pfw.edu/flemingd/PlatoPhaedrus.htm",
+  "source_says": "'will trust to the external written characters and not remember of themselves'",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 12,
+  "claim": "aid to reminiscence not memory",
+  "source": "https://users.pfw.edu/flemingd/PlatoPhaedrus.htm",
+  "source_says": "'an aid not to memory, but to reminiscence'",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 13,
+  "claim": "appear omniscient, know nothing",
+  "source": "https://users.pfw.edu/flemingd/PlatoPhaedrus.htm",
+  "source_says": "'will appear to be omniscient and will generally know nothing'",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 14,
+  "claim": "show of wisdom without reality",
+  "source": "https://users.pfw.edu/flemingd/PlatoPhaedrus.htm",
+  "source_says": "'the show of wisdom without the reality'",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 15,
+  "claim": "writing like painting, same answer",
+  "source": "https://users.pfw.edu/flemingd/PlatoPhaedrus.htm",
+  "source_says": "'unfortunately like painting'; 'one unvarying answer'",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 16,
+  "claim": "Socrates wrote nothing; Plato wrote it",
+  "source": "https://plato.stanford.edu/entries/socrates/",
+  "source_says": "'despite having written nothing'",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 17,
+  "no_claim": "general history, no specific claim"
+ },
+ {
+  "seg": 18,
+  "no_claim": "interpretation of the passage"
+ },
+ {
+  "seg": 19,
+  "no_claim": "observation"
+ },
+ {
+  "seg": 20,
+  "no_claim": "observation"
+ },
+ {
+  "seg": 21,
+  "claim": "Henkel, published 2014, museum tour at her university",
+  "source": "https://www.psychologicalscience.org/news/releases/no-pictures-please-taking-photos-may-impede-memory-of-museum-tour.html",
+  "source_says": "Linda Henkel of Fairfield University; tour of the Bellarmine Museum of Art at Fairfield",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 22,
+  "claim": "photographed some, observed others",
+  "source": "https://www.psychologicalscience.org/news/releases/no-pictures-please-taking-photos-may-impede-memory-of-museum-tour.html",
+  "source_says": "photographed some objects and only observed others",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 23,
+  "claim": "only difference the camera",
+  "source": "https://www.psychologicalscience.org/news/releases/no-pictures-please-taking-photos-may-impede-memory-of-museum-tour.html",
+  "source_says": "same guided tour; within-subject photo vs observe",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 24,
+  "claim": "tested next day",
+  "source": "https://www.psychologicalscience.org/news/releases/no-pictures-please-taking-photos-may-impede-memory-of-museum-tour.html",
+  "source_says": "memory was tested the next day",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 25,
+  "claim": "worse recognition, fewer details",
+  "source": "https://www.psychologicalscience.org/news/releases/no-pictures-please-taking-photos-may-impede-memory-of-museum-tour.html",
+  "source_says": "less accurate at recognizing objects photographed; fewer questions about visual details",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 26,
+  "claim": "named the effect",
+  "source": "https://www.psychologicalscience.org/news/releases/no-pictures-please-taking-photos-may-impede-memory-of-museum-tour.html",
+  "source_says": "'photo-taking impairment effect'",
+  "checked": "2026-12-26",
+  "open": "'camera did the looking' is interpretation"
+ },
+ {
+  "seg": 27,
+  "claim": "zoom preserved memory",
+  "source": "https://www.psychologicalscience.org/journals/psychological-science/0956797613504438/",
+  "source_says": "zooming in on a part did not impair memory",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 28,
+  "claim": "including unzoomed parts",
+  "source": "https://www.psychologicalscience.org/news/releases/no-pictures-please-taking-photos-may-impede-memory-of-museum-tour.html",
+  "source_says": "preserved memory for the whole object, including parts outside the frame",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 29,
+  "no_claim": "synthesis"
+ },
+ {
+  "seg": 30,
+  "claim": "attention matters",
+  "source": "https://www.psychologicalscience.org/news/releases/no-pictures-please-taking-photos-may-impede-memory-of-museum-tour.html",
+  "source_says": "zoom result; 'mind's eye and camera's eye are not the same'",
+  "checked": "2026-12-26",
+  "open": "interpretation"
+ },
+ {
+  "seg": 31,
+  "no_claim": "transition"
+ },
+ {
+  "seg": 32,
+  "claim": "2014 Princeton: laptops more words, more verbatim",
+  "source": "https://bps.org.uk/research-digest/taking-lecture-notes-laptop-might-not-be-bad-after-all",
+  "source_says": "original at Princeton; laptop users recorded more words overall and more verbatim phrases",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 33,
+  "claim": "longhand better on conceptual",
+  "source": "https://bps.org.uk/research-digest/taking-lecture-notes-laptop-might-not-be-bad-after-all",
+  "source_says": "original found 'an advantage for longhand note-taking on the recall of concepts'",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 34,
+  "claim": "headline",
+  "source": "https://forrt.org/flora-replication-atlas/doi/10.1177/0956797614524581/",
+  "source_says": "title 'The Pen Is Mightier Than the Keyboard'",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 35,
+  "no_claim": "comparison"
+ },
+ {
+  "seg": 36,
+  "claim": "replications didn't hold up well",
+  "source": "https://forrt.org/flora-replication-atlas/doi/10.1177/0956797614524581/",
+  "source_says": "Morehead 2019 mixed; Urry 2021 failed",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 37,
+  "claim": "2021, 142 students, more verbatim, no conceptual advantage",
+  "source": "https://bps.org.uk/research-digest/taking-lecture-notes-laptop-might-not-be-bad-after-all",
+  "source_says": "142 Tufts students; more verbatim; longhand advantage did not appear",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 38,
+  "claim": "eight studies pooled, no longhand advantage",
+  "source": "https://bps.org.uk/research-digest/taking-lecture-notes-laptop-might-not-be-bad-after-all",
+  "source_says": "mini meta-analysis of eight studies failed to find an advantage on conceptual recall",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 39,
+  "claim": "more words, better quiz scores in both",
+  "source": "https://forrt.org/flora-replication-atlas/doi/10.1177/0956797614524581/",
+  "source_says": "higher word count linked to better quiz scores, in both original and replication",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 40,
+  "no_claim": "conclusion"
+ },
+ {
+  "seg": 41,
+  "no_claim": "reasoning about processing"
+ },
+ {
+  "seg": 42,
+  "no_claim": "transition"
+ },
+ {
+  "seg": 43,
+  "claim": "Storm & Stone 2015, two word lists in files",
+  "source": "https://www.psychologicalscience.org/news/releases/saving-old-information-can-boost-memory-for-new-information.html",
+  "source_says": "File A and File B PDFs, 10 nouns each",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 44,
+  "claim": "saved vs closed",
+  "source": "https://www.psychologicalscience.org/news/releases/saving-old-information-can-boost-memory-for-new-information.html",
+  "source_says": "half the trials save File A, half just closed it",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 45,
+  "claim": "more of list B when A saved",
+  "source": "https://www.psychologicalscience.org/news/releases/saving-old-information-can-boost-memory-for-new-information.html",
+  "source_says": "remembered more words from File B when they had saved File A",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 46,
+  "claim": "freed up room",
+  "source": "https://www.psychologicalscience.org/news/releases/saving-old-information-can-boost-memory-for-new-information.html",
+  "source_says": "saving benefit",
+  "checked": "2026-12-26",
+  "open": "interpretation, hedged with 'seemed'"
+ },
+ {
+  "seg": 47,
+  "claim": "unreliable saving removes benefit",
+  "source": "https://www.psychologicalscience.org/news/releases/saving-old-information-can-boost-memory-for-new-information.html",
+  "source_says": "when told saved file might not be accessible, benefit disappeared",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 48,
+  "no_claim": "conclusion from 47"
+ },
+ {
+  "seg": 49,
+  "no_claim": "interpretation"
+ },
+ {
+  "seg": 50,
+  "no_claim": "verdict"
+ },
+ {
+  "seg": 51,
+  "claim": "writing/photo alone doesn't make memory",
+  "source": "https://www.psychologicalscience.org/news/releases/no-pictures-please-taking-photos-may-impede-memory-of-museum-tour.html",
+  "source_says": "photo impairment; Phaedrus 'aid to reminiscence'",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 52,
+  "no_claim": "verdict"
+ },
+ {
+  "seg": 53,
+  "claim": "Socrates' method of questioning",
+  "source": "https://plato.stanford.edu/entries/socrates/",
+  "source_says": "Socratic questioning",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 54,
+  "no_claim": "transition"
+ },
+ {
+  "seg": 55,
+  "no_claim": "method advice"
+ },
+ {
+  "seg": 56,
+  "no_claim": "method advice"
+ },
+ {
+  "seg": 57,
+  "no_claim": "method advice"
+ },
+ {
+  "seg": 58,
+  "claim": "2006: self-testing beat restudy a week later",
+  "source": "https://source.washu.edu/2006/03/repeated-testtaking-better-for-retention-than-repeated-studying-research-shows/",
+  "source_says": "repeated testing better for retention than repeated studying",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 59,
+  "no_claim": "motivation"
+ },
+ {
+  "seg": 60,
+  "no_claim": "method advice"
+ },
+ {
+  "seg": 61,
+  "no_claim": "method advice (spacing)"
+ },
+ {
+  "seg": 62,
+  "no_claim": "method advice"
+ },
+ {
+  "seg": 63,
+  "no_claim": "offer"
+ },
+ {
+  "seg": 64,
+  "claim": "paid product contents",
+  "source": "https://learnliketheancients.gumroad.com/l/exam-revision-system",
+  "source_says": "planner, active-recall question bank template and a 30-day revision plan; $19",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 65,
+  "claim": "Socrates wrote nothing",
+  "source": "https://plato.stanford.edu/entries/socrates/",
+  "source_says": "'despite having written nothing'",
+  "checked": "2026-12-26"
+ },
+ {
+  "seg": 66,
+  "claim": "spent life questioning",
+  "source": "https://plato.stanford.edu/entries/socrates/",
+  "source_says": "Socrates questioned his fellow Athenians",
+  "checked": "2026-12-26",
+  "open": "motive is interpretation"
+ },
+ {
+  "seg": 67,
+  "no_claim": "call to action"
+ },
+ {
+  "seg": 68,
+  "no_claim": "pointer to video 6"
+ }
+]
